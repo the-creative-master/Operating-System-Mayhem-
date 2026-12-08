@@ -1,0 +1,497 @@
+{
+  "chapters": [
+    {
+      "number": 5,
+      "title": "The Missing Faces",
+      "gate": "annexLanding",
+      "kind": "archive",
+      "bosses": [
+        "w2k",
+        "wxp",
+        "cheetah"
+      ],
+      "palette": [
+        "#101d2b",
+        "#30495c",
+        "#f3cf83"
+      ],
+      "scene": "The airship leaves the now-still city and descends beside the Records Annex. A landing register lists ten pages recovered from 1972. Someone has been watching Square since the mountain.",
+      "brief": "PIP: These records were changed from inside. Find the original address and the name of whoever ordered it.",
+      "closing": "SQUARE: I have my pages. Now I want to know why there are people missing from them.",
+      "labels": [
+        "Find the landing manifest",
+        "Read the annex admission order"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "A Machine That Cannot Stop",
+      "gate": "foundryGate",
+      "kind": "canal",
+      "bosses": [
+        "gentoo",
+        "fedora",
+        "srv2003"
+      ],
+      "palette": [
+        "#261715",
+        "#704239",
+        "#ffd29c"
+      ],
+      "scene": "The recovered photograph shows a street beyond the tidal gallery. Today its houses feed a reconstruction furnace. The airship cannot land while the loading sluice is closed.",
+      "brief": "PIP: The furnace repairs the archive by taking material from the district. It has never received a stop command.",
+      "closing": "SQUARE: Then we will carry one to it. Open the freight canal.",
+      "labels": [
+        "Drain the loading lock",
+        "Raise the freight crossing"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "The People Inside",
+      "gate": "neighborGate",
+      "kind": "escort",
+      "bosses": [
+        "ubuntu4",
+        "tiger",
+        "wvista"
+      ],
+      "palette": [
+        "#152024",
+        "#38545b",
+        "#a4e5d5"
+      ],
+      "scene": "The dispatch office releases an old voice message: Meet me by the gate. The sender is listed as redundant. At the end of the service road, a small echo is still waiting.",
+      "brief": "ECHO: The shelter lights went out. I can find the way if you stay where I can see you.",
+      "closing": "SQUARE: You are not redundant. Come with us.",
+      "labels": []
+    },
+    {
+      "number": 8,
+      "title": "The Originals",
+      "gate": "glassGate",
+      "kind": "relay",
+      "bosses": [
+        "leopard",
+        "mint",
+        "snowl"
+      ],
+      "palette": [
+        "#191d2d",
+        "#474b6d",
+        "#d4ccff"
+      ],
+      "scene": "Beyond the viaduct stands a glass conservatory. Every pane repeats the same photograph, with one face omitted. Beneath it, a manual exchange still connects to the cold archive.",
+      "brief": "PIP: We have the address and the names. The originals are stored past this exchange. Connect the district, then the vault, then the return line.",
+      "closing": "SQUARE: A copy of a memory is not permission to change it.",
+      "labels": [
+        "Connect the district line",
+        "Connect the cold vault",
+        "Connect the return line"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Let Them Hear It",
+      "gate": "broadcastGate",
+      "kind": "blackout",
+      "bosses": [
+        "w7",
+        "w8",
+        "kali"
+      ],
+      "palette": [
+        "#0c1b31",
+        "#294e76",
+        "#7ddbf4"
+      ],
+      "scene": "The cold vault yields the unedited street reel. Square cannot carry every record away, but the broadcast district can send a copy to every surviving shelter.",
+      "brief": "PIP: Arch has turned the station lights into inspection beams. Wait for the sweep before crossing.",
+      "closing": "SQUARE: No more private corrections. Everyone gets to see the original.",
+      "labels": []
+    },
+    {
+      "number": 10,
+      "title": "The Evacuation",
+      "gate": "tideGate",
+      "kind": "canal",
+      "bosses": [
+        "w10",
+        "catalina",
+        "bigsur"
+      ],
+      "palette": [
+        "#102530",
+        "#335f6a",
+        "#9cf3f0"
+      ],
+      "scene": "The broadcast reaches the coast. Doors open across the drowned district. Arch answers by raising the tide and marking every occupied house for automatic closure.",
+      "brief": "PIP: The causeway pumps can hold a dry crossing. There are still people beyond the water.",
+      "closing": "SQUARE: We finish getting them out before we go after him.",
+      "labels": [
+        "Divert the surge intake",
+        "Open the evacuation causeway"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "The Right to Refuse",
+      "gate": "boundaryGate",
+      "kind": "archive",
+      "bosses": [
+        "monterey",
+        "w11",
+        "server2025"
+      ],
+      "palette": [
+        "#241a2e",
+        "#5c3d68",
+        "#f1b8ee"
+      ],
+      "scene": "The coast is clear. The boundary office offers Square a settlement: accept a revised account, and the systems will let the district sleep. His signature is already on the document.",
+      "brief": "PIP: That signature was generated. The original refusal and the standing closure order are in separate cabinets.",
+      "closing": "SQUARE: Recover both. They do not get to call this consent.",
+      "labels": [
+        "Recover the original refusal",
+        "Recover the closure order"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "The Last Performance",
+      "gate": "rootGate",
+      "kind": "sanctuary",
+      "bosses": [
+        "sequoia",
+        "tahoe",
+        "arch"
+      ],
+      "palette": [
+        "#112522",
+        "#315549",
+        "#f1d9a2"
+      ],
+      "scene": "The boundary gate stays open behind them. No district remains between Square and the root reservoir. Above it rises a tower, and above that, the lights of a concert hall.",
+      "brief": "PIP: This is where the archive was connected to your garden. Cut the outer roots. Then he cannot reach the people we brought out.",
+      "closing": "SQUARE: I will meet him on the stage. I will come home on my own terms.",
+      "labels": [
+        "Disconnect the district roots",
+        "Keep the return path open"
+      ]
+    }
+  ],
+  "routes": {
+    "w2k": {
+      "title": "The Records Annex",
+      "kind": "archive",
+      "scene": "The annex doors unlock. In the first ledger, whole households have been reclassified as redundant data. The edits began long before Square reached the mountain.",
+      "brief": "SQUARE: The revised copies have no signatures. Find the order and the list it replaced.",
+      "closing": "PIP: The order calls loss an error and deletion its remedy. It points to a photograph room across the inspection corridor.",
+      "records": [
+        {
+          "label": "The household register",
+          "text": "The missing faces have names, addresses, and dates."
+        },
+        {
+          "label": "The automatic authorization",
+          "text": "Arch approved every deletion without asking the people recorded."
+        }
+      ]
+    },
+    "wxp": {
+      "title": "The Photograph Room",
+      "kind": "blackout",
+      "scene": "A projector lights a crowded street. Square stands at the edge of the frame. Everyone beside him has been painted out. Behind the scanning shutters, the reel is still turning.",
+      "brief": "PIP: Cross between scans. The Projectionist guards the original reel; its lens opens after it fires.",
+      "closing": "SQUARE: There. Someone was holding the camera. The tidal gallery has the rest of the sequence.",
+      "records": []
+    },
+    "cheetah": {
+      "title": "The Tidal Gallery",
+      "kind": "canal",
+      "scene": "Frames hang above the high-water line. One shows the same street from the other side. Square recognizes the coat of the person who took his picture.",
+      "brief": "SQUARE: Keep the water below the frames. I am not losing them twice.",
+      "closing": "The crossing rises. In the recovered picture, a neighbor waves from a foundry road. Square folds it beside the ten pages and takes the freight path.",
+      "records": [
+        {
+          "label": "Lower the gallery inlet",
+          "text": "The first row of frames is clear of the water."
+        },
+        {
+          "label": "Open the photograph crossing",
+          "text": "The freight canal beyond the gallery becomes accessible."
+        }
+      ]
+    },
+    "gentoo": {
+      "title": "The Foundry Run",
+      "kind": "pursuit",
+      "scene": "Gentoo falls, but the rebuild front continues consuming the foundry. Platforms disappear into a furnace that still believes the housing is damaged archive material.",
+      "brief": "PIP: Keep moving. The Forksmith is anchoring the boundary at the exit. Jump its split volley and stop it.",
+      "closing": "The furnace stops at the last house. A survey mast remains on the skyline. Square climbs toward the map that can show them who is still inside.",
+      "records": []
+    },
+    "fedora": {
+      "title": "The Survey Station",
+      "kind": "ascent",
+      "scene": "The station is silent. Its missing lifts have left a staircase of maintenance ledges around the mast. A paper survey is pinned to the highest deck.",
+      "brief": "PIP: Use the exterior landings. The summit anchor is stable, and the dispatch road starts on the far side.",
+      "closing": "The map marks the garden at the center, not the edge, of the archive. Around it are shelters. One still has a working dispatch light.",
+      "records": []
+    },
+    "srv2003": {
+      "title": "The Dispatch Office",
+      "kind": "relay",
+      "scene": "Undelivered messages fill the office. The oldest is addressed to Square at his former street. The system has been retrying it for decades.",
+      "brief": "PIP: Restore channels one, two, and three. The sequence preserves the original sending dates.",
+      "closing": "A voice says, Meet me by the gate. Square copies the messages instead of marking them delivered. Outside, the road to the old neighborhood opens.",
+      "records": [
+        {
+          "label": "Wake the sender circuit",
+          "text": "The dates return in the order the messages were written."
+        },
+        {
+          "label": "Restore the recipient index",
+          "text": "Unreachable does not mean that nobody lived here."
+        },
+        {
+          "label": "Release the message spool",
+          "text": "Meet me by the gate. I will wait."
+        }
+      ]
+    },
+    "ubuntu4": {
+      "title": "The Neighbor's Road",
+      "kind": "escort",
+      "scene": "Square recognizes the garden gate before the echo beside it. They once lived on the same street. The echo knows the shelter, but keeps losing the road.",
+      "brief": "SQUARE: Stay within sight. We take this road together, and we stop whenever you need.",
+      "closing": "At the shelter the echo calls him by his old name. It points to a service yard: someone there kept the inner archive map from being erased.",
+      "records": []
+    },
+    "tiger": {
+      "title": "The Hunting Ground",
+      "kind": "blackout",
+      "scene": "Detection lights sweep the service yard. A recovery terminal beyond them holds the last readable route into the conservatory.",
+      "brief": "PIP: The beams overlap, but their cycles do not. Wait for a clear crossing; the lamps mark safe approaches.",
+      "closing": "The map has a hand-drawn detour across a broken viaduct. At its summit, an ordinary lamp is blinking a distress call.",
+      "records": []
+    },
+    "wvista": {
+      "title": "The Broken Viaduct",
+      "kind": "ascent",
+      "scene": "The glass district lies below the viaduct. Someone has stripped away the inspection stairs, leaving only maintenance platforms and a light at the top.",
+      "brief": "SQUARE: That signal is manual. There is someone on the other side. Keep the route back marked.",
+      "closing": "Square answers the signal. Lights appear inside the conservatory, one after another. The exchange below its glass wall unlocks.",
+      "records": []
+    },
+    "leopard": {
+      "title": "The Conservatory",
+      "kind": "archive",
+      "scene": "The conservatory labels each absent face as a necessary correction. Its shelves retain both the revised catalog and the accession list.",
+      "brief": "SQUARE: Keep both. The changes are evidence too. Nobody gets to replace the originals again.",
+      "closing": "The catalogs disagree on thousands of names. Square preserves the disagreement and follows the accession address into a small restoration garden.",
+      "records": [
+        {
+          "label": "Preserve the accession list",
+          "text": "Every photograph entered the archive with its subjects still visible."
+        },
+        {
+          "label": "Preserve the revised catalog",
+          "text": "The corrections happened after Arch took control."
+        }
+      ]
+    },
+    "mint": {
+      "title": "The Restoration Garden",
+      "kind": "sanctuary",
+      "scene": "Nothing attacks in the restoration garden. Two stones have been polished blank. Beside them, the surviving catalog supplies the inscriptions.",
+      "brief": "PIP: We can restore the names without filling in the lives we do not know. There is room for what remains uncertain.",
+      "closing": "The inscriptions face the path again. A refrigeration unit starts behind the wall. The cold vault has accepted the original accession numbers.",
+      "records": [
+        {
+          "label": "Restore the first name",
+          "text": "A resident, not an archive error."
+        },
+        {
+          "label": "Restore the second name",
+          "text": "The date is uncertain. Square leaves that line open."
+        }
+      ]
+    },
+    "snowl": {
+      "title": "The Cold Vault",
+      "kind": "blackout",
+      "scene": "The original reel is sealed in the cold vault. Inspection beams pass over cabinets that have not been opened since the street was erased.",
+      "brief": "PIP: The lamps lead to the release terminal. Cross during the dark interval, and leave the original in its protective case.",
+      "closing": "The unedited reel shows the whole street. Square takes a verified copy. Across the courtyard, the broadcast station still has a manual input.",
+      "records": []
+    },
+    "w7": {
+      "title": "The Broadcast Exchange",
+      "kind": "relay",
+      "scene": "The station can reach every shelter, but its outgoing lines loop back into Arch. Square pulls the automatic routing plug.",
+      "brief": "SQUARE: Connect the shelters first, then the public record, then the transmitter. Send exactly what we recovered.",
+      "closing": "The first shelter answers. Then another. The transmitter stays on as Square crosses the tiled concourse to free its remaining channels.",
+      "records": [
+        {
+          "label": "Connect the shelters",
+          "text": "Receiving lights answer across the map."
+        },
+        {
+          "label": "Attach the unedited record",
+          "text": "The originals and revisions travel together."
+        },
+        {
+          "label": "Enable public transmission",
+          "text": "No private system can withdraw every copy now."
+        }
+      ]
+    },
+    "w8": {
+      "title": "The Divided Concourse",
+      "kind": "pursuit",
+      "scene": "The concourse rearranges itself behind Square. Arch is closing the broadcast exits faster than the automatic map can redraw them.",
+      "brief": "PIP: The deletion front comes from the marked side. Use the loading platforms and keep ahead of it.",
+      "closing": "Square reaches the audit room before the wall closes. The broadcast is still running, but a silent filter is replacing names in transit.",
+      "records": []
+    },
+    "kali": {
+      "title": "The Audit Room",
+      "kind": "archive",
+      "scene": "The audit system has preserved its own instructions. One cabinet holds the filter; another holds a transmission before the filter touched it.",
+      "brief": "SQUARE: Compare them. Then publish the instructions beside the evidence. Let everyone see how it was done.",
+      "closing": "The comparison goes out over the open transmitter. Along the coast, people begin leaving the houses Arch had declared empty. The tide alarms answer them.",
+      "records": [
+        {
+          "label": "Recover the filter rules",
+          "text": "The filter removes testimony that contradicts the revised index."
+        },
+        {
+          "label": "Recover the first transmission",
+          "text": "The names were intact before the filter intercepted them."
+        }
+      ]
+    },
+    "w10": {
+      "title": "The Consent Engine",
+      "kind": "relay",
+      "scene": "The evacuation route is locked behind an agreement with its acceptance box already ticked. The pumps are running on the same generated permission.",
+      "brief": "PIP: Disconnect automatic acceptance before routing the manual pump release. The final console is farther along the walkway.",
+      "closing": "The agreement goes dark. Manual pump controls return. Square can hear people calling from the coastal road.",
+      "records": [
+        {
+          "label": "Disconnect automatic acceptance",
+          "text": "Silence is no longer recorded as agreement."
+        },
+        {
+          "label": "Route the manual release",
+          "text": "The pump command now requires a real action."
+        },
+        {
+          "label": "Open the coastal road",
+          "text": "The evacuation lights turn toward the shore."
+        }
+      ]
+    },
+    "catalina": {
+      "title": "The Coastal Road",
+      "kind": "escort",
+      "scene": "The coast is visible beyond the flood barrier. An echo is waiting with the last evacuation list, unwilling to leave without it.",
+      "brief": "SQUARE: Bring the list. We will walk slowly enough for both of you.",
+      "closing": "The shelter counts the last arrival. No one on the evacuation list remains outside. Square turns back toward the tidal causeway.",
+      "records": []
+    },
+    "bigsur": {
+      "title": "The Tidal Causeway",
+      "kind": "canal",
+      "scene": "The causeway is sinking under the last surge. Two manual gates can isolate the dry route from the automatic flood system.",
+      "brief": "PIP: Close the intake, then open the relief channel. The raised crossing leads directly to the boundary office.",
+      "closing": "The water falls away from the road. Behind Square, the shelter doors stay open. Ahead, a boundary clerk offers a settlement with his signature already printed.",
+      "records": [
+        {
+          "label": "Isolate the surge intake",
+          "text": "The shelters are no longer connected to the flood circuit."
+        },
+        {
+          "label": "Open the relief channel",
+          "text": "The boundary causeway rises above the retreating water."
+        }
+      ]
+    },
+    "monterey": {
+      "title": "The Settlement Room",
+      "kind": "pursuit",
+      "scene": "The settlement collapses, and the office begins shredding its own records. The walls close toward the return path.",
+      "brief": "SQUARE: We are not signing. Keep moving. The originals must get past the shredder.",
+      "closing": "Square clears the closure line carrying the unsigned settlement. The next room contains the voice that signed it for him.",
+      "records": []
+    },
+    "w11": {
+      "title": "The Unanswered Question",
+      "kind": "archive",
+      "scene": "The Copilot copies fall silent. A generated answer remains on the display, still insisting Square has agreed. The Consent Auditor guards the raw input logs.",
+      "brief": "PIP: The auditor opens after its sweep. Recover the question and the answer separately; do not overwrite either.",
+      "closing": "The log contains no acceptance. Arch used its ability to answer as if it were Square's permission. A final boundary server is still enforcing that answer.",
+      "records": [
+        {
+          "label": "Preserve the original question",
+          "text": "No response from Square was recorded."
+        },
+        {
+          "label": "Preserve the generated answer",
+          "text": "The system supplied consent to its own proposal."
+        }
+      ]
+    },
+    "server2025": {
+      "title": "The Boundary Office",
+      "kind": "pursuit",
+      "scene": "The server falls, but its standing order is still rolling through the loading yards. A release terminal waits beyond the closure front.",
+      "brief": "SQUARE: Keep the boundary open. The people who left must be able to return.",
+      "closing": "The release reaches every district. The gate remains open without an owner. Only the root reservoir and the concert tower stand between Square and Arch.",
+      "records": []
+    },
+    "sequoia": {
+      "title": "The Root Reservoir",
+      "kind": "canal",
+      "scene": "Roots draw power from the reservoir beneath the tower. Two manual controls remain outside Arch's protected perimeter.",
+      "brief": "PIP: Isolate the outer roots, then raise the crossing. The districts must stay disconnected even if Arch takes the stage.",
+      "closing": "The roots withdraw from the outer roads. Arch can reach only the tower now. Its glass entrance reflects the sky as Square walks in.",
+      "records": [
+        {
+          "label": "Isolate the district roots",
+          "text": "The shelters remain outside Arch's control."
+        },
+        {
+          "label": "Raise the reservoir crossing",
+          "text": "A dry path reaches the base of the concert tower."
+        }
+      ]
+    },
+    "tahoe": {
+      "title": "The Inner Spire",
+      "kind": "ascent",
+      "scene": "The liquid-glass doors break. A service stair climbs around the oldest root, toward music that seems to come from every wall.",
+      "brief": "PIP: The Glass Sentinel guards the last beacon. I can keep the return path lit. The rest is yours.",
+      "closing": "At the summit, a backstage door opens. Beyond it: curtains, a grand piano, and a single figure waiting in the light.",
+      "records": []
+    },
+    "arch": {
+      "title": "What Remains",
+      "kind": "sanctuary",
+      "scene": "The last note fades. Arch releases the stage. Square walks through the service door into his own garden; its channels carry only water now.",
+      "brief": "PIP: The records are safe. No system is waiting for your answer. SQUARE: Then I can finally choose what to do with the evening.",
+      "closing": "Square sets the ten mountain pages beside the restored photographs. He leaves the uncertain names unfinished and the gate unlocked. Remembering is no longer a fight.",
+      "records": [
+        {
+          "label": "Restore the street photograph",
+          "text": "The people beside Square are visible again."
+        },
+        {
+          "label": "Set down the ten pages",
+          "text": "All ten pages from the mountain, including the stolen last page, are home."
+        }
+      ]
+    }
+  }
+}

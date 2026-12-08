@@ -1,0 +1,5 @@
+# Local browser-test screenshots and other disposable caches
+.cache/
+
+# Disposable Python audio-analysis environment
+.venv/

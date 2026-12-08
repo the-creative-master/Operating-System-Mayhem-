@@ -1,0 +1,2527 @@
+{
+  "w2k": {
+    "rooms": [
+      {
+        "name": "Intake Atrium",
+        "shape": "atrium",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Flooded Index",
+        "shape": "pit",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "name": "Reading Balcony",
+        "shape": "loft",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Transfer Cage",
+        "shape": "shelves",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Roof Registry",
+        "shape": "shaft",
+        "x": 2,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "items": [
+      1,
+      3
+    ],
+    "exit": 4,
+    "theme": "archive"
+  },
+  "wxp": {
+    "rooms": [
+      {
+        "name": "Projection Booth",
+        "shape": "loft",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "name": "Shutter Hall",
+        "shape": "split",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Splice Room",
+        "shape": "shelves",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "name": "Lens Chamber",
+        "shape": "pit",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Return Screen",
+        "shape": "gallery",
+        "x": 2,
+        "y": 1
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "items": [
+      2,
+      3
+    ],
+    "exit": 4,
+    "theme": "projection",
+    "unlock": {
+      "edge": [
+        0,
+        4
+      ],
+      "objective": 1
+    }
+  },
+  "cheetah": {
+    "rooms": [
+      {
+        "name": "Tidal Dock",
+        "shape": "bridge",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Inlet Cistern",
+        "shape": "pit",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "name": "Overflow Loft",
+        "shape": "shaft",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Frame Gallery",
+        "shape": "shelves",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Counterweight",
+        "shape": "loft",
+        "x": 2,
+        "y": 1
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "items": [
+      1,
+      4
+    ],
+    "exit": 3,
+    "theme": "water",
+    "unlock": {
+      "edge": [
+        4,
+        0
+      ],
+      "objective": 0
+    }
+  },
+  "gentoo": {
+    "rooms": [
+      {
+        "name": "Loading Bay",
+        "shape": "gallery",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "name": "Cooling Trench",
+        "shape": "pit",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Furnace Gantry",
+        "shape": "bridge",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "name": "Scrap Overlook",
+        "shape": "loft",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Forksmith Yard",
+        "shape": "atrium",
+        "x": 2,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "items": [
+      3
+    ],
+    "exit": 4,
+    "theme": "foundry",
+    "unlock": {
+      "edge": [
+        2,
+        4
+      ],
+      "objective": 0
+    }
+  },
+  "fedora": {
+    "rooms": [
+      {
+        "name": "Lift Well",
+        "shape": "shaft",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Survey Office",
+        "shape": "shelves",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Broken Mast",
+        "shape": "bridge",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Counterbalance",
+        "shape": "pit",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "name": "Observation Deck",
+        "shape": "loft",
+        "x": 2,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "items": [
+      1,
+      3
+    ],
+    "exit": 2,
+    "theme": "survey"
+  },
+  "srv2003": {
+    "rooms": [
+      {
+        "name": "Dead Letter Hall",
+        "shape": "atrium",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "name": "Sender Switch",
+        "shape": "loft",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Recipient Vault",
+        "shape": "pit",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "name": "Spool Walkway",
+        "shape": "bridge",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "name": "Dispatch Roof",
+        "shape": "shaft",
+        "x": 2,
+        "y": 1
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "items": [
+      3,
+      2,
+      1
+    ],
+    "exit": 4,
+    "theme": "dispatch"
+  },
+  "ubuntu4": {
+    "rooms": [
+      {
+        "name": "Old Gate",
+        "shape": "garden",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Walled Orchard",
+        "shape": "split",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Canal Walk",
+        "shape": "bridge",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Neighbor Courtyard",
+        "shape": "atrium",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "name": "Shelter",
+        "shape": "garden",
+        "x": 3,
+        "y": 1
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "items": [
+      1,
+      2
+    ],
+    "exit": 4,
+    "theme": "village"
+  },
+  "tiger": {
+    "rooms": [
+      {
+        "name": "Service Yard",
+        "shape": "atrium",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "name": "Blind Recess",
+        "shape": "pit",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Scanning Loft",
+        "shape": "loft",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "name": "Map Terminal",
+        "shape": "shelves",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "name": "Maintenance Drain",
+        "shape": "bridge",
+        "x": 2,
+        "y": 2
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "items": [
+      2,
+      4
+    ],
+    "exit": 3,
+    "theme": "security"
+  },
+  "wvista": {
+    "rooms": [
+      {
+        "name": "Viaduct Foot",
+        "shape": "pit",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "name": "Inspection Spiral",
+        "shape": "shaft",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Broken Span",
+        "shape": "bridge",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "name": "Signal Alcove",
+        "shape": "loft",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "name": "Lamp Tower",
+        "shape": "shaft",
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "items": [
+      2,
+      3
+    ],
+    "exit": 4,
+    "theme": "viaduct"
+  },
+  "leopard": {
+    "rooms": [
+      {
+        "name": "Glass Vestibule",
+        "shape": "atrium",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Accession Wing",
+        "shape": "shelves",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Revision Wing",
+        "shape": "loft",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "name": "Conservatory Crown",
+        "shape": "shaft",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Unfinished Garden",
+        "shape": "garden",
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "items": [
+      1,
+      2
+    ],
+    "exit": 0,
+    "theme": "glass",
+    "unlock": {
+      "edge": [
+        4,
+        1
+      ],
+      "objective": 0
+    }
+  },
+  "mint": {
+    "rooms": [
+      {
+        "name": "Garden Gate",
+        "shape": "garden",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "name": "First Stone",
+        "shape": "split",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "name": "Quiet Basin",
+        "shape": "pit",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Second Stone",
+        "shape": "loft",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "name": "Unmarked Path",
+        "shape": "bridge",
+        "x": 3,
+        "y": 1
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "items": [
+      1,
+      3
+    ],
+    "exit": 4,
+    "theme": "garden"
+  },
+  "snowl": {
+    "rooms": [
+      {
+        "name": "Airlock",
+        "shape": "gallery",
+        "x": 2,
+        "y": 2
+      },
+      {
+        "name": "Cooling Chamber",
+        "shape": "pit",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Power Mezzanine",
+        "shape": "loft",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Cold Reel",
+        "shape": "shelves",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Defrost Shaft",
+        "shape": "shaft",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "name": "Return Airlock",
+        "shape": "bridge",
+        "x": 2,
+        "y": 1
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "items": [
+      2,
+      3
+    ],
+    "exit": 5,
+    "theme": "ice",
+    "unlock": {
+      "edge": [
+        5,
+        1
+      ],
+      "objective": 0
+    }
+  },
+  "w7": {
+    "rooms": [
+      {
+        "name": "Public Lobby",
+        "shape": "atrium",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Shelter Line",
+        "shape": "shaft",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "name": "Public Record",
+        "shape": "shelves",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "name": "Aerial Gantry",
+        "shape": "bridge",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Transmitter Roof",
+        "shape": "loft",
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "items": [
+      1,
+      2,
+      4
+    ],
+    "exit": 0,
+    "theme": "broadcast",
+    "unlock": {
+      "edge": [
+        4,
+        1
+      ],
+      "objective": 1
+    }
+  },
+  "w8": {
+    "rooms": [
+      {
+        "name": "Split Concourse",
+        "shape": "split",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "name": "North Tile",
+        "shape": "loft",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "South Tile",
+        "shape": "pit",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Crossing Hall",
+        "shape": "bridge",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Audit Door",
+        "shape": "gallery",
+        "x": 2,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "items": [
+      2,
+      3
+    ],
+    "exit": 4,
+    "theme": "tiles"
+  },
+  "kali": {
+    "rooms": [
+      {
+        "name": "Audit Landing",
+        "shape": "loft",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "name": "Raw Packet",
+        "shape": "pit",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Filter Cabinet",
+        "shape": "shelves",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "name": "Comparison Desk",
+        "shape": "atrium",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "name": "Publication Shaft",
+        "shape": "shaft",
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "items": [
+      2,
+      1
+    ],
+    "exit": 3,
+    "theme": "audit",
+    "unlock": {
+      "edge": [
+        2,
+        4
+      ],
+      "objective": 0
+    }
+  },
+  "w10": {
+    "rooms": [
+      {
+        "name": "Agreement Hall",
+        "shape": "gallery",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Acceptance Loop",
+        "shape": "split",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "name": "Manual Override",
+        "shape": "loft",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "name": "Pump Chamber",
+        "shape": "pit",
+        "x": 2,
+        "y": 2
+      },
+      {
+        "name": "Release Walk",
+        "shape": "bridge",
+        "x": 0,
+        "y": 2
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "items": [
+      2,
+      4,
+      3
+    ],
+    "exit": 0,
+    "theme": "consent",
+    "unlock": {
+      "edge": [
+        4,
+        0
+      ],
+      "objective": 1
+    }
+  },
+  "catalina": {
+    "rooms": [
+      {
+        "name": "Flood Stair",
+        "shape": "shaft",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "name": "Coastal Balcony",
+        "shape": "bridge",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Evacuation Court",
+        "shape": "atrium",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "name": "Dry Shelter",
+        "shape": "garden",
+        "x": 3,
+        "y": 0
+      },
+      {
+        "name": "Lower Towpath",
+        "shape": "pit",
+        "x": 1,
+        "y": 2
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "items": [
+      1,
+      4
+    ],
+    "exit": 3,
+    "theme": "coast"
+  },
+  "bigsur": {
+    "rooms": [
+      {
+        "name": "Causeway West",
+        "shape": "bridge",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Surge Cellar",
+        "shape": "pit",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Pump Gallery",
+        "shape": "shelves",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "name": "Relief Tower",
+        "shape": "shaft",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "East Counterweight",
+        "shape": "loft",
+        "x": 3,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "items": [
+      1,
+      4
+    ],
+    "exit": 3,
+    "theme": "water"
+  },
+  "monterey": {
+    "rooms": [
+      {
+        "name": "Settlement Table",
+        "shape": "atrium",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "name": "Unsigning Room",
+        "shape": "shelves",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "name": "Shredder Floor",
+        "shape": "pit",
+        "x": 2,
+        "y": 2
+      },
+      {
+        "name": "Archive Escape",
+        "shape": "shaft",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "name": "Refusal Balcony",
+        "shape": "bridge",
+        "x": 0,
+        "y": 2
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "items": [
+      1,
+      4
+    ],
+    "exit": 3,
+    "theme": "settlement"
+  },
+  "w11": {
+    "rooms": [
+      {
+        "name": "Generated Lobby",
+        "shape": "split",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Raw Input",
+        "shape": "shelves",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Reply Chamber",
+        "shape": "loft",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "name": "Question Well",
+        "shape": "pit",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "name": "Auditor Court",
+        "shape": "atrium",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Boundary Door",
+        "shape": "bridge",
+        "x": 3,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "items": [
+      1,
+      2
+    ],
+    "exit": 4,
+    "theme": "rounded"
+  },
+  "sequoia": {
+    "rooms": [
+      {
+        "name": "Root Landing",
+        "shape": "garden",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Western Sluice",
+        "shape": "pit",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "name": "Root Canopy",
+        "shape": "shaft",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "name": "Return Channel",
+        "shape": "bridge",
+        "x": 2,
+        "y": 2
+      },
+      {
+        "name": "Eastern Sluice",
+        "shape": "loft",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "name": "Tower Foot",
+        "shape": "atrium",
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "items": [
+      1,
+      4
+    ],
+    "exit": 5,
+    "theme": "roots",
+    "unlock": {
+      "edge": [
+        2,
+        4
+      ],
+      "objective": 1
+    }
+  },
+  "tahoe": {
+    "rooms": [
+      {
+        "name": "Glass Foyer",
+        "shape": "atrium",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "name": "Lower Reflection",
+        "shape": "pit",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Spiral Service",
+        "shape": "shaft",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "name": "Broken Looking Glass",
+        "shape": "split",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Sentinel Balcony",
+        "shape": "loft",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "name": "Backstage Bridge",
+        "shape": "bridge",
+        "x": 2,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "items": [
+      1,
+      3
+    ],
+    "exit": 5,
+    "theme": "glass",
+    "unlock": {
+      "edge": [
+        3,
+        5
+      ],
+      "objective": 1
+    }
+  },
+  "wxph": {
+    "rooms": [
+      {
+        "name": "Unlit Porch",
+        "shape": "garden",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "name": "Wrong Stair",
+        "shape": "shaft",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "name": "Reversed Hall",
+        "shape": "split",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "name": "Unrecorded Room",
+        "shape": "shelves",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "name": "Night Window",
+        "shape": "loft",
+        "x": 2,
+        "y": 2
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "items": [
+      4,
+      2
+    ],
+    "exit": 3,
+    "theme": "horror"
+  },
+  "arch": {
+    "rooms": [
+      {
+        "name": "Garden Gate",
+        "shape": "garden",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "name": "Water Channel",
+        "shape": "bridge",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Photograph Alcove",
+        "shape": "loft",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "name": "House Veranda",
+        "shape": "atrium",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "name": "Evening Path",
+        "shape": "garden",
+        "x": 2,
+        "y": 1
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "items": [
+      2,
+      3
+    ],
+    "exit": 0,
+    "theme": "home"
+  },
+  "steam": {
+    "rooms": [
+      {
+        "name": "Departure Lobby",
+        "shape": "gallery",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Missed Platform",
+        "shape": "bridge",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Concourse Roof",
+        "shape": "loft",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Open Shelter",
+        "shape": "garden",
+        "x": 2,
+        "y": 1
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "items": [
+      2,
+      1
+    ],
+    "exit": 3,
+    "theme": "rail"
+  },
+  "chromeos": {
+    "rooms": [
+      {
+        "name": "Window Exchange",
+        "shape": "atrium",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "name": "First Voice",
+        "shape": "loft",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "name": "Second Voice",
+        "shape": "pit",
+        "x": 2,
+        "y": 2
+      },
+      {
+        "name": "Last Reply",
+        "shape": "shelves",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "name": "Goodbye Bridge",
+        "shape": "bridge",
+        "x": 0,
+        "y": 2
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "items": [
+      3,
+      1,
+      2
+    ],
+    "exit": 4,
+    "theme": "windows"
+  },
+  "rhapsody": {
+    "rooms": [
+      {
+        "name": "Custodian Desk",
+        "shape": "loft",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "First Index",
+        "shape": "shelves",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Sealed Copy",
+        "shape": "pit",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Second Index",
+        "shape": "shaft",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "name": "Public Vault",
+        "shape": "atrium",
+        "x": 3,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "items": [
+      1,
+      3
+    ],
+    "exit": 2,
+    "theme": "vault"
+  },
+  "server2025": {
+    "rooms": [
+      {
+        "name": "Boundary Desk",
+        "shape": "split",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "name": "Closure Trench",
+        "shape": "pit",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Order Spool",
+        "shape": "shelves",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Release Tower",
+        "shape": "shaft",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Open Gate",
+        "shape": "bridge",
+        "x": 2,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "items": [
+      2,
+      3
+    ],
+    "exit": 4,
+    "theme": "boundary"
+  },
+  "omni": {
+    "rooms": [
+      {
+        "name": "Unclaimed Gate",
+        "shape": "garden",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Unowned Record",
+        "shape": "shelves",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Open Morning",
+        "shape": "bridge",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "name": "Empty Throne",
+        "shape": "pit",
+        "x": 1,
+        "y": 2
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "items": [
+      1,
+      3
+    ],
+    "exit": 0,
+    "theme": "morning"
+  },
+  "custom": {
+    "rooms": [
+      {
+        "name": "Unmapped Junction",
+        "shape": "atrium",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "name": "Unverified Room",
+        "shape": "pit",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Found Record",
+        "shape": "shelves",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "name": "Provisional Loft",
+        "shape": "loft",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "name": "Open Question",
+        "shape": "bridge",
+        "x": 2,
+        "y": 2
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "items": [
+      2,
+      4
+    ],
+    "exit": 3,
+    "theme": "unknown"
+  },
+  "annexLanding": {
+    "rooms": [
+      {
+        "name": "Eastern Mooring",
+        "shape": "bridge",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "name": "Admission Office",
+        "shape": "shelves",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "name": "Baggage Well",
+        "shape": "pit",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Annex Approach",
+        "shape": "atrium",
+        "x": 2,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "items": [
+      2,
+      1
+    ],
+    "exit": 3,
+    "theme": "landing"
+  },
+  "foundryGate": {
+    "rooms": [
+      {
+        "name": "Freight Lock",
+        "shape": "pit",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Crank House",
+        "shape": "shaft",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Overflow",
+        "shape": "bridge",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "name": "Loading Crown",
+        "shape": "loft",
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "items": [
+      2,
+      1
+    ],
+    "exit": 3,
+    "theme": "foundry"
+  },
+  "neighborGate": {
+    "rooms": [
+      {
+        "name": "Service Gate",
+        "shape": "gallery",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Old Orchard",
+        "shape": "garden",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Lower Lane",
+        "shape": "pit",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Shelter Porch",
+        "shape": "atrium",
+        "x": 2,
+        "y": 1
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "items": [
+      1,
+      2
+    ],
+    "exit": 3,
+    "theme": "village"
+  },
+  "glassGate": {
+    "rooms": [
+      {
+        "name": "Conservatory Threshold",
+        "shape": "atrium",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "District Exchange",
+        "shape": "shelves",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Vault Bus",
+        "shape": "loft",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Return Circuit",
+        "shape": "pit",
+        "x": 2,
+        "y": 1
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "items": [
+      1,
+      3,
+      2
+    ],
+    "exit": 0,
+    "theme": "glass"
+  },
+  "broadcastGate": {
+    "rooms": [
+      {
+        "name": "Station Approach",
+        "shape": "bridge",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "name": "Inspection Booth",
+        "shape": "loft",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "name": "Silent Underpass",
+        "shape": "pit",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "name": "Public Stairs",
+        "shape": "shaft",
+        "x": 2,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "items": [
+      1,
+      2
+    ],
+    "exit": 3,
+    "theme": "broadcast"
+  },
+  "tideGate": {
+    "rooms": [
+      {
+        "name": "Alarm Dock",
+        "shape": "bridge",
+        "x": 2,
+        "y": 2
+      },
+      {
+        "name": "Intake Well",
+        "shape": "pit",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Pump Stair",
+        "shape": "shaft",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Dry Crossing",
+        "shape": "garden",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Coastal Landing",
+        "shape": "loft",
+        "x": 2,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "items": [
+      1,
+      3
+    ],
+    "exit": 4,
+    "theme": "coast"
+  },
+  "boundaryGate": {
+    "rooms": [
+      {
+        "name": "Signature Hall",
+        "shape": "gallery",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "name": "Original Refusal",
+        "shape": "shelves",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "name": "Standing Order",
+        "shape": "pit",
+        "x": 2,
+        "y": 2
+      },
+      {
+        "name": "Unsigned Door",
+        "shape": "split",
+        "x": 2,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "items": [
+      1,
+      2
+    ],
+    "exit": 3,
+    "theme": "boundary"
+  },
+  "rootGate": {
+    "rooms": [
+      {
+        "name": "Open District Gate",
+        "shape": "garden",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Western Root",
+        "shape": "shaft",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Return Power",
+        "shape": "bridge",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "name": "Last Reservoir",
+        "shape": "pit",
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "items": [
+      1,
+      2
+    ],
+    "exit": 3,
+    "theme": "roots"
+  },
+  "concertDoor": {
+    "rooms": [
+      {
+        "name": "Service Entrance",
+        "shape": "gallery",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "name": "Record Safe",
+        "shape": "shelves",
+        "x": 0,
+        "y": 1
+      },
+      {
+        "name": "Lighting Bridge",
+        "shape": "bridge",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "name": "Piano Loft",
+        "shape": "loft",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "name": "Curtain",
+        "shape": "atrium",
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "items": [
+      1,
+      2
+    ],
+    "exit": 4,
+    "theme": "concert",
+    "unlock": {
+      "edge": [
+        4,
+        1
+      ],
+      "objective": 0
+    }
+  }
+}

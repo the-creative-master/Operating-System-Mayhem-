@@ -1,0 +1,5210 @@
+{
+  "w2k": [
+    {
+      "name": "Intake Atrium",
+      "architecture": "clerestory",
+      "lighting": "paper",
+      "landmark": "reception",
+      "purpose": "Admissions and recovered family registers",
+      "props": [
+        {
+          "kind": "reception",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "clock",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "files",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Flooded Index",
+      "architecture": "cistern",
+      "lighting": "tide",
+      "landmark": "drawers",
+      "purpose": "Submerged catalogue drawers",
+      "props": [
+        {
+          "kind": "drawers",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "waterline",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "pipe",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Reading Balcony",
+      "architecture": "bay",
+      "lighting": "paper",
+      "landmark": "reading",
+      "purpose": "Reading desks overlooking the canal",
+      "props": [
+        {
+          "kind": "reading",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "lamp",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "books",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Transfer Cage",
+      "architecture": "cage",
+      "lighting": "steel",
+      "landmark": "hoist",
+      "purpose": "The locked document-transfer cradle",
+      "props": [
+        {
+          "kind": "hoist",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "crates",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "chain",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Roof Registry",
+      "architecture": "roof",
+      "lighting": "dawn",
+      "landmark": "registry",
+      "purpose": "Open-air registry under the signal mast",
+      "props": [
+        {
+          "kind": "registry",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "antenna",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "planter",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "wxp": [
+    {
+      "name": "Projection Booth",
+      "architecture": "booth",
+      "lighting": "amber",
+      "landmark": "projector",
+      "purpose": "The projector that still holds the street reel",
+      "props": [
+        {
+          "kind": "projector",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "reels",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "stool",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Shutter Hall",
+      "architecture": "industrial",
+      "lighting": "steel",
+      "landmark": "shutters",
+      "purpose": "Light baffles and shutter controls",
+      "props": [
+        {
+          "kind": "shutters",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "clock",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "cable",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Splice Room",
+      "architecture": "studio",
+      "lighting": "paper",
+      "landmark": "splice",
+      "purpose": "Cut film and a manual splicing bench",
+      "props": [
+        {
+          "kind": "splice",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "reels",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "lamp",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Lens Chamber",
+      "architecture": "rotunda",
+      "lighting": "ice",
+      "landmark": "lens",
+      "purpose": "The great focusing lens",
+      "props": [
+        {
+          "kind": "lens",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "prism",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "charts",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Return Screen",
+      "architecture": "theatre",
+      "lighting": "amber",
+      "landmark": "screen",
+      "purpose": "The return screening room",
+      "props": [
+        {
+          "kind": "screen",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "seats",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "projector",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "cheetah": [
+    {
+      "name": "Tidal Dock",
+      "architecture": "harbor",
+      "lighting": "tide",
+      "landmark": "crane",
+      "purpose": "Tidal freight pier",
+      "props": [
+        {
+          "kind": "crane",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "bollard",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "crates",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Inlet Cistern",
+      "architecture": "cistern",
+      "lighting": "moss",
+      "landmark": "tank",
+      "purpose": "A cylindrical intake reservoir",
+      "props": [
+        {
+          "kind": "tank",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "pipe",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "gauge",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Overflow Loft",
+      "architecture": "attic",
+      "lighting": "amber",
+      "landmark": "waterwheel",
+      "purpose": "The overflow wheel beneath the rafters",
+      "props": [
+        {
+          "kind": "waterwheel",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "beam",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "pipe",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Frame Gallery",
+      "architecture": "gallery",
+      "lighting": "paper",
+      "landmark": "frames",
+      "purpose": "Original photographs in their frames",
+      "props": [
+        {
+          "kind": "frames",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "bench",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "planter",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Counterweight",
+      "architecture": "industrial",
+      "lighting": "steel",
+      "landmark": "counterweight",
+      "purpose": "The suspended tidal counterweight",
+      "props": [
+        {
+          "kind": "counterweight",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "chain",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "hoist",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "gentoo": [
+    {
+      "name": "Loading Bay",
+      "architecture": "hangar",
+      "lighting": "rust",
+      "landmark": "freight",
+      "purpose": "Freight carts at the furnace mouth",
+      "props": [
+        {
+          "kind": "freight",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "crates",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "hoist",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Cooling Trench",
+      "architecture": "trench",
+      "lighting": "ice",
+      "landmark": "cooling",
+      "purpose": "Cooling pipes above the trench",
+      "props": [
+        {
+          "kind": "cooling",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "pipe",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "gauge",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Furnace Gantry",
+      "architecture": "vaulted",
+      "lighting": "ember",
+      "landmark": "furnace",
+      "purpose": "A furnace behind its iron safety screen",
+      "props": [
+        {
+          "kind": "furnace",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "anvil",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "chain",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Scrap Overlook",
+      "architecture": "roof",
+      "lighting": "rust",
+      "landmark": "scrap",
+      "purpose": "Sorted scrap and the city overlook",
+      "props": [
+        {
+          "kind": "scrap",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "hoist",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "beam",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Forksmith Yard",
+      "architecture": "yard",
+      "lighting": "ember",
+      "landmark": "forge",
+      "purpose": "The forksmith’s working yard",
+      "props": [
+        {
+          "kind": "forge",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "anvil",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "rack",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "fedora": [
+    {
+      "name": "Lift Well",
+      "architecture": "shaft",
+      "lighting": "steel",
+      "landmark": "lift",
+      "purpose": "A freight lift in its guide rails",
+      "props": [
+        {
+          "kind": "lift",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "chain",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "counterweight",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Survey Office",
+      "architecture": "office",
+      "lighting": "paper",
+      "landmark": "drafting",
+      "purpose": "Survey drawings of the broken tower",
+      "props": [
+        {
+          "kind": "drafting",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "charts",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "lamp",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Broken Mast",
+      "architecture": "roof",
+      "lighting": "dusk",
+      "landmark": "mast",
+      "purpose": "The fallen transmission mast",
+      "props": [
+        {
+          "kind": "mast",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "cable",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "crates",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Counterbalance",
+      "architecture": "cage",
+      "lighting": "rust",
+      "landmark": "balance",
+      "purpose": "Twin counterbalance drums",
+      "props": [
+        {
+          "kind": "balance",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "chain",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "gauge",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Observation Deck",
+      "architecture": "observatory",
+      "lighting": "dawn",
+      "landmark": "telescope",
+      "purpose": "The survey telescope on the open deck",
+      "props": [
+        {
+          "kind": "telescope",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "bench",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "charts",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "srv2003": [
+    {
+      "name": "Dead Letter Hall",
+      "architecture": "postal",
+      "lighting": "paper",
+      "landmark": "pigeonholes",
+      "purpose": "Undeliverable letters sorted by hand",
+      "props": [
+        {
+          "kind": "pigeonholes",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "clock",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "mailcart",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Sender Switch",
+      "architecture": "booth",
+      "lighting": "amber",
+      "landmark": "switchboard",
+      "purpose": "The manual sender exchange",
+      "props": [
+        {
+          "kind": "switchboard",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "mailbag",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "cable",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Recipient Vault",
+      "architecture": "vault",
+      "lighting": "steel",
+      "landmark": "safe",
+      "purpose": "Recipient addresses behind the vault door",
+      "props": [
+        {
+          "kind": "safe",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "pigeonholes",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "lamp",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Spool Walkway",
+      "architecture": "industrial",
+      "lighting": "rust",
+      "landmark": "spools",
+      "purpose": "Cable reels along the dispatch walkway",
+      "props": [
+        {
+          "kind": "spools",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "chain",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "mailcart",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Dispatch Roof",
+      "architecture": "roof",
+      "lighting": "dawn",
+      "landmark": "dispatch",
+      "purpose": "Dispatch flags above the sorting office",
+      "props": [
+        {
+          "kind": "dispatch",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "antenna",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "mailbag",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "ubuntu4": [
+    {
+      "name": "Old Gate",
+      "architecture": "courtyard",
+      "lighting": "moss",
+      "landmark": "gate",
+      "purpose": "The old district gate and abandoned bicycle",
+      "props": [
+        {
+          "kind": "gate",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "bicycle",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "planter",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Walled Orchard",
+      "architecture": "orchard",
+      "lighting": "sun",
+      "landmark": "fruitTree",
+      "purpose": "The orchard inside its brick wall",
+      "props": [
+        {
+          "kind": "fruitTree",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "baskets",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "bench",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Canal Walk",
+      "architecture": "arcade",
+      "lighting": "tide",
+      "landmark": "canal",
+      "purpose": "The footpath beside the neighborhood canal",
+      "props": [
+        {
+          "kind": "canal",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "footbridge",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "planter",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Neighbor Courtyard",
+      "architecture": "courtyard",
+      "lighting": "amber",
+      "landmark": "washing",
+      "purpose": "A shared courtyard with laundry overhead",
+      "props": [
+        {
+          "kind": "washing",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "table",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "planter",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Shelter",
+      "architecture": "cottage",
+      "lighting": "warm",
+      "landmark": "hearth",
+      "purpose": "Beds and a warm hearth for the evacuees",
+      "props": [
+        {
+          "kind": "hearth",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "beds",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "kettle",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "tiger": [
+    {
+      "name": "Service Yard",
+      "architecture": "yard",
+      "lighting": "steel",
+      "landmark": "generator",
+      "purpose": "The service generator and repair bench",
+      "props": [
+        {
+          "kind": "generator",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "tools",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "crates",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Blind Recess",
+      "architecture": "alcove",
+      "lighting": "dusk",
+      "landmark": "shelter",
+      "purpose": "A screened recess outside the patrol light",
+      "props": [
+        {
+          "kind": "shelter",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "lamp",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "bench",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Scanning Loft",
+      "architecture": "attic",
+      "lighting": "amber",
+      "landmark": "searchlight",
+      "purpose": "The rotating inspection lantern",
+      "props": [
+        {
+          "kind": "searchlight",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "ladder",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "charts",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Map Terminal",
+      "architecture": "office",
+      "lighting": "ice",
+      "landmark": "mapdesk",
+      "purpose": "The readable map and its radio receiver",
+      "props": [
+        {
+          "kind": "mapdesk",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "charts",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "radio",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Maintenance Drain",
+      "architecture": "sewer",
+      "lighting": "tide",
+      "landmark": "drain",
+      "purpose": "A maintenance outfall beneath the yard",
+      "props": [
+        {
+          "kind": "drain",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "pipe",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "grate",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "wvista": [
+    {
+      "name": "Viaduct Foot",
+      "architecture": "arcade",
+      "lighting": "rust",
+      "landmark": "viaduct",
+      "purpose": "Massive stone viaduct foundations",
+      "props": [
+        {
+          "kind": "viaduct",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "crates",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "planter",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Inspection Spiral",
+      "architecture": "rotunda",
+      "lighting": "steel",
+      "landmark": "spiral",
+      "purpose": "The inspection stair winding around its core",
+      "props": [
+        {
+          "kind": "spiral",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "searchlight",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "rail",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Broken Span",
+      "architecture": "ruin",
+      "lighting": "dawn",
+      "landmark": "brokenbridge",
+      "purpose": "The severed span and hanging cables",
+      "props": [
+        {
+          "kind": "brokenbridge",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "beam",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "cable",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Signal Alcove",
+      "architecture": "alcove",
+      "lighting": "amber",
+      "landmark": "signal",
+      "purpose": "A sheltered railway signal cabin",
+      "props": [
+        {
+          "kind": "signal",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "bench",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "radio",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Lamp Tower",
+      "architecture": "lighthouse",
+      "lighting": "dusk",
+      "landmark": "lantern",
+      "purpose": "The tall lantern above the district",
+      "props": [
+        {
+          "kind": "lantern",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "lens",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "ladder",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "leopard": [
+    {
+      "name": "Glass Vestibule",
+      "architecture": "glasshouse",
+      "lighting": "ice",
+      "landmark": "glassdoor",
+      "purpose": "The conservatory’s glazed entrance",
+      "props": [
+        {
+          "kind": "glassdoor",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "planter",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "bench",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Accession Wing",
+      "architecture": "gallery",
+      "lighting": "paper",
+      "landmark": "portrait",
+      "purpose": "An accession wall of unedited portraits",
+      "props": [
+        {
+          "kind": "portrait",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "files",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "reading",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Revision Wing",
+      "architecture": "studio",
+      "lighting": "dusk",
+      "landmark": "lighttable",
+      "purpose": "The revision studio and tracing table",
+      "props": [
+        {
+          "kind": "lighttable",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "frames",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "stool",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Conservatory Crown",
+      "architecture": "dome",
+      "lighting": "sun",
+      "landmark": "orrery",
+      "purpose": "A suspended optical crown beneath the dome",
+      "props": [
+        {
+          "kind": "orrery",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "prism",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "planter",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Unfinished Garden",
+      "architecture": "ruin",
+      "lighting": "moss",
+      "landmark": "trellis",
+      "purpose": "An unfinished garden growing through its frame",
+      "props": [
+        {
+          "kind": "trellis",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "wheelbarrow",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "planter",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "mint": [
+    {
+      "name": "Garden Gate",
+      "architecture": "garden",
+      "lighting": "moss",
+      "landmark": "arbor",
+      "purpose": "The small gate into the memorial garden",
+      "props": [
+        {
+          "kind": "arbor",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "watering",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "planter",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "First Stone",
+      "architecture": "courtyard",
+      "lighting": "sun",
+      "landmark": "inscription",
+      "purpose": "The first carved stone beneath the sun",
+      "props": [
+        {
+          "kind": "inscription",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "flowers",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "bench",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Quiet Basin",
+      "architecture": "pool",
+      "lighting": "tide",
+      "landmark": "fountain",
+      "purpose": "A quiet reflecting basin",
+      "props": [
+        {
+          "kind": "fountain",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "reeds",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "bench",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Second Stone",
+      "architecture": "grove",
+      "lighting": "dusk",
+      "landmark": "monument",
+      "purpose": "The second memorial under the trees",
+      "props": [
+        {
+          "kind": "monument",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "flowers",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "lantern",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Unmarked Path",
+      "architecture": "garden",
+      "lighting": "dawn",
+      "landmark": "path",
+      "purpose": "A path left deliberately unmarked",
+      "props": [
+        {
+          "kind": "path",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "bicycle",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "trellis",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "snowl": [
+    {
+      "name": "Airlock",
+      "architecture": "airlock",
+      "lighting": "steel",
+      "landmark": "pressuredoor",
+      "purpose": "Pressure suits beside the outer airlock",
+      "props": [
+        {
+          "kind": "pressuredoor",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "suits",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "gauge",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Cooling Chamber",
+      "architecture": "coldstore",
+      "lighting": "ice",
+      "landmark": "chiller",
+      "purpose": "The cold archive’s refrigeration plant",
+      "props": [
+        {
+          "kind": "chiller",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "pipe",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "icicles",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Power Mezzanine",
+      "architecture": "industrial",
+      "lighting": "amber",
+      "landmark": "dynamo",
+      "purpose": "Power distribution above the coolant lines",
+      "props": [
+        {
+          "kind": "dynamo",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "cable",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "gauge",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Cold Reel",
+      "architecture": "vault",
+      "lighting": "ice",
+      "landmark": "reelvault",
+      "purpose": "The original reel in its cold-storage cabinet",
+      "props": [
+        {
+          "kind": "reelvault",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "reels",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "thermometer",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Defrost Shaft",
+      "architecture": "shaft",
+      "lighting": "rust",
+      "landmark": "heater",
+      "purpose": "Defrost heaters in the return shaft",
+      "props": [
+        {
+          "kind": "heater",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "fan",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "pipe",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    },
+    {
+      "name": "Return Airlock",
+      "architecture": "airlock",
+      "lighting": "warm",
+      "landmark": "decontam",
+      "purpose": "The warm return chamber and coat rack",
+      "props": [
+        {
+          "kind": "decontam",
+          "x": 0.66,
+          "y": 0.6,
+          "scale": 1.04
+        },
+        {
+          "kind": "bench",
+          "x": 0.3,
+          "y": 0.46,
+          "scale": 0.62
+        },
+        {
+          "kind": "coats",
+          "x": 0.85,
+          "y": 0.76,
+          "scale": 0.42
+        }
+      ]
+    }
+  ],
+  "w7": [
+    {
+      "name": "Public Lobby",
+      "architecture": "station",
+      "lighting": "paper",
+      "landmark": "departures",
+      "purpose": "The public information hall",
+      "props": [
+        {
+          "kind": "departures",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "seats",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "clock",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Shelter Line",
+      "architecture": "arcade",
+      "lighting": "amber",
+      "landmark": "shelterline",
+      "purpose": "A waiting line leading to the shelters",
+      "props": [
+        {
+          "kind": "shelterline",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "beds",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "bags",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Public Record",
+      "architecture": "gallery",
+      "lighting": "ice",
+      "landmark": "publicboard",
+      "purpose": "The unedited record made public",
+      "props": [
+        {
+          "kind": "publicboard",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "reading",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "files",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Aerial Gantry",
+      "architecture": "gantry",
+      "lighting": "steel",
+      "landmark": "cabledrum",
+      "purpose": "Aerial cable drums over the city",
+      "props": [
+        {
+          "kind": "cabledrum",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "antenna",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "cable",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Transmitter Roof",
+      "architecture": "roof",
+      "lighting": "dawn",
+      "landmark": "transmitter",
+      "purpose": "The district’s broadcasting mast",
+      "props": [
+        {
+          "kind": "transmitter",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "dish",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "signal",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "w8": [
+    {
+      "name": "Split Concourse",
+      "architecture": "station",
+      "lighting": "steel",
+      "landmark": "concourse",
+      "purpose": "A split-level station concourse",
+      "props": [
+        {
+          "kind": "concourse",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "clock",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "kiosk",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "North Tile",
+      "architecture": "bay",
+      "lighting": "ice",
+      "landmark": "tilewall",
+      "purpose": "The blue north platform",
+      "props": [
+        {
+          "kind": "tilewall",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "bench",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "display",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "South Tile",
+      "architecture": "trench",
+      "lighting": "ember",
+      "landmark": "turnstiles",
+      "purpose": "The red south ticket barrier",
+      "props": [
+        {
+          "kind": "turnstiles",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "lockers",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "signpost",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Crossing Hall",
+      "architecture": "arcade",
+      "lighting": "paper",
+      "landmark": "crossing",
+      "purpose": "The crossing between both station wings",
+      "props": [
+        {
+          "kind": "crossing",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "departures",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "rail",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Audit Door",
+      "architecture": "vault",
+      "lighting": "dusk",
+      "landmark": "auditgate",
+      "purpose": "A guarded audit entrance",
+      "props": [
+        {
+          "kind": "auditgate",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "camera",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "files",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "kali": [
+    {
+      "name": "Audit Landing",
+      "architecture": "gantry",
+      "lighting": "dusk",
+      "landmark": "dish",
+      "purpose": "A receiving dish on the audit landing",
+      "props": [
+        {
+          "kind": "dish",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "cable",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "radio",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Raw Packet",
+      "architecture": "lab",
+      "lighting": "ice",
+      "landmark": "oscilloscope",
+      "purpose": "Unfiltered packets on the scope",
+      "props": [
+        {
+          "kind": "oscilloscope",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "spools",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "terminal",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Filter Cabinet",
+      "architecture": "coldstore",
+      "lighting": "steel",
+      "landmark": "filters",
+      "purpose": "A bank of physical filter cartridges",
+      "props": [
+        {
+          "kind": "filters",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "fan",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "pipe",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Comparison Desk",
+      "architecture": "office",
+      "lighting": "paper",
+      "landmark": "comparison",
+      "purpose": "Two records compared side by side",
+      "props": [
+        {
+          "kind": "comparison",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "charts",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "lamp",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Publication Shaft",
+      "architecture": "shaft",
+      "lighting": "amber",
+      "landmark": "press",
+      "purpose": "A publication press rising through the shaft",
+      "props": [
+        {
+          "kind": "press",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "paperroll",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "dispatch",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "w10": [
+    {
+      "name": "Agreement Hall",
+      "architecture": "chamber",
+      "lighting": "paper",
+      "landmark": "longtable",
+      "purpose": "A hall of unsigned agreements",
+      "props": [
+        {
+          "kind": "longtable",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "chairs",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "clock",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Acceptance Loop",
+      "architecture": "rotunda",
+      "lighting": "dusk",
+      "landmark": "turnstiles",
+      "purpose": "The repeating acceptance corridor",
+      "props": [
+        {
+          "kind": "turnstiles",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "display",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "rail",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Manual Override",
+      "architecture": "booth",
+      "lighting": "amber",
+      "landmark": "override",
+      "purpose": "A manual release behind the panel",
+      "props": [
+        {
+          "kind": "override",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "tools",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "gauge",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Pump Chamber",
+      "architecture": "cistern",
+      "lighting": "tide",
+      "landmark": "pump",
+      "purpose": "The evacuation pumping station",
+      "props": [
+        {
+          "kind": "pump",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "pipe",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "tank",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Release Walk",
+      "architecture": "harbor",
+      "lighting": "dawn",
+      "landmark": "evacboat",
+      "purpose": "A release pier for the rescued families",
+      "props": [
+        {
+          "kind": "evacboat",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "lifering",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "bags",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "catalina": [
+    {
+      "name": "Flood Stair",
+      "architecture": "shaft",
+      "lighting": "tide",
+      "landmark": "floodstair",
+      "purpose": "A stairwell cut by rising water",
+      "props": [
+        {
+          "kind": "floodstair",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "waterline",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "lifering",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Coastal Balcony",
+      "architecture": "bay",
+      "lighting": "dawn",
+      "landmark": "balcony",
+      "purpose": "A coastal lookout above the tide",
+      "props": [
+        {
+          "kind": "balcony",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "telescope",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "bench",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Evacuation Court",
+      "architecture": "courtyard",
+      "lighting": "warm",
+      "landmark": "rescuetent",
+      "purpose": "The evacuation assembly court",
+      "props": [
+        {
+          "kind": "rescuetent",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "bags",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "table",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Dry Shelter",
+      "architecture": "cottage",
+      "lighting": "amber",
+      "landmark": "bunks",
+      "purpose": "A dry shelter above the surge",
+      "props": [
+        {
+          "kind": "bunks",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "kettle",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "coats",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Lower Towpath",
+      "architecture": "sewer",
+      "lighting": "steel",
+      "landmark": "towpath",
+      "purpose": "The lower towpath and mooring posts",
+      "props": [
+        {
+          "kind": "towpath",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "bollard",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "pipe",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "bigsur": [
+    {
+      "name": "Causeway West",
+      "architecture": "harbor",
+      "lighting": "dawn",
+      "landmark": "causeway",
+      "purpose": "The western causeway approach",
+      "props": [
+        {
+          "kind": "causeway",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "bollard",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "crates",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Surge Cellar",
+      "architecture": "cellar",
+      "lighting": "tide",
+      "landmark": "surgetank",
+      "purpose": "A surge reservoir in the cellar",
+      "props": [
+        {
+          "kind": "surgetank",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "pipe",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "waterline",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Pump Gallery",
+      "architecture": "gallery",
+      "lighting": "steel",
+      "landmark": "pumparray",
+      "purpose": "Three pumps along the service gallery",
+      "props": [
+        {
+          "kind": "pumparray",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "gauge",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "tools",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Relief Tower",
+      "architecture": "lighthouse",
+      "lighting": "amber",
+      "landmark": "relief",
+      "purpose": "The pressure-relief tower",
+      "props": [
+        {
+          "kind": "relief",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "ladder",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "pipe",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "East Counterweight",
+      "architecture": "gantry",
+      "lighting": "rust",
+      "landmark": "counterweight",
+      "purpose": "The eastern causeway counterweight",
+      "props": [
+        {
+          "kind": "counterweight",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "hoist",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "cable",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "monterey": [
+    {
+      "name": "Settlement Table",
+      "architecture": "chamber",
+      "lighting": "warm",
+      "landmark": "negotiation",
+      "purpose": "A settlement table set for two",
+      "props": [
+        {
+          "kind": "negotiation",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "chairs",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "lamp",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Unsigning Room",
+      "architecture": "office",
+      "lighting": "paper",
+      "landmark": "eraserdesk",
+      "purpose": "The room where signatures are removed",
+      "props": [
+        {
+          "kind": "eraserdesk",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "files",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "bin",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Shredder Floor",
+      "architecture": "industrial",
+      "lighting": "ember",
+      "landmark": "shredder",
+      "purpose": "The archive shredder and its feed rollers",
+      "props": [
+        {
+          "kind": "shredder",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "paperroll",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "bin",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Archive Escape",
+      "architecture": "sewer",
+      "lighting": "steel",
+      "landmark": "escape",
+      "purpose": "A narrow service escape behind the archive",
+      "props": [
+        {
+          "kind": "escape",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "ladder",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "lamp",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Refusal Balcony",
+      "architecture": "bay",
+      "lighting": "dawn",
+      "landmark": "refusal",
+      "purpose": "A balcony where no signature is required",
+      "props": [
+        {
+          "kind": "refusal",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "bench",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "flowers",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "w11": [
+    {
+      "name": "Generated Lobby",
+      "architecture": "rotunda",
+      "lighting": "ice",
+      "landmark": "reception",
+      "purpose": "An immaculate generated reception desk",
+      "props": [
+        {
+          "kind": "reception",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "display",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "chairs",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Raw Input",
+      "architecture": "lab",
+      "lighting": "amber",
+      "landmark": "typewriter",
+      "purpose": "The original input, typed by hand",
+      "props": [
+        {
+          "kind": "typewriter",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "paperroll",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "lamp",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Reply Chamber",
+      "architecture": "dome",
+      "lighting": "dusk",
+      "landmark": "speakers",
+      "purpose": "A chamber built to repeat an answer",
+      "props": [
+        {
+          "kind": "speakers",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "terminal",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "cable",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Question Well",
+      "architecture": "cistern",
+      "lighting": "steel",
+      "landmark": "question",
+      "purpose": "A deep well that returns the question",
+      "props": [
+        {
+          "kind": "question",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "chain",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "mirror",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Auditor Court",
+      "architecture": "chamber",
+      "lighting": "paper",
+      "landmark": "tribunal",
+      "purpose": "An auditor’s raised hearing desk",
+      "props": [
+        {
+          "kind": "tribunal",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "chairs",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "files",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    },
+    {
+      "name": "Boundary Door",
+      "architecture": "vault",
+      "lighting": "rust",
+      "landmark": "barrier",
+      "purpose": "The final generated boundary",
+      "props": [
+        {
+          "kind": "barrier",
+          "x": 0.66,
+          "y": 0.6,
+          "scale": 1.04
+        },
+        {
+          "kind": "camera",
+          "x": 0.3,
+          "y": 0.46,
+          "scale": 0.62
+        },
+        {
+          "kind": "clock",
+          "x": 0.85,
+          "y": 0.76,
+          "scale": 0.42
+        }
+      ]
+    }
+  ],
+  "sequoia": [
+    {
+      "name": "Root Landing",
+      "architecture": "grove",
+      "lighting": "moss",
+      "landmark": "rootarch",
+      "purpose": "The landing beneath the old roots",
+      "props": [
+        {
+          "kind": "rootarch",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "reeds",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "planter",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Western Sluice",
+      "architecture": "trench",
+      "lighting": "tide",
+      "landmark": "sluice",
+      "purpose": "The western sluice gates",
+      "props": [
+        {
+          "kind": "sluice",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "waterwheel",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "pipe",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Root Canopy",
+      "architecture": "canopy",
+      "lighting": "sun",
+      "landmark": "canopy",
+      "purpose": "A high platform woven between branches",
+      "props": [
+        {
+          "kind": "canopy",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "nest",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "lantern",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Return Channel",
+      "architecture": "pool",
+      "lighting": "ice",
+      "landmark": "aqueduct",
+      "purpose": "The reservoir’s return channel",
+      "props": [
+        {
+          "kind": "aqueduct",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "reeds",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "grate",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Eastern Sluice",
+      "architecture": "gantry",
+      "lighting": "amber",
+      "landmark": "floodgate",
+      "purpose": "The elevated eastern sluice",
+      "props": [
+        {
+          "kind": "floodgate",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "gauge",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "chain",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    },
+    {
+      "name": "Tower Foot",
+      "architecture": "ruin",
+      "lighting": "dusk",
+      "landmark": "towerbase",
+      "purpose": "Roots gripping the foot of the inner tower",
+      "props": [
+        {
+          "kind": "towerbase",
+          "x": 0.66,
+          "y": 0.6,
+          "scale": 1.04
+        },
+        {
+          "kind": "rootarch",
+          "x": 0.3,
+          "y": 0.46,
+          "scale": 0.62
+        },
+        {
+          "kind": "beam",
+          "x": 0.85,
+          "y": 0.76,
+          "scale": 0.42
+        }
+      ]
+    }
+  ],
+  "tahoe": [
+    {
+      "name": "Glass Foyer",
+      "architecture": "glasshouse",
+      "lighting": "ice",
+      "landmark": "glassdoor",
+      "purpose": "The glass foyer of the inner spire",
+      "props": [
+        {
+          "kind": "glassdoor",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "mirror",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "bench",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Lower Reflection",
+      "architecture": "pool",
+      "lighting": "dusk",
+      "landmark": "reflection",
+      "purpose": "The flooded lower reflection",
+      "props": [
+        {
+          "kind": "reflection",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "shards",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "waterline",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Spiral Service",
+      "architecture": "rotunda",
+      "lighting": "steel",
+      "landmark": "spiral",
+      "purpose": "The spiral service stair",
+      "props": [
+        {
+          "kind": "spiral",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "tools",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "cable",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Broken Looking Glass",
+      "architecture": "ruin",
+      "lighting": "amber",
+      "landmark": "brokenmirror",
+      "purpose": "The shattered looking glass",
+      "props": [
+        {
+          "kind": "brokenmirror",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "shards",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "frames",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Sentinel Balcony",
+      "architecture": "bay",
+      "lighting": "rust",
+      "landmark": "sentinelstand",
+      "purpose": "A sentinel’s post on the balcony",
+      "props": [
+        {
+          "kind": "sentinelstand",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "shield",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "lantern",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    },
+    {
+      "name": "Backstage Bridge",
+      "architecture": "gantry",
+      "lighting": "warm",
+      "landmark": "flysystem",
+      "purpose": "The bridge into the theatre’s fly tower",
+      "props": [
+        {
+          "kind": "flysystem",
+          "x": 0.66,
+          "y": 0.6,
+          "scale": 1.04
+        },
+        {
+          "kind": "curtain",
+          "x": 0.3,
+          "y": 0.46,
+          "scale": 0.62
+        },
+        {
+          "kind": "crates",
+          "x": 0.85,
+          "y": 0.76,
+          "scale": 0.42
+        }
+      ]
+    }
+  ],
+  "wxph": [
+    {
+      "name": "Unlit Porch",
+      "architecture": "cottage",
+      "lighting": "night",
+      "landmark": "rocker",
+      "purpose": "An empty chair on an unlit porch",
+      "props": [
+        {
+          "kind": "rocker",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "lantern",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "coats",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Wrong Stair",
+      "architecture": "attic",
+      "lighting": "dusk",
+      "landmark": "wrongstair",
+      "purpose": "A stair that ends against the wall",
+      "props": [
+        {
+          "kind": "wrongstair",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "frames",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "clock",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Reversed Hall",
+      "architecture": "gallery",
+      "lighting": "night",
+      "landmark": "reverseclock",
+      "purpose": "A hall whose clock runs the wrong way",
+      "props": [
+        {
+          "kind": "reverseclock",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "mirror",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "chairs",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Unrecorded Room",
+      "architecture": "office",
+      "lighting": "amber",
+      "landmark": "taperecorder",
+      "purpose": "A recording with no corresponding photograph",
+      "props": [
+        {
+          "kind": "taperecorder",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "blankframe",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "files",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Night Window",
+      "architecture": "bay",
+      "lighting": "night",
+      "landmark": "nightwindow",
+      "purpose": "A single lit window in the unrecorded night",
+      "props": [
+        {
+          "kind": "nightwindow",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "curtain",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "stool",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "arch": [
+    {
+      "name": "Garden Gate",
+      "architecture": "garden",
+      "lighting": "sun",
+      "landmark": "arbor",
+      "purpose": "The unlocked gate into Square’s garden",
+      "props": [
+        {
+          "kind": "arbor",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "flowers",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "bicycle",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Water Channel",
+      "architecture": "pool",
+      "lighting": "tide",
+      "landmark": "footbridge",
+      "purpose": "A narrow bridge over the garden channel",
+      "props": [
+        {
+          "kind": "footbridge",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "reeds",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "watering",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Photograph Alcove",
+      "architecture": "alcove",
+      "lighting": "warm",
+      "landmark": "familyphoto",
+      "purpose": "The unedited family photograph",
+      "props": [
+        {
+          "kind": "familyphoto",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "bench",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "flowers",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "House Veranda",
+      "architecture": "cottage",
+      "lighting": "paper",
+      "landmark": "veranda",
+      "purpose": "An ordinary veranda, finally home",
+      "props": [
+        {
+          "kind": "veranda",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "kettle",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "rocker",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Evening Path",
+      "architecture": "grove",
+      "lighting": "dusk",
+      "landmark": "evening",
+      "purpose": "The evening path beside the house",
+      "props": [
+        {
+          "kind": "evening",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "lantern",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "bench",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "steam": [
+    {
+      "name": "Departure Lobby",
+      "architecture": "station",
+      "lighting": "paper",
+      "landmark": "departures",
+      "purpose": "The departure board with unfinished journeys",
+      "props": [
+        {
+          "kind": "departures",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "clock",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "seats",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Missed Platform",
+      "architecture": "railway",
+      "lighting": "dusk",
+      "landmark": "train",
+      "purpose": "The train that never left the platform",
+      "props": [
+        {
+          "kind": "train",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "bags",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "signal",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Concourse Roof",
+      "architecture": "roof",
+      "lighting": "dawn",
+      "landmark": "stationclock",
+      "purpose": "The roof above the old concourse",
+      "props": [
+        {
+          "kind": "stationclock",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "vents",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "birds",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Open Shelter",
+      "architecture": "pavilion",
+      "lighting": "warm",
+      "landmark": "shelter",
+      "purpose": "An open shelter without a departure condition",
+      "props": [
+        {
+          "kind": "shelter",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "kettle",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "bench",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    }
+  ],
+  "chromeos": [
+    {
+      "name": "Window Exchange",
+      "architecture": "arcade",
+      "lighting": "ice",
+      "landmark": "windows",
+      "purpose": "The neighborhood window exchange",
+      "props": [
+        {
+          "kind": "windows",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "switchboard",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "cable",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "First Voice",
+      "architecture": "cottage",
+      "lighting": "warm",
+      "landmark": "radio",
+      "purpose": "The first voice at a kitchen window",
+      "props": [
+        {
+          "kind": "radio",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "reading",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "flowers",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Second Voice",
+      "architecture": "cellar",
+      "lighting": "amber",
+      "landmark": "gramophone",
+      "purpose": "The second voice on an old recording",
+      "props": [
+        {
+          "kind": "gramophone",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "reels",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "stool",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Last Reply",
+      "architecture": "attic",
+      "lighting": "dusk",
+      "landmark": "telephone",
+      "purpose": "The last reply beside the dormer",
+      "props": [
+        {
+          "kind": "telephone",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "table",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "lamp",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Goodbye Bridge",
+      "architecture": "harbor",
+      "lighting": "dawn",
+      "landmark": "goodbye",
+      "purpose": "The bridge where the conversation can end",
+      "props": [
+        {
+          "kind": "goodbye",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "bench",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "lantern",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "rhapsody": [
+    {
+      "name": "Custodian Desk",
+      "architecture": "office",
+      "lighting": "warm",
+      "landmark": "custodian",
+      "purpose": "The custodian’s desk and handwritten index",
+      "props": [
+        {
+          "kind": "custodian",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "lamp",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "kettle",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "First Index",
+      "architecture": "postal",
+      "lighting": "paper",
+      "landmark": "cardcatalog",
+      "purpose": "The first half of the original index",
+      "props": [
+        {
+          "kind": "cardcatalog",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "books",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "stool",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Sealed Copy",
+      "architecture": "vault",
+      "lighting": "dusk",
+      "landmark": "sealedreel",
+      "purpose": "An untouched copy behind its wax seal",
+      "props": [
+        {
+          "kind": "sealedreel",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "chain",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "safe",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Second Index",
+      "architecture": "attic",
+      "lighting": "amber",
+      "landmark": "indexwheel",
+      "purpose": "The index wheel in the upper archive",
+      "props": [
+        {
+          "kind": "indexwheel",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "files",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "ladder",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Public Vault",
+      "architecture": "chamber",
+      "lighting": "ice",
+      "landmark": "publicvault",
+      "purpose": "A vault whose contents belong to everyone",
+      "props": [
+        {
+          "kind": "publicvault",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "reading",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "publicboard",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "server2025": [
+    {
+      "name": "Boundary Desk",
+      "architecture": "office",
+      "lighting": "steel",
+      "landmark": "boundarydesk",
+      "purpose": "An officer’s boundary-control desk",
+      "props": [
+        {
+          "kind": "boundarydesk",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "camera",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "files",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Closure Trench",
+      "architecture": "trench",
+      "lighting": "ember",
+      "landmark": "closinggate",
+      "purpose": "The automatic closure trench",
+      "props": [
+        {
+          "kind": "closinggate",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "chain",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "grate",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Order Spool",
+      "architecture": "postal",
+      "lighting": "paper",
+      "landmark": "orderspool",
+      "purpose": "The standing order on its endless spool",
+      "props": [
+        {
+          "kind": "orderspool",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "spools",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "typewriter",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Release Tower",
+      "architecture": "lighthouse",
+      "lighting": "dawn",
+      "landmark": "release",
+      "purpose": "A release signal above the boundary",
+      "props": [
+        {
+          "kind": "release",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "lantern",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "dispatch",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Open Gate",
+      "architecture": "yard",
+      "lighting": "sun",
+      "landmark": "opengate",
+      "purpose": "The boundary gate held open",
+      "props": [
+        {
+          "kind": "opengate",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "flowers",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "signpost",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "omni": [
+    {
+      "name": "Unclaimed Gate",
+      "architecture": "garden",
+      "lighting": "dawn",
+      "landmark": "opengate",
+      "purpose": "A gate with no owner’s mark",
+      "props": [
+        {
+          "kind": "opengate",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "reeds",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "flowers",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Unowned Record",
+      "architecture": "alcove",
+      "lighting": "paper",
+      "landmark": "unowned",
+      "purpose": "The record left without a name",
+      "props": [
+        {
+          "kind": "unowned",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "reading",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "lamp",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Open Morning",
+      "architecture": "grove",
+      "lighting": "sun",
+      "landmark": "morning",
+      "purpose": "An open morning without instructions",
+      "props": [
+        {
+          "kind": "morning",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "bench",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "birds",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Empty Throne",
+      "architecture": "chamber",
+      "lighting": "dusk",
+      "landmark": "emptythrone",
+      "purpose": "The throne left deliberately empty",
+      "props": [
+        {
+          "kind": "emptythrone",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "curtain",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "flowers",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    }
+  ],
+  "custom": [
+    {
+      "name": "Unmapped Junction",
+      "architecture": "ruin",
+      "lighting": "dusk",
+      "landmark": "junction",
+      "purpose": "An unmapped junction with no false directions",
+      "props": [
+        {
+          "kind": "junction",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "signpost",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "beam",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Unverified Room",
+      "architecture": "lab",
+      "lighting": "ice",
+      "landmark": "workbench",
+      "purpose": "A district whose history is not yet verified",
+      "props": [
+        {
+          "kind": "workbench",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "charts",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "terminal",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Found Record",
+      "architecture": "office",
+      "lighting": "paper",
+      "landmark": "foundrecord",
+      "purpose": "The evidence that can actually be confirmed",
+      "props": [
+        {
+          "kind": "foundrecord",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "files",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "lamp",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Provisional Loft",
+      "architecture": "attic",
+      "lighting": "amber",
+      "landmark": "provisional",
+      "purpose": "A temporary survey loft",
+      "props": [
+        {
+          "kind": "provisional",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "tools",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "crates",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Open Question",
+      "architecture": "observatory",
+      "lighting": "dawn",
+      "landmark": "openquestion",
+      "purpose": "An observation point left open to discovery",
+      "props": [
+        {
+          "kind": "openquestion",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "telescope",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "bench",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "annexLanding": [
+    {
+      "name": "Eastern Mooring",
+      "architecture": "harbor",
+      "lighting": "dawn",
+      "landmark": "airship",
+      "purpose": "The annex’s eastern airship mooring",
+      "props": [
+        {
+          "kind": "airship",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "bollard",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "crates",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Admission Office",
+      "architecture": "office",
+      "lighting": "paper",
+      "landmark": "admissions",
+      "purpose": "An admission ledger beside the ticket window",
+      "props": [
+        {
+          "kind": "admissions",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "clock",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "files",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Baggage Well",
+      "architecture": "cellar",
+      "lighting": "rust",
+      "landmark": "luggage",
+      "purpose": "Unclaimed baggage in the landing well",
+      "props": [
+        {
+          "kind": "luggage",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "hoist",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "bags",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Annex Approach",
+      "architecture": "arcade",
+      "lighting": "ice",
+      "landmark": "annexmodel",
+      "purpose": "The approach to the Records Annex",
+      "props": [
+        {
+          "kind": "annexmodel",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "planter",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "signpost",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    }
+  ],
+  "foundryGate": [
+    {
+      "name": "Freight Lock",
+      "architecture": "cistern",
+      "lighting": "tide",
+      "landmark": "lockgate",
+      "purpose": "The flooded freight lock",
+      "props": [
+        {
+          "kind": "lockgate",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "bollard",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "pipe",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Crank House",
+      "architecture": "cottage",
+      "lighting": "rust",
+      "landmark": "crank",
+      "purpose": "A hand-cranked lock mechanism",
+      "props": [
+        {
+          "kind": "crank",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "tools",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "chain",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Overflow",
+      "architecture": "trench",
+      "lighting": "steel",
+      "landmark": "overflow",
+      "purpose": "The overflow channel beside the works",
+      "props": [
+        {
+          "kind": "overflow",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "waterline",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "gauge",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Loading Crown",
+      "architecture": "gantry",
+      "lighting": "ember",
+      "landmark": "loadingcrane",
+      "purpose": "The loading crown above the furnace",
+      "props": [
+        {
+          "kind": "loadingcrane",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "freight",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "cable",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    }
+  ],
+  "neighborGate": [
+    {
+      "name": "Service Gate",
+      "architecture": "yard",
+      "lighting": "steel",
+      "landmark": "servicegate",
+      "purpose": "The gate into the occupied district",
+      "props": [
+        {
+          "kind": "servicegate",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "tools",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "bicycle",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Old Orchard",
+      "architecture": "orchard",
+      "lighting": "moss",
+      "landmark": "oldtree",
+      "purpose": "The orchard that survived reconstruction",
+      "props": [
+        {
+          "kind": "oldtree",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "baskets",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "bench",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Lower Lane",
+      "architecture": "arcade",
+      "lighting": "dusk",
+      "landmark": "streetlamp",
+      "purpose": "The lower lane between neighbors’ houses",
+      "props": [
+        {
+          "kind": "streetlamp",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "washing",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "planter",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Shelter Porch",
+      "architecture": "cottage",
+      "lighting": "warm",
+      "landmark": "porch",
+      "purpose": "A porch light kept on for the missing",
+      "props": [
+        {
+          "kind": "porch",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "kettle",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "coats",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    }
+  ],
+  "glassGate": [
+    {
+      "name": "Conservatory Threshold",
+      "architecture": "glasshouse",
+      "lighting": "sun",
+      "landmark": "conservatory",
+      "purpose": "The conservatory’s tall glazed threshold",
+      "props": [
+        {
+          "kind": "conservatory",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "planter",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "prism",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "District Exchange",
+      "architecture": "postal",
+      "lighting": "amber",
+      "landmark": "exchange",
+      "purpose": "A manual district exchange",
+      "props": [
+        {
+          "kind": "exchange",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "telephone",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "cable",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Vault Bus",
+      "architecture": "industrial",
+      "lighting": "ice",
+      "landmark": "vaultbus",
+      "purpose": "The protected line to the cold vault",
+      "props": [
+        {
+          "kind": "vaultbus",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "cable",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "gauge",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Return Circuit",
+      "architecture": "rotunda",
+      "lighting": "dusk",
+      "landmark": "returncircuit",
+      "purpose": "The physical return circuit",
+      "props": [
+        {
+          "kind": "returncircuit",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "spools",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "terminal",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    }
+  ],
+  "broadcastGate": [
+    {
+      "name": "Station Approach",
+      "architecture": "yard",
+      "lighting": "dawn",
+      "landmark": "stationfront",
+      "purpose": "The approach to the broadcast station",
+      "props": [
+        {
+          "kind": "stationfront",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "bicycle",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "clock",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Inspection Booth",
+      "architecture": "booth",
+      "lighting": "amber",
+      "landmark": "inspection",
+      "purpose": "The inspection booth and its shutters",
+      "props": [
+        {
+          "kind": "inspection",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "searchlight",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "chairs",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Silent Underpass",
+      "architecture": "sewer",
+      "lighting": "night",
+      "landmark": "underpass",
+      "purpose": "A silent route beneath the aerial lines",
+      "props": [
+        {
+          "kind": "underpass",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "grate",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "pipe",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Public Stairs",
+      "architecture": "shaft",
+      "lighting": "ice",
+      "landmark": "publicstair",
+      "purpose": "Public stairs up to the transmitter",
+      "props": [
+        {
+          "kind": "publicstair",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "publicboard",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "rail",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    }
+  ],
+  "tideGate": [
+    {
+      "name": "Alarm Dock",
+      "architecture": "harbor",
+      "lighting": "rust",
+      "landmark": "alarmbell",
+      "purpose": "The coastal alarm dock",
+      "props": [
+        {
+          "kind": "alarmbell",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "lifering",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "bollard",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Intake Well",
+      "architecture": "cistern",
+      "lighting": "tide",
+      "landmark": "intake",
+      "purpose": "The surge intake below the sea wall",
+      "props": [
+        {
+          "kind": "intake",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "pipe",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "grate",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Pump Stair",
+      "architecture": "shaft",
+      "lighting": "steel",
+      "landmark": "pumpstair",
+      "purpose": "A pump stair rising from the flooded well",
+      "props": [
+        {
+          "kind": "pumpstair",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "gauge",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "tools",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Dry Crossing",
+      "architecture": "garden",
+      "lighting": "sun",
+      "landmark": "drybridge",
+      "purpose": "A dry crossing above the evacuation route",
+      "props": [
+        {
+          "kind": "drybridge",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "flowers",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "bags",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Coastal Landing",
+      "architecture": "bay",
+      "lighting": "dawn",
+      "landmark": "coastguard",
+      "purpose": "The coastal landing and rescue lookout",
+      "props": [
+        {
+          "kind": "coastguard",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "telescope",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "lifering",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ],
+  "boundaryGate": [
+    {
+      "name": "Signature Hall",
+      "architecture": "chamber",
+      "lighting": "paper",
+      "landmark": "signatures",
+      "purpose": "The signature hall at the district boundary",
+      "props": [
+        {
+          "kind": "signatures",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "chairs",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "clock",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Original Refusal",
+      "architecture": "postal",
+      "lighting": "amber",
+      "landmark": "original",
+      "purpose": "The original refusal, still on paper",
+      "props": [
+        {
+          "kind": "original",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "files",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "typewriter",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Standing Order",
+      "architecture": "trench",
+      "lighting": "rust",
+      "landmark": "standingorder",
+      "purpose": "An order that outlived its author",
+      "props": [
+        {
+          "kind": "standingorder",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "orderspool",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "chain",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Unsigned Door",
+      "architecture": "vault",
+      "lighting": "ice",
+      "landmark": "unsigned",
+      "purpose": "A door that does not require consent",
+      "props": [
+        {
+          "kind": "unsigned",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "blankframe",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "lamp",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    }
+  ],
+  "rootGate": [
+    {
+      "name": "Open District Gate",
+      "architecture": "garden",
+      "lighting": "sun",
+      "landmark": "districtgate",
+      "purpose": "The open gate back into the district",
+      "props": [
+        {
+          "kind": "districtgate",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "flowers",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "bicycle",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Western Root",
+      "architecture": "grove",
+      "lighting": "moss",
+      "landmark": "westernroot",
+      "purpose": "The western root breaking into the reservoir",
+      "props": [
+        {
+          "kind": "westernroot",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "reeds",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "pipe",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Return Power",
+      "architecture": "gantry",
+      "lighting": "amber",
+      "landmark": "turbine",
+      "purpose": "The district’s return-power turbine",
+      "props": [
+        {
+          "kind": "turbine",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "cable",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "gauge",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Last Reservoir",
+      "architecture": "cistern",
+      "lighting": "ice",
+      "landmark": "reservoir",
+      "purpose": "The last reservoir below the spire",
+      "props": [
+        {
+          "kind": "reservoir",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "waterline",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "rootarch",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    }
+  ],
+  "concertDoor": [
+    {
+      "name": "Service Entrance",
+      "architecture": "theatre",
+      "lighting": "warm",
+      "landmark": "stagedoor",
+      "purpose": "The theatre’s working service entrance",
+      "props": [
+        {
+          "kind": "stagedoor",
+          "x": 0.56,
+          "y": 0.55,
+          "scale": 1.12
+        },
+        {
+          "kind": "crates",
+          "x": 0.22,
+          "y": 0.69,
+          "scale": 0.58
+        },
+        {
+          "kind": "coats",
+          "x": 0.84,
+          "y": 0.53,
+          "scale": 0.64
+        }
+      ]
+    },
+    {
+      "name": "Record Safe",
+      "architecture": "vault",
+      "lighting": "amber",
+      "landmark": "recordsafe",
+      "purpose": "The evidence safe behind the stage",
+      "props": [
+        {
+          "kind": "recordsafe",
+          "x": 0.38,
+          "y": 0.56,
+          "scale": 1.02
+        },
+        {
+          "kind": "reels",
+          "x": 0.76,
+          "y": 0.46,
+          "scale": 0.75
+        },
+        {
+          "kind": "lamp",
+          "x": 0.17,
+          "y": 0.79,
+          "scale": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Lighting Bridge",
+      "architecture": "gantry",
+      "lighting": "steel",
+      "landmark": "lighting",
+      "purpose": "The lighting bridge and its fly ropes",
+      "props": [
+        {
+          "kind": "lighting",
+          "x": 0.68,
+          "y": 0.49,
+          "scale": 1.16
+        },
+        {
+          "kind": "searchlight",
+          "x": 0.25,
+          "y": 0.57,
+          "scale": 0.72
+        },
+        {
+          "kind": "cable",
+          "x": 0.47,
+          "y": 0.8,
+          "scale": 0.45
+        }
+      ]
+    },
+    {
+      "name": "Piano Loft",
+      "architecture": "attic",
+      "lighting": "warm",
+      "landmark": "upright",
+      "purpose": "A rehearsal piano in the musicians’ loft",
+      "props": [
+        {
+          "kind": "upright",
+          "x": 0.49,
+          "y": 0.58,
+          "scale": 1.18
+        },
+        {
+          "kind": "musicstand",
+          "x": 0.19,
+          "y": 0.46,
+          "scale": 0.65
+        },
+        {
+          "kind": "stool",
+          "x": 0.81,
+          "y": 0.73,
+          "scale": 0.58
+        }
+      ]
+    },
+    {
+      "name": "Curtain",
+      "architecture": "theatre",
+      "lighting": "dusk",
+      "landmark": "curtain",
+      "purpose": "The last curtain before Arch’s recital",
+      "props": [
+        {
+          "kind": "curtain",
+          "x": 0.39,
+          "y": 0.48,
+          "scale": 1.1
+        },
+        {
+          "kind": "musicstand",
+          "x": 0.75,
+          "y": 0.72,
+          "scale": 0.72
+        },
+        {
+          "kind": "footlights",
+          "x": 0.16,
+          "y": 0.76,
+          "scale": 0.47
+        }
+      ]
+    }
+  ]
+}

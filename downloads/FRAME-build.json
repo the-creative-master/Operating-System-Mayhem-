@@ -1,0 +1,14 @@
+{
+  "build": "FRAME rebuild 1 · 12 chapters",
+  "sha256": {
+    "index.html": "04c23061b586249d6e2d9ca9bd4185156b57f3ed44c173962e6282629318daf2",
+    "downloads/Operating-System-Mayhem.html": "0385b5dc92275940f2e1c91585a2a32ffa723b36dd72657c198d230d03329f85",
+    "src/frame-content.js": "6324acceedab03b1df3c4a8270d12abd1f3b1bc3d82524a7f827f1f5e368b53c",
+    "src/frame-runtime.js": "2212e2f6836cbcedfba7746c6bfea90016825977cb0f9f2ac23783820db4be76",
+    "src/frame-presentation.js": "e70dba716b5b23fcc9cd66f45d1a384f487ba94871056f77b856aadf9e645c56",
+    "src/frame-editor.js": "65d2f581c119ebccecdc2db7949e549a74595cf4de29bbd9357010102a3474a2",
+    "src/frame-integration.js": "215367a89ac76a9f1547ac66c5f5a6da21bd7fbfd7512f9b7efceac4bfc8c5e3",
+    "tools/embed-frame.cjs": "89c3f1dfaf27d5ed1662c0082280731dc430de2a03024a1eae35011e13099138",
+    "assets/audio/chopin-op32-no2.mp3": "38f0ace7ab60216dfd1c5f39fbd9e0ebdf060070c9c15e00c7522c3ecf8970e6"
+  }
+}
