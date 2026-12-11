@@ -39,18 +39,22 @@ Move/jump controls are unchanged. **E** edits or applies, **R** returns to the l
 
 Chapter checkpoints, tools and completion save separately as `osm2.boot-queue.v1`; prologue fragments/conversations and earlier FRAME saves are not reset. A finished chapter can be replayed independently.
 
-### First boss: Mac OS System 6
+### First boss: the actual earlier Mac OS System 6
 
-**Fight immediately:** refresh the preview, press **Escape → Fight System 6**. This boss-select route works even if you already completed Chapter 1, and does not grant or reset chapter progress. The story encounter now guards the Boot Queue exit. The BIOS prologue itself remains boss-free.
+**Fight immediately:** refresh the preview, press **Escape → Fight System 6**. This is **THE GARDEN OF EDEN** from the preserved earlier FRAME build, not the subsequently invented Mac-shaped Cut boss (that replacement has been removed).
 
-- **A/D or arrows:** dodge the marked cursor columns.
-- **Space:** jump the incoming floor scanline.
-- **Hold E / on-screen Cut:** attack during the clearly marked armor openings. Armored cuts do no damage.
-- **Phase 2:** System 6 splits into exactly six pieces, each with its own health. The faster attack cycle adds a three-column erase pattern.
-- **R** retries only the fight. Defeat also has a retry button; your route edits stay saved.
-- Pause can return to the checkpoint. A story encounter reloads at the boss checkpoint with fresh health; winning writes its own persistent cleared flag.
+The earlier engine's boss artwork, attack code, projectile systems, normal stats (100K boss HP; Chapter 1 profile 100 player HP / 1K ATK), damage rules, six-fragment phase and combat controls are retained. The entire earlier engine script is embedded without combat edits; only its unrelated Arch MP3 data is omitted. A sandboxed local frame gives that engine ephemeral saves and bridges victory/exit to the Boot Queue. It cannot read or overwrite the old campaign or FRAME progress.
 
-Existing pre-boss Chapter 1 completions stay completed, with boss select available independently.
+**Original controls:** A/D or arrows move; mouse aims; **J** fires; **W/Space** runs the jetpack; **Shift** dashes; **F** toggles auto-fire; **P** pauses; **R** retries after defeat; **B** flees back to the chapter checkpoint. The earlier touch joystick/aim controls remain available. These are the earlier boss's controls; there is still no J mechanic in the BIOS prologue.
+
+Boss select works even on completed Chapter 1 saves. Story mode uses the same encounter at the Boot Queue exit. Its checkpoint means defeat does not replay the route. Existing chapter completions remain completed; wins against the removed replacement are not labelled wins against the earlier engine.
+
+```sh
+node tools/embed-earlier-system6.cjs         # package the pinned preserved release
+node tools/embed-earlier-system6.cjs --check # verify the embedded payload
+```
+
+The source release is `downloads/Operating-System-Mayhem.html` from **b241f6b**, verified against its existing SHA-256 manifest. The wrapper changes only save isolation and chapter handoff, not boss behavior.
 
 ### Live preview
 
@@ -73,7 +77,7 @@ NODE_PATH=$PWD/.cache/browser/node_modules LD_LIBRARY_PATH=$PWD/.cache/browser-l
 NODE_PATH=$PWD/.cache/browser/node_modules LD_LIBRARY_PATH=$PWD/.cache/browser-libs/lib node tests/browser-bios-focus.cjs
 ```
 
-The first test traverses the game through keyboard and synthetic touch inputs, collects ten fragments, completes all three conversations, reloads a checkpoint and walks through the zoom/title ending. The second covers collapse/recovery, changing rows, pause/dialogue safety and save validation; it uses fixtures for isolated state checks. The System 6 test deliberately takes real attacks to defeat, retries, then wins both phases using only observed tells and keyboard/pointer input—no HP, damage, invulnerability or phase injections. The Boot Queue test completes both keyboard and synthetic-touch routes without position/progression injection: wrong edits, real wall/platform changes, jumps, a scrub-carried player, checkpoint/completion reload, chapter replay and save isolation. Screenshots go in `.cache/bios-review/` and `.cache/boot-review/`. These checks are not a substitute for human art, difficulty, accessibility or real-device review.
+The first test traverses the game through keyboard and synthetic touch inputs, collects ten fragments, completes all three conversations, reloads a checkpoint and walks through the zoom/title ending. The second covers collapse/recovery, changing rows, pause/dialogue safety and save validation; it uses fixtures for isolated state checks. The System 6 test compares the full embedded engine script byte-for-byte with the preserved release (apart from the unrelated Arch audio data), verifies its identity/stats, exercises actual keyboard/touch shooting, and tests isolated saves and B/flee return. Death/retry and phase/win progression use explicitly labelled canonical damage fixtures. The Boot Queue traversal uses real keyboard and synthetic-touch inputs for its tools/jumps, followed by that labelled earlier-engine victory fixture. **These are not input-only wins against the original boss, nor human difficulty testing.** Screenshots go in `.cache/bios-review/` and `.cache/boot-review/`. These checks are not a substitute for human art, difficulty, accessibility or real-device review.
 
 ### Earlier FRAME release
 

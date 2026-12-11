@@ -20,11 +20,11 @@ class GamePreview(SimpleHTTPRequestHandler):
             return
         if path == '/':
             self.send_response(302)
-            self.send_header('Location', '/index.html?build=system6-boss-1')
+            self.send_header('Location', '/index.html?build=earlier-system6-1')
             self.end_headers()
             return
         if path == '/__build':
-            data = json.dumps({'build': 'OSM2 BIOS + Boot Queue + System 6', 'file': 'index.html', 'sha256': hashlib.sha256((ROOT / 'index.html').read_bytes()).hexdigest()}).encode()
+            data = json.dumps({'build': 'OSM2 with earlier Garden of Eden encounter', 'file': 'index.html', 'sha256': hashlib.sha256((ROOT / 'index.html').read_bytes()).hexdigest()}).encode()
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')
             self.send_header('Content-Length', str(len(data)))
@@ -45,7 +45,7 @@ class GamePreview(SimpleHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store, max-age=0, must-revalidate')
         self.send_header('Pragma', 'no-cache')
         self.send_header('Expires', '0')
-        self.send_header('X-Game-Build', 'system6-boss-1')
+        self.send_header('X-Game-Build', 'earlier-system6-1')
         super().end_headers()
 
 
