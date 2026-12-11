@@ -1,56 +1,68 @@
-# Operating System Mayhem — FRAME
+# OPERATING SYSTEM MAYHEM 2
 
-**FRAME rebuild 1 · 12 chapters** is the default game. You play a video-player window surviving removal inside a computer—not the older outdoor Square campaign and not a desktop simulator.
+## Prologue: The BIOS
 
-Arch broke the preview, blamed FRAME and persuaded the user to uninstall it. A recovery file still holds an unfinished evening walk. Recover your memories, rescue the caption file SUB and return the video without giving away the right to decide what happens to your own window.
+Open **[index.html](index.html)** directly in a browser. The BIOS prologue and Chapter 1—code, art and dialogue—are in this one offline file. No install, network requests or opening menu. You wake as a single **0**.
 
-## Play
+FRAME is a video editor deleted by Arch Linux. Find ten fragments in the BIOS and meet SandwichApp, The Birth Of Gods and an old Minecraft Launcher. Solid **0** surfaces are safe; flickering **1** surfaces give way if you linger. Some rows change from **0 to 1 and back**, with a warning before becoming unstable. The first changing row is on the opening terrace, not hidden late in the route. Return paths can disappear.
 
-- **Live preview:** port **6773**, served by `python3 -u tools/serve-game.py --port 6773`.
-- **Offline:** download/open [`Operating-System-Mayhem.html`](downloads/Operating-System-Mayhem.html). Its original Arch recording is embedded; no server or install is needed.
-- Look for **FRAME rebuild 1 · 12 chapters** at the bottom-right of the game. The preview uses no-store headers and a build-tagged entry URL.
+The BIOS display uses a deep-blue firmware screen, bitmap lettering, memory addresses and binary surfaces. Drawn app characters and editor fragments retain their individual silhouettes without a paper/notebook setting. The embedded VT323 font is licensed under SIL OFL 1.1 (license included in the HTML).
 
-**Enter** starts/continues. **A/D or arrows** move, **Space** jumps and **E** interacts. Each activity explains its own controls. **P / Escape** pauses; **M** returns to the story title. On-screen controls support landscape touch. In combat: hold **W/Space** for jetpack, **J** fires, **F** toggles auto-fire, **Shift** dashes and **B** returns safely to the story. Arch's audio may require **P / Resume** after browser focus changes.
+### Controls
 
-**Save editor:** press **F2**, or choose Save Editor on the title/pause menu. Select a chapter activity or individual boss, set persistent HP/ATK overrides (0 = normal capacity), or restore the automatic pre-edit backup. Applying/restoring requires confirmation. A selected destination fills prerequisites and clears later FRAME progress; the archived campaign is not edited.
+The game requests keyboard focus on load. In an embedded preview, click inside the game if the surrounding page has focus; a focus hint appears when needed. Focus loss clears held keys and automatically pauses hazards. Clicking back resumes an automatic pause, but does not cancel a deliberate pause.
 
-## Chapters
+- **A/D or left/right arrows:** move
+- **Space, W or up arrow:** jump
+- **E or Enter:** talk / next dialogue line
+- **R:** return to the last solid checkpoint, retaining fragments
+- **P or Escape:** pause; Enter or Space resumes. Choose **Restart Prologue** to clear only BIOS progress (confirmation required).
+- **After completion:** choose **Replay Prologue**, or press **R**, to start again.
+- Landscape touch controls are included. There is **no J action**, combat or boss.
 
-| Chapter | Activity |
-| --- | --- |
-| 1 · A trace in System32 | Recover memories, cross ASCII platforms and a reversible plus cable, take the room key and backtrack to original System 6 |
-| 2 · The allocation sea | Steer a carrier through TRIM lanes and rescue three caption blocks |
-| 3 · It worked yesterday | Rotate dynamic-linker channels to reconnect the decoder |
-| 4 · A long way up | Bounce up CPU cache shelves with wraparound steering and saved anchors |
-| 5 · The cut they showed | Swap distinct source shots into the original timecode order |
-| 6 · Nobody renders alone | Carry a final frame across heat cycles; cool on safe pads |
-| 7 · Quarantine is not a home | Time scanner crossings and hide inside recessed sockets |
-| 8 · Undo is not forgetting | Rewind and ride a moving snapshot page |
-| 9 · Someone asks where you went | Restore the visible four-lane loopback clock |
-| 10 · The interrupt storm | Fly scrolling gates and collect every checksum |
-| 11 · The signature that wasn’t yours | Reconstruct a chain of actual authorisation seals |
-| 12 · The last frame | Render the honest range, survive original Arch, choose what happens to FRAME |
+After fragment ten, FRAME reconstructs while the BIOS becomes more unstable. **Keep walking** to pull the camera back and reveal the title over the visible world. There is no blackout or explosion.
 
-The story uses **35 original canonical encounters**, including System 6 and Arch. System 6 splits into six real pieces in FRAME's Chapter 1; the legacy game retains five. Debian's pursuit and Windows 98's background takeover retain their mechanics. Arch uses its unchanged full four-phase recording. Its ending cannot be shortened by damage.
+Progress saves locally under `osm2.bios.prologue.v1`, independently of the earlier games. Browser storage for an offline file may be separate from the live preview. If storage is blocked, the prologue remains playable for the current session.
 
-The ending download is a **JSON project record**, not a real MP4 export or recovery of files from your device.
+## Chapter 1: The Boot Queue
 
-## Saves and build integrity
+FRAME is whole, but a deleted app has no boot destination. Edit a physical route out of the BIOS.
 
-FRAME retains its previous keys: `osm.computer-rpg.chapter1.v1` and `osm.computer-rpg.story.v1`. Existing compatible progress is loaded; completed Chapter 1 opens the continuation. Activities/evidence and individual cleared bosses checkpoint separately. New Story requires confirmation. Browser-origin storage is independent between live preview and downloaded file; don't clear site storage to troubleshoot caching.
+**Play now without repeating the prologue:** press **Escape → Chapter 1: Boot Queue**. At the prologue ending, **Continue / Enter** also enters Chapter 1. Refreshing resumes the active chapter.
 
-The earlier game is preserved at **Earlier Campaign** / `?legacy=1`, with its own save. [Archived documentation](docs/legacy-readme.md).
+- **Cut:** scrub to an obstruction frame and cut the blocking column. This changes actual wall collision.
+- **Splice:** choose a source clip that fits a 48-frame selection. The inserted clip becomes a physical platform over the missing runway.
+- **Scrub:** board the preview platform, press **E**, then hold left/right to move its playhead. FRAME rides the moving preview. Press **E** again to release the editor.
+- Reach the boot record and write a route to **/lost+found**. No boss or combat in this chapter.
 
-This release was **reconstructed from the conversation after missing workspace files**, not recovered byte-for-byte. Browser caching can display an older page but normally cannot overwrite server source files. The cause of the missing workspace state is not established. [Rebuild details and exact validation limits](docs/frame-rebuild.md).
+Move/jump controls are unchanged. **E** edits or applies, **R** returns to the latest checkpoint (edits retained), and **Escape** pauses. Pause includes chapter replay and return to BIOS. Editing freezes normal movement; scrubbing explicitly moves the platform and its rider. A recall terminal prevents a stranded preview from blocking recovery after a reload or fall.
+
+Chapter checkpoints, tools and completion save separately as `osm2.boot-queue.v1`; prologue fragments/conversations and earlier FRAME saves are not reset. A finished chapter can be replayed independently.
+
+### Live preview
 
 ```sh
-node tools/build-frame.cjs         # embed, bundle audio, write SHA-256 manifest
-node tools/build-frame.cjs --check # detect stale/changed release files
 python3 -u tools/serve-game.py --port 6773
 ```
 
-`downloads/FRAME-build.json` records source/release hashes; preview `/__build` serves it. Author `src/frame-{content,runtime,presentation,editor,integration}.js`; do not edit only the embedded copies in index.html. Keep a single preview running.
+Keep one preview running. Root redirects to the BIOS prologue with a build tag; responses disable caching. `/__build` reports the current file's SHA-256.
 
-Automated checks cover keyboard/touch opening traversal, eleven continuation tasks, canonical battle adapter fixtures, save editor/backup, original Arch audio and guarded ending, offline play and legacy regressions. The full Arch completion check deliberately uses invulnerability; **it is not human difficulty testing**. See the rebuild notes for commands and fixture distinctions.
+### Checks
 
-**Not a Play Store-ready Android release.** Human narrative/art acceptance, difficulty review, accessibility and real-device Android QA remain necessary.
+With Playwright and a compatible Chromium installation available:
+
+```sh
+NODE_PATH=$PWD/.cache/browser/node_modules LD_LIBRARY_PATH=$PWD/.cache/browser-libs/lib node tests/browser-bios-prologue.cjs
+NODE_PATH=$PWD/.cache/browser/node_modules LD_LIBRARY_PATH=$PWD/.cache/browser-libs/lib node tests/browser-bios-failures.cjs
+NODE_PATH=$PWD/.cache/browser/node_modules LD_LIBRARY_PATH=$PWD/.cache/browser-libs/lib node tests/browser-boot-queue.cjs
+# With the preview running on 6773: real keyboard/focus checks in an iframe
+NODE_PATH=$PWD/.cache/browser/node_modules LD_LIBRARY_PATH=$PWD/.cache/browser-libs/lib node tests/browser-bios-focus.cjs
+```
+
+The first test traverses the game through keyboard and synthetic touch inputs, collects ten fragments, completes all three conversations, reloads a checkpoint and walks through the zoom/title ending. The second covers collapse/recovery, changing rows, pause/dialogue safety and save validation; it uses fixtures for isolated state checks. The Boot Queue test completes both keyboard and synthetic-touch routes without position/progression injection: wrong edits, real wall/platform changes, jumps, a scrub-carried player, checkpoint/completion reload, chapter replay and save isolation. Screenshots go in `.cache/bios-review/` and `.cache/boot-review/`. These checks are not a substitute for human art, difficulty, accessibility or real-device review.
+
+### Earlier FRAME release
+
+The previous twelve-chapter reconstruction remains available as the self-contained **[Operating-System-Mayhem.html](downloads/Operating-System-Mayhem.html)**, with its original save keys unchanged. Its source revision is **b241f6b**. [Historical release documentation](docs/frame-release-readme.md) and [reconstruction notes](docs/frame-rebuild.md) describe that older build, not this prologue.
+
+The old FRAME bundlers are not prologue build tools. The historical hash manifest includes the previous index.html, so its full-source integrity check is only applicable to that revision. Do not run the old bundler over the new prologue.
