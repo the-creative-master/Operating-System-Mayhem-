@@ -33,11 +33,24 @@ FRAME is whole, but a deleted app has no boot destination. Edit a physical route
 - **Cut:** scrub to an obstruction frame and cut the blocking column. This changes actual wall collision.
 - **Splice:** choose a source clip that fits a 48-frame selection. The inserted clip becomes a physical platform over the missing runway.
 - **Scrub:** board the preview platform, press **E**, then hold left/right to move its playhead. FRAME rides the moving preview. Press **E** again to release the editor.
-- Reach the boot record and write a route to **/lost+found**. No boss or combat in this chapter.
+- Reach the boot record and face **Mac OS System 6**, then write a route to **/lost+found**.
 
 Move/jump controls are unchanged. **E** edits or applies, **R** returns to the latest checkpoint (edits retained), and **Escape** pauses. Pause includes chapter replay and return to BIOS. Editing freezes normal movement; scrubbing explicitly moves the platform and its rider. A recall terminal prevents a stranded preview from blocking recovery after a reload or fall.
 
 Chapter checkpoints, tools and completion save separately as `osm2.boot-queue.v1`; prologue fragments/conversations and earlier FRAME saves are not reset. A finished chapter can be replayed independently.
+
+### First boss: Mac OS System 6
+
+**Fight immediately:** refresh the preview, press **Escape → Fight System 6**. This boss-select route works even if you already completed Chapter 1, and does not grant or reset chapter progress. The story encounter now guards the Boot Queue exit. The BIOS prologue itself remains boss-free.
+
+- **A/D or arrows:** dodge the marked cursor columns.
+- **Space:** jump the incoming floor scanline.
+- **Hold E / on-screen Cut:** attack during the clearly marked armor openings. Armored cuts do no damage.
+- **Phase 2:** System 6 splits into exactly six pieces, each with its own health. The faster attack cycle adds a three-column erase pattern.
+- **R** retries only the fight. Defeat also has a retry button; your route edits stay saved.
+- Pause can return to the checkpoint. A story encounter reloads at the boss checkpoint with fresh health; winning writes its own persistent cleared flag.
+
+Existing pre-boss Chapter 1 completions stay completed, with boss select available independently.
 
 ### Live preview
 
@@ -55,11 +68,12 @@ With Playwright and a compatible Chromium installation available:
 NODE_PATH=$PWD/.cache/browser/node_modules LD_LIBRARY_PATH=$PWD/.cache/browser-libs/lib node tests/browser-bios-prologue.cjs
 NODE_PATH=$PWD/.cache/browser/node_modules LD_LIBRARY_PATH=$PWD/.cache/browser-libs/lib node tests/browser-bios-failures.cjs
 NODE_PATH=$PWD/.cache/browser/node_modules LD_LIBRARY_PATH=$PWD/.cache/browser-libs/lib node tests/browser-boot-queue.cjs
+NODE_PATH=$PWD/.cache/browser/node_modules LD_LIBRARY_PATH=$PWD/.cache/browser-libs/lib node tests/browser-system6.cjs
 # With the preview running on 6773: real keyboard/focus checks in an iframe
 NODE_PATH=$PWD/.cache/browser/node_modules LD_LIBRARY_PATH=$PWD/.cache/browser-libs/lib node tests/browser-bios-focus.cjs
 ```
 
-The first test traverses the game through keyboard and synthetic touch inputs, collects ten fragments, completes all three conversations, reloads a checkpoint and walks through the zoom/title ending. The second covers collapse/recovery, changing rows, pause/dialogue safety and save validation; it uses fixtures for isolated state checks. The Boot Queue test completes both keyboard and synthetic-touch routes without position/progression injection: wrong edits, real wall/platform changes, jumps, a scrub-carried player, checkpoint/completion reload, chapter replay and save isolation. Screenshots go in `.cache/bios-review/` and `.cache/boot-review/`. These checks are not a substitute for human art, difficulty, accessibility or real-device review.
+The first test traverses the game through keyboard and synthetic touch inputs, collects ten fragments, completes all three conversations, reloads a checkpoint and walks through the zoom/title ending. The second covers collapse/recovery, changing rows, pause/dialogue safety and save validation; it uses fixtures for isolated state checks. The System 6 test deliberately takes real attacks to defeat, retries, then wins both phases using only observed tells and keyboard/pointer input—no HP, damage, invulnerability or phase injections. The Boot Queue test completes both keyboard and synthetic-touch routes without position/progression injection: wrong edits, real wall/platform changes, jumps, a scrub-carried player, checkpoint/completion reload, chapter replay and save isolation. Screenshots go in `.cache/bios-review/` and `.cache/boot-review/`. These checks are not a substitute for human art, difficulty, accessibility or real-device review.
 
 ### Earlier FRAME release
 
