@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Operating System Mayhem</title>
+<title>Operating System Mayhem 2</title>
 <style>
   html,body{margin:0;padding:0;height:100%;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .credit-badge{position:fixed;z-index:80;top:10px;left:50%;transform:translateX(-50%);padding:8px 15px;border:1px solid rgba(34,211,238,.7);border-radius:999px;background:linear-gradient(100deg,rgba(3,7,18,.94),rgba(10,30,55,.94));box-shadow:0 0 24px rgba(34,211,238,.25);color:#e0f2fe;text-decoration:none;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:1.1px;white-space:nowrap}.credit-badge span{color:#67e8f9}
@@ -149,8 +149,8 @@
 <script>
 "use strict";
 /* ============================================================
-   OPERATING SYSTEM MAYHEM
-   98 OS bosses. One quadrillion-HP Arch. 100-level CPU tower. Achievements.
+   OPERATING SYSTEM MAYHEM 2
+   31 OS bosses. The Penguin Purge. RPG Town. One quadrillion-HP Arch (inverted).
    ============================================================ */
 
 // ---------------- audio ----------------
@@ -1035,6 +1035,52 @@ const BONUS_BOSSES = [
   { key:"server2025", name:"Windows Server 2025", title:"DOMAIN CONTROLLER OF DOOM", hp:760000000, dmg:61000, int:1.12, sp:1.5, r:74, bg1:"#172554", bg2:"#020617", accent:"#60a5fa", rank:64, ringText:"ACTIVE DIRECTORY COLLAPSE", attacks:["wWinsock","wNetSend","wScsi","wTaskMgr"], dead:"The domain is no more.", over:["ACCESS DENIED","Your credentials were valid. Your survival was not."], gtype:"win", gcols:["#60a5fa","#93c5fd","#1d4ed8","#dbeafe"], acc:"plain", eco:"win", bonus:true, unlockBossKey:"w11" }
 ];
 BOSSES.push(...BONUS_BOSSES);
+// ============================================================
+//  MAYHEM 2 — THE PENGUIN PURGE
+//  The 98-boss free-for-all is retired. What survives is a lean
+//  26-boss story campaign (+wxph/w8/steam/server bonus shelf + Arch).
+//  Only four Linux legends keep a boss license: Debian, Ubuntu, Mint
+//  and Gentoo (Gatekeeper of the final boot). Everybody else —
+//  24 extra distros, Slackware, SUSE, Kali, Void, ChromeOS... — is
+//  retired to the RPG Town below: they work jobs, give quests, and
+//  ambush you in the Grind Field. Nothing is deleted, everything
+//  got... rehired.
+// ============================================================
+const PRE2_BOSSES = BOSSES.slice(); // the old 98, kept ONLY for save migration
+const MAYHEM2_MAIN_KEYS = ["sys6","w1","msdos","w31","w95","wnt4","os86","w98","os9",
+  "debian","wxp","cheetah","tiger","leopard","wvista","snowl","w7",
+  "ubuntu4","mint","w10","yos","bigsur","w11","sequoia","tahoe","gentoo"];
+const MAYHEM2_BONUS_KEYS = ["wxph","w8","steam","server2025"];
+const MAYHEM2_ACTS = [
+  { end:"os9",    name:"ACT I · REBOOT" },
+  { end:"w7",     name:"ACT II · AQUA & BLISS" },
+  { end:"w11",    name:"ACT III · FLAT & EVERYWHERE" },
+  { end:"gentoo", name:"ACT IV · THE FINAL BOOT" }
+];
+{
+  const byKey = {}; for (const b of PRE2_BOSSES) byKey[b.key] = b;
+  const kept = [...MAYHEM2_MAIN_KEYS.map(k => byKey[k]), byKey["wxph"], byKey["arch"], byKey["steam"], byKey["server2025"], byKey["w8"]];
+  const keptSet = new Set(kept);
+  // Windows 8 becomes an optional side-quest (after Win7), like the Horror Edition.
+  byKey["w8"].bonus = true; byKey["w8"].unlockBossKey = "w7";
+  // Retired bosses keep their full defs (logos, quips, attacks) for RPG reuse.
+  var RETIRED_BOSSES = PRE2_BOSSES.filter(b => !keptSet.has(b));
+  for (const b of RETIRED_BOSSES) b.retired = true;
+  // Rebuild BOSSES in Mayhem 2 campaign order.
+  BOSSES.length = 0; BOSSES.push(...kept);
+  // Rebalance the shortened ladder so difficulty still climbs like a staircase
+  // instead of a cliff (Gentoo was boss #18 of 98; now it guards the finale).
+  MAYHEM2_MAIN_KEYS.forEach((k, idx) => {
+    const b = byKey[k];
+    b.hp = Math.round(150000 * Math.pow(1.44, idx));
+    b.dmg = Math.round(6000 * Math.pow(1.13, idx));
+    b.int = Math.max(0.95, 2.05 - idx * 0.04);
+    b.sp = Math.min(1.62, 0.96 + idx * 0.026);
+    b.rank = idx + 1;
+  });
+}
+const RETIRED_BY_KEY = {}; for (const b of RETIRED_BOSSES) RETIRED_BY_KEY[b.key] = b;
+
 // Exactly two attacks are shared inside each ecosystem. Every boss gets exclusive signatures.
 const UNIQUE_ATTACKS = new Map();
 const ECO_SHARED_ATTACKS = { win:["popups","bsod"], mac:["beachball","dock"], lnx:["lxCtrlC","lxShell"] };
@@ -1065,7 +1111,7 @@ for (const [bi, boss] of BOSSES.entries()) {
     UNIQUE_ATTACKS.set(id,{boss,j:bi%3,label:`${boss.name.toUpperCase()} SIGNATURE`});
   }
 }
-const MAIN_COUNT = BOSSES.length - BONUS_BOSSES.length - 2, BONUS_COUNT = BONUS_BOSSES.length + 2, TOTAL_COUNT = BOSSES.length;
+const MAIN_COUNT = MAYHEM2_MAIN_KEYS.length, BONUS_COUNT = BOSSES.length - MAIN_COUNT, TOTAL_COUNT = BOSSES.length;
 const HORROR_INDEX = BOSSES.findIndex(b => b.key === "wxph"), ARCH_INDEX = BOSSES.findIndex(b => b.key === "arch"), OMNI_INDEX = -4;
 const BONUS_INDEXES = new Set(BOSSES.map((b,i) => b.bonus || b.hidden ? i : -1).filter(i => i >= 0));
 // ---- legacy save migration ----
@@ -1253,7 +1299,7 @@ const ERA_COLORS = {
   zen: "#fbbf24", zen3: "#f97316", zen4: "#c084fc", zen5: "#22d3ee"
 };
 // A full 100-level CPU climb should take roughly the whole boss campaign, not half of it.
-function xpToNext(level) { return Math.round(160 + 28 * level); }
+function xpToNext(level) { return Math.round(95 + 17 * level); } // Mayhem 2: shorter ladder, quests & grind feed this too
 function cpuAt(level) { const l=clamp(level,1,VETERAN_MAX_LEVEL); return CPU_LADDER[l-1] || {n:`VETERAN CORE ${l-MAX_LEVEL}`,y:2026+l-MAX_LEVEL,t:"zen5"}; }
 
 const TOTAL_LVLS = UPGRADES.reduce((n, u) => n + u.max, 0);
@@ -1313,7 +1359,33 @@ const ACHIEVEMENTS = [
   { id: "persistent", name: "Turn It Off And On Again", desc: "Die 10 times", prog: g => [Math.min(10, g.save.stats.deaths), 10] },
   { id: "complete", name: "rm -rf /all",             desc: `Defeat all ${TOTAL_COUNT} bosses`, prog: g => [g.save.defeated.filter(Boolean).length, TOTAL_COUNT] },
   { id: "invert",   name: "Through The Looking Glass", desc: "Discover the INVERT COLORS button and use it" },
-  { id: "omnicide", name: "BYE, BTW",                  desc: "Defeat EVERY single OS. At the same time." }
+  { id: "omnicide", name: "BYE, BTW",                  desc: "Defeat EVERY single OS. At the same time." },
+  { id: "townfolk", name: "Citizen of the Desktop",    desc: "Visit RPG Town and walk its one (1) street" },
+  { id: "firstquest", name: "Side Quest Spring",       desc: "Complete your first RPG town quest" },
+  { id: "questchamp", name: "Quest Board Champion",    desc: "Complete 3 RPG town quests", prog: g => [Object.keys(g.save.rpg.questsDone || {}).length, 3] },
+  { id: "potionhoarder", name: "Potion Hoarder",       desc: "Hold 5 potions at once (press R in a fight)", prog: g => [Math.min(5, g.save.rpg.potions || 0), 5] }
+];
+
+
+// ---------------- MAYHEM 2 RPG: talents & quests ----------------
+const TALENTS = [
+  { id:"power",    icon:"💥", name:"POWER OVERCLOCK",   desc:"+12% bullet damage, forever. The square hits harder." },
+  { id:"vitality", icon:"❤️", name:"EXTRA HEARTS",      desc:"+15% max HP, forever. Die less, free of charge." },
+  { id:"swift",    icon:"⚡", name:"TURBO FAN",         desc:"Fire 8% faster and move 4% faster. Turbo everything." },
+  { id:"luck",     icon:"🍀", name:"LUCKY REGISTRIES",  desc:"+3% crit chance on every shot (crits deal ×3)." },
+  { id:"greedy",   icon:"💾", name:"FLOPPY MAGNET",     desc:"+25% floppies from every boss kill, forever." },
+  { id:"dash",     icon:"🌀", name:"AFTERBURNER",       desc:"Dash recharges 10% faster with longer i-frames." }
+];
+const RPG_QUESTS = [
+  { id:"boot",       name:"FIRST BOOT",          desc:"Talk to Clippy in RPG Town",                 reward:{potion:1,xp:25},                    check:g=>!!g.save.rpg.flags.metClippy },
+  { id:"firstblood", name:"FIRST BLOOD",         desc:"Defeat Mac OS System 6",                     reward:{floppies:400,xp:40},                 check:g=>!!g.save.defeated[BOSS_INDEX["sys6"]] },
+  { id:"act1",       name:"REBOOT COMPLETE",     desc:"Finish Act I — defeat Mac OS 9",             reward:{floppies:800,xp:70},                 check:g=>!!g.save.defeated[BOSS_INDEX["os9"]] },
+  { id:"penguins",   name:"THE FOUR PENGUINS",   desc:"Defeat Debian, Ubuntu, Mint & Gentoo",       reward:{floppies:2000,xp:150,potion:2},      check:g=>["debian","ubuntu4","mint","gentoo"].every(k=>g.save.defeated[BOSS_INDEX[k]]) },
+  { id:"grind",      name:"GRIND HAPPY",         desc:"Win 3 Grind Field encounters",               reward:{floppies:1000,xp:120},               check:g=>(g.save.rpg.encountersWon||0)>=3 },
+  { id:"shop",       name:"SHOPAHOLIC",          desc:"Buy 3 things around town",                   reward:{floppies:750,potion:1},               check:g=>(g.save.rpg.stats.bought||0)>=3 },
+  { id:"rested",     name:"WELL RESTED",         desc:"Rest at Puppy's Inn",                        reward:{xp:60},                               check:g=>!!g.save.rpg.flags.restedOnce },
+  { id:"act3",       name:"FLAT WORLD ORDER",    desc:"Finish Act III — defeat Windows 11",         reward:{floppies:1500,xp:160,potion:1},      check:g=>!!g.save.defeated[BOSS_INDEX["w11"]] },
+  { id:"arch",       name:"I USE ARCH, BTW",     desc:"Defeat Arch Linux. Yes, really.",            reward:{floppies:5000,xp:300},                check:g=>!!g.save.defeated[BOSS_INDEX["arch"]] }
 ];
 
 // ---------------- save ----------------
@@ -1351,10 +1423,15 @@ function sanitizeForge(d) {
     word: String(d.word || "?!").slice(0, 6), seed: Math.floor(d.seed || Math.random() * 1e6)
   };
 }
+function defaultRpg() {
+  return { level: 1, xp: 0, potions: 1, talents: {}, flags: {}, questsDone: {}, buffs: {},
+           encountersWon: 0, townX: 170, townY: 0, met: {}, talked: {}, pensionDone: false,
+           stats: { bought: 0, rested: 0, talks: 0 } };
+}
 function freshSave() {
   const ups = {}; for (const u of UPGRADES) ups[u.id] = 0;
   return { defeated: new Array(TOTAL_COUNT).fill(false), floppies: 0, ups, ach: {}, custom: null, inverted: false, mobileControls: false, customAtks: {},
-           level: 1, xp: 0, veteranLevel: 1, veteranXp: 0, miniBossWins: [0,0,0,0], miniBossCooldowns: [0,0,0,0],
+           level: 1, xp: 0, veteranLevel: 1, veteranXp: 0, miniBossWins: [0,0,0,0], miniBossCooldowns: [0,0,0,0], rpg: defaultRpg(),
            stats: { deaths: 0, shots: 0, dashes: 0, bought: 0, earned: 0, maxShot: 0, kills: 0 }, muted: false };
 }
 function loadSave(key) {
@@ -1371,10 +1448,39 @@ function loadSave(key) {
       base.veteranXp = Math.max(0, Number(s.veteranXp) || 0);
       if (Array.isArray(s.miniBossWins)) base.miniBossWins = Array.from({length:4},(_,i)=>clamp(Number(s.miniBossWins[i])||0,0,5));
       if (Array.isArray(s.miniBossCooldowns)) base.miniBossCooldowns = Array.from({length:4},(_,i)=>Math.max(0,Number(s.miniBossCooldowns[i])||0));
+      // Mayhem 2 RPG progress: deep-merge onto defaults so old saves just grow a town.
+      if (s.rpg && typeof s.rpg === "object") {
+        const R = base.rpg, S = s.rpg;
+        R.level = clamp(Number(S.level) || 1, 1, 60);
+        R.xp = Math.max(0, Number(S.xp) || 0);
+        R.potions = clamp(Number(S.potions) || 0, 0, 9);
+        if (S.talents && typeof S.talents === "object") R.talents = S.talents;
+        if (S.flags && typeof S.flags === "object") R.flags = S.flags;
+        if (S.questsDone && typeof S.questsDone === "object") R.questsDone = S.questsDone;
+        if (S.buffs && typeof S.buffs === "object") R.buffs = S.buffs;
+        R.encountersWon = Math.max(0, Number(S.encountersWon) || 0);
+        R.townX = clamp(Number(S.townX) || 170, 40, W - 40);
+        if (S.met && typeof S.met === "object") R.met = S.met;
+        if (S.talked && typeof S.talked === "object") R.talked = S.talked;
+        R.pensionDone = !!S.pensionDone;
+        if (S.stats && typeof S.stats === "object") Object.assign(R.stats, S.stats);
+      }
       if (n !== TOTAL_COUNT) {
         const flags = new Array(TOTAL_COUNT).fill(false);
         // Preserve the former 50-slot build exactly, then map pre-v2 legacy saves.
-        if (n === PREVIOUS_BOSSES.length || n === ORIGINAL_BOSSES.length) { const oldRoster=n===PREVIOUS_BOSSES.length?PREVIOUS_BOSSES:ORIGINAL_BOSSES; for (let i=0;i<n;i++) if (s.defeated[i]) { let ni=BOSSES.findIndex(b=>b.key===oldRoster[i].key); if(ni<0&&i<BOSSES.length)ni=i; if (ni>=0) flags[ni]=true; } }
+        if (n === PRE2_BOSSES.length || n === PREVIOUS_BOSSES.length) {
+          // Mayhem 1 save (98 or 94 slots): map strictly by boss KEY onto the
+          // Mayhem 2 roster. Retired bosses drop off the ladder — each one you
+          // had beaten pays a one-off "pension" of floppies below instead.
+          let retiredCleared = 0;
+          for (let i = 0; i < n; i++) {
+            if (!s.defeated[i]) continue;
+            const ni = BOSSES.findIndex(b => b.key === PRE2_BOSSES[i].key);
+            if (ni >= 0) flags[ni] = true; else retiredCleared++;
+          }
+          base._retiredCleared = retiredCleared;
+        }
+        else if (n === ORIGINAL_BOSSES.length) { for (let i=0;i<n;i++) if (s.defeated[i]) { let ni=BOSSES.findIndex(b=>b.key===ORIGINAL_BOSSES[i].key); if (ni>=0) flags[ni]=true; } }
         else {
         // Pick the historical layout that matches this save's slot count.
         const order = n === 17 ? LEGACY_17_ORDER
@@ -1391,6 +1497,12 @@ function loadSave(key) {
         base.defeated = flags;
       } else base.defeated = s.defeated.map(v => !!v);
       base.floppies = Math.max(0, s.floppies | 0);
+      if (base._retiredCleared && !base.rpg.pensionDone) {
+        const pension = base._retiredCleared * 2500;
+        base.floppies += pension; base.rpg.pensionDone = true;
+        base._pension = pension; // surfaced as a toast by the Game constructor
+      }
+      delete base._retiredCleared;
       for (const u of UPGRADES) base.ups[u.id] = clamp(s.ups && s.ups[u.id] | 0, 0, u.max);
       // XP-era saves carry a level; pre-XP saves get one from their shop purchases
       if (s.level != null) base.level = clamp(s.level | 0 || 1, 1, MAX_LEVEL);
@@ -1417,6 +1529,8 @@ class Game {
   constructor(canvas) {
     this.canvas = canvas; this.ctx = canvas.getContext("2d");
     this.save = loadSave(); MUTED = this.save.muted;
+    if (this.save._pension) { const pension = this.save._pension; delete this.save._pension;
+      setTimeout(() => { this.toasts.push({ text: `🏦 MAYHEM 2 PENSION +${fmt(pension)}💾`, sub: "retired bosses you had beaten paid out. welcome back.", t: 5 }); try { this.persist(); } catch {} }, 600); }
     this.deriveUps();
     this.bossImg = null; this.kbSeen = false; this.makerImgData = null;
     this.reloadCustomImg();
@@ -1457,20 +1571,25 @@ class Game {
   fightTime = 0; hitsTaken = 0; dmgDealt = 0; perfectDodges = 0; exploitT = 0;
   killReward = 0; noHitBonus = 0; deathLoot = 0;
   cpuScroll = 0;
+  // ---- MAYHEM 2 RPG TOWN ----
+  town = null; talk = null; encounterKey = null; fightMods = { dmg: 1, fire: 1 };
+  pendingTalents = 0; talentChoices = null; talentReturn = "town"; pendingTownTalk = null;
+  _talkRects = []; _talentRects = []; _checkingQuests = false;
+  rpgTal(id) { return (this.save.rpg && this.save.rpg.talents && this.save.rpg.talents[id]) || 0; }
   menuMsg = ""; menuMsgT = 0; wipeT = 0;
   blackoutT = 0; toasts = [];
   droneAngle = 0; droneT = 0;
 
   // ---- derived stats ----
   get veteranMultiplier() { return this.save.inverted ? 1e6 * Math.pow(1.18, this.level - 1) : 1; }
-  get baseShot() { return Math.round(1000 * Math.pow(1.5, this.save.ups.cpu) * Math.pow(2, this.save.ups.quantum) * (1 + 0.30 * (this.level - 1)) * this.milestoneMult * this.veteranMultiplier); }
-  get critChance() { return Math.min(0.9, 0.10 + 0.15 * this.save.ups.crit); }
-  get fireInterval() { return Math.max(0.03, 0.10 * Math.pow(0.85, this.save.ups.gpu)); }
+  get baseShot() { return Math.round(1000 * Math.pow(1.5, this.save.ups.cpu) * Math.pow(2, this.save.ups.quantum) * (1 + 0.30 * (this.level - 1)) * this.milestoneMult * this.veteranMultiplier * (1 + 0.12 * this.rpgTal('power')) * (this.fightMods.dmg || 1)); }
+  get critChance() { return Math.min(0.9, 0.10 + 0.15 * this.save.ups.crit + 0.03 * this.rpgTal('luck')); }
+  get fireInterval() { return Math.max(0.03, 0.10 * Math.pow(0.85, this.save.ups.gpu) * Math.pow(0.92, this.rpgTal('swift')) * (this.fightMods.fire || 1)); }
   get streams() { return 1 + this.save.ups.multi; }
-  get speedMult() { return 1 + 0.12 * this.save.ups.ssd; }
-  get maxHpVal() { return Math.round((100000 + 50000 * this.save.ups.ram + 2600 * (this.level - 1)) * this.veteranMultiplier); }
-  get dashCdVal() { return Math.max(0.24, 0.5 - 0.1 * this.save.ups.cool); }
-  get dashInvVal() { return 0.5 + 0.08 * this.save.ups.cool; }
+  get speedMult() { return (1 + 0.12 * this.save.ups.ssd) * (1 + 0.04 * this.rpgTal('swift')); }
+  get maxHpVal() { return Math.round((100000 + 50000 * this.save.ups.ram + 2600 * (this.level - 1)) * this.veteranMultiplier * (1 + 0.15 * this.rpgTal('vitality'))); }
+  get dashCdVal() { return Math.max(0.18, (0.5 - 0.1 * this.save.ups.cool) * Math.pow(0.9, this.rpgTal('dash'))); }
+  get dashInvVal() { return 0.5 + 0.08 * this.save.ups.cool + 0.06 * this.rpgTal('dash'); }
   get shieldRecharge() { return Math.max(3, 10 - 1.2 * this.save.ups.av); }
   get shieldMax() { return this.save.ups.av; }
   get heartInterval() { return Math.max(6, 15 - 2.25 * this.save.ups.heart); } // 15s base -> 6s at Heart Downloader max(4)
@@ -1479,7 +1598,7 @@ class Game {
   get regenRate() { return 250 + 900 * this.save.ups.defrag; }
   get leechPct() { return 0.015 * this.save.ups.steal; }
   get slowF() { return 1 - 0.08 * this.save.ups.adblock; }
-  get flopMult() { return 1 + 0.4 * this.save.ups.raid; }
+  get flopMult() { return (1 + 0.4 * this.save.ups.raid) * (1 + 0.25 * this.rpgTal('greedy')); }
   get droneInterval() { return Math.max(0.35, 0.95 - 0.2 * this.save.ups.drone); }
   totalUpLevels() { let n = 0; for (const u of UPGRADES) n += this.save.ups[u.id]; return n; }
   // ---- CPU TOWER: levels, XP, and what a CPU unlocks ----
@@ -1688,6 +1807,25 @@ class Game {
       if (c === "Home") this.menuPage = 0;
       if (c === "End") this.menuPage = pages - 1;
     }
+    // ---- MAYHEM 2 RPG keys ----
+    if (this.state === "talent") {
+      if (c === "Digit1") { this.pickTalent(0); return; }
+      if (c === "Digit2") { this.pickTalent(1); return; }
+      if (c === "Digit3") { this.pickTalent(2); return; }
+    }
+    if (this.state === "town" && this.talk) {
+      if (c === "Space" || c === "Enter" || c === "KeyE") { this.advanceTalk(); return; }
+      if (/^Digit[1-6]$/.test(c)) { this.chooseTalk(Number(c.slice(5)) - 1); return; }
+      if (c === "Escape") { this.endTalk(); return; }
+      return;
+    }
+    if (this.state === "town" && !this.talk) {
+      if (c === "KeyE" || c === "Enter") { this.interactNearest(); return; }
+      if (c === "Escape" || c === "KeyM") { this.persist(); this.setState("menu"); return; }
+    }
+    if ((this.state === "menu" || this.state === "win") && c === "KeyV") { this.enterTown(); return; }
+    if (this.state === "bossDead" && this.deadQuipDone && this.stateT > 2.6 && c === "KeyV") { this.enterTown(); return; }
+    if (this.state === "fight" && c === "KeyR") { this.usePotion(); return; }
     if (c === "KeyF") this.autoFire = !this.autoFire;
     if (c === "KeyN") { toggleMute(); this.persist(); }
     if ((c === "Escape" || c === "KeyP")) {
@@ -1714,6 +1852,16 @@ class Game {
     if (this.state === "maker") return;
     if (this.state === "settings") { this.save.mobileControls = !this.save.mobileControls; this.persist(); this.menuMsg = `Touch controls ${this.save.mobileControls ? "enabled" : "disabled"}.`; this.menuMsgT=2; return; }
     if (this.state === "minibosses") { const k=Math.floor((p.y-145)/112); if (k>=0&&k<4) this.startMiniBoss(k); return; }
+    if (this.state === "talent") { for (const r of this._talentRects) if (p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h) { this.pickTalent(r.i); break; } this.mouse.down = false; return; }
+    if (this.state === "town") {
+      if (this.talk) {
+        for (const r of this._talkRects) if (p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h) { this.chooseTalk(r.i); this.mouse.down = false; return; }
+        this.advanceTalk(); this.mouse.down = false; return;
+      }
+      const nearN = this.nearestInteract();
+      if (nearN) { this.startTalk(nearN.id); this.mouse.down = false; return; }
+      this.mouse.down = false; return;
+    }
     
     if (this.state === "intro") { this.advanceQuip(); return; }
     if (this.state === "fight" && this.fightChipAt(p)) { this.mouse.down = false; return; }
@@ -1722,6 +1870,7 @@ class Game {
         if (mb.id === "arcade") { this.setState("minibosses"); return; }
         if (mb.id === "settings") { this.setState("settings"); return; }
         if (mb.id === "cpu") { this.setState("cpu"); this.cpuScroll = 0; return; }
+        if (mb.id === "town") { this.enterTown(); return; }
         if (mb.id === "next") { this.startCampaign(); return; }
         if (mb.id === "ach") { this.setState("ach"); return; }
         if (mb.id === "maker") { this.openMaker(); return; }
@@ -1776,7 +1925,7 @@ class Game {
       if (!this.deadQuipDone) { this.advanceDeadQuip(); return; }
       if (this.stateT <= 2.6) return;
       let hitBtn = false;
-      ["go", "shop", "menu"].forEach((id, k) => {
+      ["go", "cpu", "menu"].forEach((id, k) => {
         const bx = W / 2 - 321 + k * 222, by = H / 2 + 105;
         if (p.x >= bx && p.x <= bx + 200 && p.y >= by && p.y <= by + 44) {
           hitBtn = true;
@@ -1810,7 +1959,7 @@ class Game {
     if (entering) { this.save.veteranLevel = 1; this.save.veteranXp = 0; }
     this.save.inverted = entering; this.deriveUps(); this.applyUpgrades(true); this.persist(); this.applyInvertFilter();
     if (this.save.inverted) this.earnAch("invert");
-    this.menuMsg = this.save.inverted ? "☄ MIRROR DIMENSION: VETERAN LEVELS unlocked. Windows 98: 1.1B HP · Tails: 200T HP · Arch: 1QD HP." : "🌞 back to the normal universe.";
+    this.menuMsg = this.save.inverted ? "☄ MIRROR DIMENSION: VETERAN LEVELS unlocked. Windows 98: 1.1B HP · Horror Edition: 200T HP · Arch: 1QD HP." : "🌞 back to the normal universe.";
     this.menuMsgT = 3; this.shake = 22;
     beep(this.save.inverted ? 95 : 620, 0.45, "sawtooth", 0.07, this.save.inverted ? 28 : 1240);
   }
@@ -2045,6 +2194,7 @@ class Game {
     this.reloadCustomImg();
     this.fightTime = 0; this.hitsTaken = 0; this.dmgDealt = 0;
     const el = this.makerEl("bossmaker"); if (el) el.style.display = "none";
+    this.applyStartBuffs();
     this.setState("fight"); boom(0.25);
   }
   wireMakerUI() {
@@ -2140,7 +2290,8 @@ class Game {
     this.bossIndex = i; this.setState("intro"); this.resetArena();
   }
   retry() {
-    if (this.activeMiniBoss !== null) this.startMiniBoss(this.activeMiniBoss);
+    if (this.bossIndex === -2 && this.encounterKey) this.startEncounter(this.encounterKey);
+    else if (this.activeMiniBoss !== null) this.startMiniBoss(this.activeMiniBoss);
     else if (this.bossIndex < 0) this.startCustomFight();
     else if (this.bossIndex === ARCH_INDEX) this.startFight(ARCH_INDEX);
     else { this.setState("intro"); this.resetArena(); }
@@ -2159,7 +2310,7 @@ class Game {
   bossStats(i) {
     const d=BOSSES[i]; if(!d)return {hp:0,dmg:0};
     if(!this.save.inverted)return {hp:d.hp,dmg:d.dmg};
-    const hp=i===ARCH_INDEX?1e15:i===BOSS_INDEX["tails"]?200e12:i===BOSS_INDEX["w98"]?1.1e9:Math.max(1.25e9,d.hp*25);
+    const hp=i===ARCH_INDEX?1e15:i===BOSS_INDEX["wxph"]?200e12:i===BOSS_INDEX["w98"]?1.1e9:Math.max(1.25e9,d.hp*25);
     const dmg=i===ARCH_INDEX?1e6:Math.max(200000,d.dmg*12);
     return {hp,dmg};
   }
@@ -2176,16 +2327,21 @@ class Game {
       burnT: 0, burnAcc: 0, burnTxtT: 0
     };
     this.fightTime = 0; this.hitsTaken = 0; this.dmgDealt = 0;
+    this.applyStartBuffs();
     this.setState("fight"); boom(0.25);
   }
   nextBossIntro() {
     if (this.activeMiniBoss !== null) { this.activeMiniBoss=null; this.miniBossReward=null; this.setState("menu"); return; }
     if (this.bossIndex === OMNI_INDEX) { this.trueWin = true; this.earnAch("omnicide"); this.setState("win"); return; }
+    if (this.bossIndex === -2) { this.encounterKey = null; this.enterTown(); return; } // grind field -> town
     if (this.bossIndex < 0) { this.setState("menu"); return; } // custom boss
     // Bonus and hidden bosses are optional side quests - they never advance
     // the main campaign, so we drop back to the menu after them.
     if (this.bossIndex === ARCH_INDEX) { this.setState("win"); return; }
     if (BONUS_INDEXES.has(this.bossIndex)) { this.setState("menu"); return; }
+    // Act finales detour through RPG Town: Clippy debriefs, rewards, lore.
+    const actIdx = MAYHEM2_ACTS.findIndex(a => BOSSES[this.bossIndex] && BOSSES[this.bossIndex].key === a.end);
+    if (actIdx >= 0) { this.enterTown("act" + (actIdx + 1)); return; }
     // The last main-line boss falls -> the LEGION cinematic, then Arch.
     if (this.bossIndex === MAIN_COUNT - 1) { this.beginDance(); return; }
     this.bossIndex++; this.setState("intro"); this.resetArena();
@@ -2350,7 +2506,7 @@ class Game {
     b.hp = 0;
     this.projs = []; this.lasers = []; this.events = []; this.bullets = [];
     boom(0.5); this.shake = 30; this.flash = 1; this.flashColor = "#fff";
-    const base = Math.max(20, Math.ceil(b.def.hp / 1000 * this.flopMult));
+    const base = Math.max(20, Math.ceil(Math.min(b.def.hp, this.bossIndex === -2 ? 4000000 : b.def.hp) / 1000 * this.flopMult)); // grind payouts capped, boss payouts untouched
     this.noHitBonus = this.hitsTaken === 0 ? Math.round(base * 0.5) : 0;
     const doneBefore = this.bossIndex >= 0 ? this.save.defeated[this.bossIndex] : false;
     this.killReward = (doneBefore ? Math.ceil(base * 0.4) : base) + this.noHitBonus;
@@ -2359,7 +2515,7 @@ class Game {
     if (this.bossIndex >= 0) this.save.defeated[this.bossIndex] = true;
     this.save.stats.kills++;
     // XP: bigger bosses pay more; first blood pays more; no-hit pays more
-    const xpBasis=this.activeMiniBoss!==null?MINI_BOSSES[this.activeMiniBoss].hp:(this.bossIndex>=0?BOSSES[this.bossIndex].hp:b.def.hp);
+    const xpBasis=this.activeMiniBoss!==null?MINI_BOSSES[this.activeMiniBoss].hp:(this.bossIndex>=0?BOSSES[this.bossIndex].hp:Math.min(b.def.hp,3000000)); // grind/custom XP capped: scaled encounter HP must not rocket the CPU tower
     let bossXp = Math.round(55 + 35 * Math.sqrt(Math.max(1, xpBasis) / 100000));
     if (!doneBefore) bossXp = Math.round(bossXp * 1.55);
     if (this.noHitBonus > 0) bossXp = Math.round(bossXp * 1.25);
@@ -2388,6 +2544,14 @@ class Game {
       if (this.save.defeated.every(Boolean)) this.earnAch("complete");
     }
     if (this.save.floppies >= 100000) this.earnAch("million");
+    // Mayhem 2 RPG layer: every kill feeds the soul-level too.
+    if (this.bossIndex === -2 && this.encounterKey) {
+      this.save.rpg.encountersWon++;
+      this.addRpgXp(Math.round(45 + this.level * 1.6), `${b.def.name} ambushed back`);
+      this.toasts.push({ text: "🌿 GRIND FIELD CLEAR!", sub: `${b.def.name} retreats to the tall grass of history`, t: 3, kind: "xp" });
+    }
+    this.addRpgXp(Math.round(bossXp * 0.35), `${b.def.name} defeated (RPG)`);
+    this.checkQuests();
     // they lay on the floor now. forever.
     const ex = this.corpses.findIndex(c => c.def === b.def);
     const cp = { def: b.def, x: clamp(b.x, 60, W - 60), seed: Math.random() * 7, nextT: 5 + Math.random() * 5 };
@@ -2458,6 +2622,8 @@ class Game {
       }
       case "chaos": this.updateChaos(dt); break;
       case "omniCine": this.updateOmniCine(dt); break;
+      case "town": this.updateTown(dt); break;
+      case "talent": break;
       case "win":
         if (Math.random() < 0.08) {
           this.burst(100 + Math.random() * (W - 200), 80 + Math.random() * 300, 50, `hsl(${Math.random() * 360},90%,60%)`, 380, 4);
@@ -4398,7 +4564,9 @@ class Game {
     const sy = this.shake ? (Math.random() - 0.5) * this.shake : 0;
     c.translate(sx, sy);
     this.drawBg();
-    if (this.state === "menu" || this.state === "wipeask" || this.state === "maker") this.drawMenu();
+    if (this.state === "town") this.drawTown();
+    else if (this.state === "talent") this.drawTalent();
+    else if (this.state === "menu" || this.state === "wipeask" || this.state === "maker") this.drawMenu();
     else if (this.state === "settings") this.drawSettings();
     else if (this.state === "minibosses") this.drawMiniBossSelect();
     else if (this.state === "cpu") this.drawCpuTower();
@@ -4473,7 +4641,7 @@ class Game {
   }
   drawBg() {
     const c=this.ctx,def=(this.boss&&this.boss.def)||BOSSES[clamp(this.bossIndex,0,ARCH_INDEX)]||BOSSES[0];
-    const menu=["menu","cpu","ach","wipeask","maker","settings","minibosses"].includes(this.state);
+    const menu=["menu","cpu","ach","wipeask","maker","settings","minibosses","town","talent"].includes(this.state);
     const g=c.createLinearGradient(0,0,0,H);
     g.addColorStop(0,menu?"#080d24":def.bg1);g.addColorStop(.56,menu?"#11132f":def.bg2);g.addColorStop(1,"#02040c");
     c.fillStyle=g;c.fillRect(-50,-50,W+100,H+100);
@@ -4839,16 +5007,17 @@ class Game {
   drawMenu() {
     const c = this.ctx, t = this.time;
     const pulse = 1 + Math.sin(t * 3) * 0.03;
-    this.bigText("OPERATING SYSTEM MAYHEM", W / 2, 78, 56 * pulse, "#fff");
+    this.bigText("OPERATING SYSTEM MAYHEM 2", W / 2, 78, 56 * pulse, "#fff");
     c.globalAlpha = 0.6; this.bigText("OPERATING SYSTEM MAYHEM", W / 2 + 3, 81, 56 * pulse, "#22d3ee", false); c.globalAlpha = 1;
-    this.bigText("EVERY RELEASE. EVERY DISTRO. ONE SQUARE. NO SURVIVORS.", W / 2, 126, 20, "#f472b6");
-    this.bigText(`${TOTAL_COUNT} OS BOSSES • WINDOWS, macOS & LINUX • THE SYSTEMS STRIKE BACK`, W / 2, 152, 14, "#a5b4fc", false);
+    this.bigText("31 BOSSES. ONE TOWN. ONE SQUARE. NO SURVIVORS.", W / 2, 126, 20, "#f472b6");
+    this.bigText(`${TOTAL_COUNT} OS BOSSES • THE PENGUIN PURGE • RPG TOWN NOW OPEN — PRESS V`, W / 2, 152, 14, "#a5b4fc", false);
     if (!this.kbSeen) this.bigText("🖱 CLICK THE GAME ONCE so it can hear your keyboard", W / 2, 178, 14, `rgba(253,224,71,${0.55 + 0.45 * Math.sin(t * 5)})`);
     this.drawPlayer(W / 2 - 560, 100 + Math.sin(t * 4) * 14);
     this.bigText(`💾 ${fmt(this.save.floppies)} floppies`, W - 56, 86, 16, "#fbbf24", true, "right");
     this.bigText(`${fmt(this.baseShot)} dmg ×${this.streams}`, W - 56, 108, 12, "#cbd5e1", false, "right");
     const dcount = this.save.defeated.filter(Boolean).length;
     this.bigText(`${dcount}/${TOTAL_COUNT} beaten`, W - 56, 128, 12, "#94a3b8", false, "right");
+    this.bigText(`✦ RPG LV ${this.save.rpg.level} · 🧪×${this.save.rpg.potions} · quests ${Object.keys(this.save.rpg.questsDone).length}/${RPG_QUESTS.length}`, 20, 150, 12, "#f0abfc", false, "left");
     this.bigText("SELECT YOUR VICTIM", W / 2, 214, 15, "#94a3b8", false);
     {
       const pages = this.pageCount(), page = ((this.menuPage % pages) + pages) % pages;
@@ -4912,9 +5081,9 @@ class Game {
     if (Math.floor(t * 2) % 2 === 0)
       this.bigText(dcount > 0 ? "CLICK a card or ENTER to continue campaign" : "CLICK or press ENTER to enter the mayhem",
         W / 2, 622, 24, "#fde047");
-    this.bigText("WASD/arrows: move & jetpack • mouse: aim+shoot • Shift: dash • F: auto-fire • C: CPU TOWER • Enter: next fight • A: trophies • S: settings • N: mute" + (MUTED ? " (muted)" : ""),
+    this.bigText("WASD/arrows: move & jetpack • mouse: aim+shoot • Shift: dash • R: potion • V: RPG town • F: auto-fire • C: CPU TOWER • Enter: next fight • A: trophies • S: settings • N: mute" + (MUTED ? " (muted)" : ""),
       W / 2, 652, 12, "#cbd5e1", false);
-    this.bigText(`You have ${fmt(this.maxHpVal)} HP at ${this.save.inverted?"Veteran":"CPU"} level ${this.level}. Boss fights and minibosses grant XP. Hold X to wipe save.`,
+    this.bigText(`You have ${fmt(this.maxHpVal)} HP at ${this.save.inverted?"Veteran":"CPU"} level ${this.level}. Bosses, quests & the Grind Field grant XP. Hold X to wipe save.`,
       W / 2, 675, 11, "#f9a8d4", false);
     this.bigText("every logo is an original parody doodle drawn in code — windows are circles, the fruit has no bite — homage, not infringement. lawyers pls no 🙏",
       W / 2, 668, 10, "#64748b", false);
@@ -5022,6 +5191,7 @@ class Game {
     c.strokeStyle=this.save.mobileControls?"#4ade80":"#f87171";c.lineWidth=3;this.roundRect(W/2-250,245,500,110,16);c.stroke();
     this.bigText(`TOUCH / MOBILE CONTROLS: ${this.save.mobileControls?"ON":"OFF"}`,W/2,286,23,this.save.mobileControls?"#86efac":"#fca5a5");
     this.bigText("Click the panel to toggle. Touch controls are disabled unless you opt in.",W/2,326,14,"#cbd5e1",false);
+    this.bigText("RPG TOWN: A/D walk · W jump · E talk · quests auto-complete · R = potion in fights",W/2,578,14,"#cbd5e1",false);
     this.bigText("Escape returns to the battlefield",W/2,610,18,"#fde68a",false);
   }
   drawMiniBossSelect() {
@@ -5050,6 +5220,597 @@ class Game {
     this.call(`MINIBOSS ${id+1}: ${def0.name} — ENGAGE`);this.shake=18;
   }
   // ---- achievements ----
+
+  // ==========================================================
+  //  MAYHEM 2 RPG TOWN — "THE DESKTOP"
+  //  Walk the one street. Talk to everyone (including the
+  //  retired distro bosses, who now work here). Buy potions,
+  //  rest at Puppy's Inn, take quests, pick talents, and
+  //  ambush retired distros in the Grind Field.
+  // ==========================================================
+  rpgXpNext(lv) { return Math.round(80 + 45 * lv); }
+  addRpgXp(n, why) {
+    const R = this.save.rpg; n = Math.round(n || 0); if (n <= 0) return;
+    if (R.level >= 60) { this.save.floppies += Math.floor(n / 5); this.persist(); return; }
+    R.xp += n; let ups = 0;
+    while (R.level < 60 && R.xp >= this.rpgXpNext(R.level)) { R.xp -= this.rpgXpNext(R.level); R.level++; this.pendingTalents++; ups++; }
+    if (why) this.toasts.push({ text: `✦ +${fmt(n)} RPG XP`, sub: why, t: 2.6, kind: "xp" });
+    if (this.toasts.length > 4) this.toasts.shift();
+    if (ups) {
+      this.toasts.push({ text: "⬆ RPG LEVEL UP!", sub: "a talent awaits you in town (or on arrival)", t: 3.4, kind: "xp" });
+      this.flash = 0.4; this.flashColor = "#f0abfc"; beep(659, 0.14, "square", 0.05, 880); beep(880, 0.18, "square", 0.05, 1318);
+      this.burst(this.p.x, this.p.y, 26, "#f0abfc", 260, 4);
+    }
+    this.persist();
+  }
+  applyReward(spec, why) {
+    if (!spec) return true;
+    const R = this.save.rpg, got = [];
+    if (spec.floppies) { this.save.floppies += spec.floppies; got.push(`+${fmt(spec.floppies)}💾`); }
+    if (spec.potion) {
+      const add = Math.min(spec.potion, Math.max(0, 9 - R.potions));
+      if (add > 0) { R.potions += add; got.push(`+${add}🧪`); }
+      if (R.potions >= 5) this.earnAch("potionhoarder");
+    }
+    if (spec.buff) { R.buffs[spec.buff] = (R.buffs[spec.buff] || 0) + 1; got.push(`BUFF:${spec.buff.toUpperCase()}`); }
+    if (spec.flag) R.flags[spec.flag] = true;
+    if (spec.xp) this.addRpgXp(spec.xp, "");
+    if (spec.cpuXp) this.addXp(spec.cpuXp, why || "");
+    if (got.length) this.toasts.push({ text: got.join("  "), sub: why || "", t: 2.8, kind: "xp" });
+    if (this.toasts.length > 4) this.toasts.shift();
+    this.persist(); this.checkQuests();
+    return true;
+  }
+  checkQuests() {
+    if (this._checkingQuests) return;
+    this._checkingQuests = true;
+    let any = false;
+    for (const q of RPG_QUESTS) {
+      if (this.save.rpg.questsDone[q.id]) continue;
+      let ok = false; try { ok = q.check(this); } catch {}
+      if (!ok) continue;
+      this.save.rpg.questsDone[q.id] = true; any = true;
+      this.toasts.push({ text: `📜 QUEST COMPLETE: ${q.name}`, sub: q.desc, t: 3.6, kind: "xp" });
+      beep(523, 0.12, "triangle", 0.06, 1046);
+      const r = q.reward || {};
+      if (r.floppies) this.save.floppies += r.floppies;
+      if (r.potion) { const add = Math.min(r.potion, Math.max(0, 9 - this.save.rpg.potions)); this.save.rpg.potions += add; if (this.save.rpg.potions >= 5) this.earnAch("potionhoarder"); }
+      if (r.xp) this.addRpgXp(r.xp, `${q.name} reward`);
+      this.earnAch("firstquest");
+      if (Object.keys(this.save.rpg.questsDone).length >= 3) this.earnAch("questchamp");
+    }
+    this._checkingQuests = false;
+    if (any) this.persist();
+  }
+  sampleTalents() {
+    const pool = [...TALENTS], out = [];
+    while (out.length < 3 && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    return out;
+  }
+  openTalent(ret) {
+    this.talentReturn = ret || "town";
+    this.talentChoices = this.sampleTalents();
+    this.setState("talent"); beep(784, 0.16, "square", 0.05, 1175);
+  }
+  pickTalent(i) {
+    const t = this.talentChoices && this.talentChoices[i]; if (!t) return;
+    const R = this.save.rpg;
+    R.talents[t.id] = (R.talents[t.id] || 0) + 1;
+    this.pendingTalents = Math.max(0, this.pendingTalents - 1);
+    this.toasts.push({ text: `${t.icon} ${t.name} Lv${R.talents[t.id]}`, sub: t.desc, t: 3.2, kind: "xp" });
+    beep(880, 0.14, "triangle", 0.06, 1568); this.burst(W / 2, 330, 40, "#f0abfc", 380, 5);
+    this.persist();
+    if (this.pendingTalents > 0) { this.talentChoices = this.sampleTalents(); return; }
+    this.talentChoices = null;
+    if (this.talentReturn === "town") { this.setState("town"); if (!this.town) this.initTownPlayer(); }
+    else this.setState("menu");
+  }
+  drawTalent() {
+    const c = this.ctx, t = this.time;
+    c.fillStyle = "#0a0618"; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 40; i++) { const x = (i * 173) % W, y = (i * 97 + Math.sin(t * 2 + i) * 8) % H; c.fillStyle = "rgba(240,171,252,0.5)"; c.beginPath(); c.arc(x, y < 0 ? y + H : y, 2, 0, TAU); c.fill(); }
+    this.bigText("⬆ RPG LEVEL UP! ⬆", W / 2, 92, 46, "#f0abfc");
+    this.bigText(`RPG Level ${this.save.rpg.level} · choose a talent forever (keys 1-3 or click)${this.pendingTalents > 1 ? ` · ${this.pendingTalents} picks queued` : ""}`, W / 2, 132, 16, "#cbd5e1", false);
+    this._talentRects = [];
+    (this.talentChoices || []).forEach((tl, i) => {
+      const w = 350, h = 320, x = W / 2 - (3 * w + 2 * 24) / 2 + i * (w + 24), y = 190;
+      this._talentRects.push({ x, y, w, h, i });
+      const cur = this.rpgTal(tl.id);
+      c.fillStyle = "rgba(88,28,135,0.35)"; this.roundRect(x, y, w, h, 16); c.fill();
+      c.strokeStyle = "#e879f9"; c.lineWidth = 2.5; this.roundRect(x, y, w, h, 16); c.stroke();
+      c.font = "64px sans-serif"; c.textAlign = "center"; c.fillText(tl.icon, x + w / 2, y + 88);
+      this.bigText(tl.name, x + w / 2, y + 140, 21, "#fde047");
+      this.bigText(cur ? `currently Lv${cur} → Lv${cur + 1}` : "NEW TALENT", x + w / 2, y + 168, 14, "#67e8f9", false);
+      const lines = this.rpgWrap(tl.desc, w - 52, 16);
+      lines.forEach((ln, li) => this.bigText(ln, x + w / 2, y + 205 + li * 24, 16, "#e2e8f0", false));
+      this.bigText(`[ ${i + 1} ]`, x + w / 2, y + h - 24, 18, "#f0abfc", false);
+    });
+    this.bigText("no wrong answers. only permanent ones.", W / 2, 560, 15, "#94a3b8", false);
+  }
+  initTownPlayer() {
+    const sx = clamp(Number(this.save.rpg.townX) || 210, 44, W - 44);
+    this.town = { x: sx, y: 601, vy: 0, face: 1, onGround: true };
+  }
+  enterTown(talkId) {
+    this.boss = null; this.projs = []; this.lasers = []; this.bullets = []; this.events = []; this.hearts = [];
+    if (!this.town) this.initTownPlayer();
+    this.encounterKey = null; this.activeMiniBoss = null; this.paused = false; this.talk = null;
+    if (talkId) this.pendingTownTalk = talkId;
+    this.setState("town");
+    this.earnAch("townfolk");
+    this.checkQuests();
+    if (this.pendingTalents > 0) this.openTalent("town");
+    this.persist();
+  }
+  townNPCList() {
+    const D = k => !!this.save.defeated[BOSS_INDEX[k]];
+    const L = [
+      { id:"arena",    x:84,   name:"BOSS ARENA GATE", emoji:"⚔️", kind:"building", color:"#f87171", sub:"boss select → menu" },
+      { id:"clippy",   x:218,  name:"CLIPPY", emoji:"📎", color:"#67e8f9" },
+      { id:"shopkeep", x:452,  name:"MALLORY.EXE", emoji:"🛒", color:"#fbbf24" },
+      { id:"innkeep",  x:692,  name:"PUPPY'S INN", key:"puppy", color:"#fbbf24" },
+      { id:"board",    x:812,  name:"QUEST BOARD", emoji:"📋", kind:"board", color:"#a78bfa" },
+      { id:"cpu",      x:985,  name:"CPU TOWER", emoji:"🧠", kind:"building", color:"#22d3ee", sub:"levels & hardware" },
+      { id:"alpine",   x:1082, name:"ALPINE · ICE CART", key:"alpine", color:"#7dd3fc" },
+      { id:"grind",    x:1168, name:"GRIND FIELD", emoji:"🌿", kind:"building", color:"#4ade80", sub:"wild retired distros" },
+      { id:"void",     x:1236, name:"THE VOID (POP. 1)", key:"void", color:"#94a3b8" }
+    ];
+    if (D("debian")) L.push({ id:"debian", x:338, name:"DEBIAN · LIBRARIAN", key:"debian", color:"#f87171" });
+    if (D("wxp"))    L.push({ id:"wxp",    x:572, name:"XP · HILL FARMER", key:"wxp", color:"#4ade80" });
+    if (D("w95"))    L.push({ id:"w95",    x:768, name:"WIN95 · REPAIRMAN", key:"w95", color:"#7fba00" });
+    if (D("mint"))   L.push({ id:"mint",   x:902, name:"MINT · NEIGHBOR", key:"mint", color:"#86efac" });
+    return L.sort((a, b) => a.x - b.x);
+  }
+  nearestInteract() {
+    if (!this.town) return null;
+    let best = null, bd = 1e9;
+    for (const n of this.townNPCList()) {
+      const rad = n.kind === "building" ? 98 : n.kind === "board" ? 82 : 74;
+      const d = Math.abs(this.town.x - n.x);
+      if (d < rad && d < bd) { bd = d; best = n; }
+    }
+    return best;
+  }
+  interactNearest() { const n = this.nearestInteract(); if (n) this.startTalk(n.id); }
+  updateTown(dt) {
+    if (!this.town) this.initTownPlayer();
+    const tw = this.town;
+    if (this.talk) { this.updateTalk(dt); tw.vy = 0; return; }
+    if (this.pendingTownTalk && this.stateT > 0.55) { const id = this.pendingTownTalk; this.pendingTownTalk = null; this.startTalk(id); return; }
+    const L = this.k("KeyA", "ArrowLeft"), Rr = this.k("KeyD", "ArrowRight");
+    const dir = (Rr ? 1 : 0) - (L ? 1 : 0);
+    const spd = 345 * this.speedMult;
+    tw.x += dir * spd * dt;
+    if (dir) tw.face = dir;
+    tw.x = clamp(tw.x, 44, W - 44);
+    if (tw.onGround && this.k("KeyW", "ArrowUp", "Space")) { tw.vy = -665; tw.onGround = false; beep(500, 0.08, "sine", 0.03, 760); }
+    tw.vy += 1650 * dt; tw.y += tw.vy * dt;
+    if (tw.y >= 601) { tw.y = 601; tw.vy = 0; tw.onGround = true; }
+    this.save.rpg.townX = Math.round(tw.x);
+    if (dir && Math.random() < 0.2) this.parts.push({ x: tw.x - tw.face * 12, y: 616, vx: -tw.face * 40, vy: -30, life: 0.35, max: 0.35, color: "#94a3b8", size: 4, grav: 0 });
+  }
+  drawTown() {
+    const c = this.ctx, t = this.time, tw = this.town || { x: 210, y: 601, face: 1 };
+    // sky + skyline of little windows (the Desktop beyond the Desktop)
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#0b1026"); g.addColorStop(0.55, "#17204a"); g.addColorStop(1, "#0a140e");
+    c.fillStyle = g; c.fillRect(-60, -60, W + 120, H + 120);
+    for (let i = 0; i < 9; i++) {
+      const bw = 90 + (i * 37) % 60, bh = 130 + (i * 53) % 150, bx = i * 148 - 30, by = 618 - bh;
+      c.fillStyle = "rgba(15,23,42,0.9)"; c.fillRect(bx, by, bw, bh);
+      c.fillStyle = "rgba(250,204,21,0.5)";
+      for (let wy = by + 14; wy < by + bh - 12; wy += 22) for (let wx = bx + 10; wx < bx + bw - 10; wx += 20)
+        if (((wx * 7 + wy * 13 + i * 31) % 5) < 2) c.fillRect(wx, wy, 9, 12);
+    }
+    // bliss hill, homage edition
+    c.fillStyle = "#14532d"; c.beginPath(); c.moveTo(-60, 618);
+    c.quadraticCurveTo(280, 470, 620, 618); c.closePath(); c.fill();
+    c.fillStyle = "#166534"; c.beginPath(); c.moveTo(560, 618);
+    c.quadraticCurveTo(1020, 500, 1340, 618); c.closePath(); c.fill();
+    // street
+    c.fillStyle = "#1e293b"; c.fillRect(-60, 618, W + 120, H - 618 + 60);
+    c.fillStyle = "#334155"; c.fillRect(-60, 618, W + 120, 8);
+    c.fillStyle = "rgba(250,204,21,0.65)";
+    for (let x = (t * 0 % 80); x < W + 80; x += 80) c.fillRect(x, 664, 42, 6);
+    // drifting retired-logo clouds
+    const driftKeys = ["w95", "debian", "alpine", "sys6", "mint", "wxp"];
+    driftKeys.forEach((k, i) => {
+      const x = ((i * 231 + t * (6 + i * 2)) % (W + 160)) - 80, y = 88 + (i % 3) * 42 + Math.sin(t + i * 2) * 6;
+      c.globalAlpha = 0.32; drawLogo(c, k, x, y, 19, t + i); c.globalAlpha = 1;
+    });
+    const npcs = this.townNPCList();
+    // buildings first (behind everyone)
+    for (const n of npcs) {
+      if (n.kind !== "building" && n.kind !== "board") continue;
+      const bw = 132, bx = n.x - bw / 2, by = 462;
+      c.fillStyle = "rgba(10,16,34,0.95)"; this.roundRect(bx, by, bw, 618 - by, 10); c.fill();
+      c.strokeStyle = n.color; c.lineWidth = 2; this.roundRect(bx, by, bw, 618 - by, 10); c.stroke();
+      c.fillStyle = n.color; c.beginPath(); c.moveTo(bx - 8, by); c.lineTo(bx + bw / 2, by - 34); c.lineTo(bx + bw + 8, by); c.closePath(); c.fill();
+      c.font = "30px sans-serif"; c.textAlign = "center"; c.fillText(n.emoji, n.x, by + 52);
+      // door / window
+      c.fillStyle = "#0f172a"; this.roundRect(n.x - 20, 618 - 62, 40, 62, 6); c.fill();
+      c.fillStyle = "rgba(103,232,249,0.35)"; this.roundRect(bx + 14, by + 84, 30, 34, 4); c.fill(); this.roundRect(bx + bw - 44, by + 84, 30, 34, 4); c.fill();
+      this.bigText(n.name, n.x, by - 44, 13, n.color, false);
+      if (n.sub) this.bigText(n.sub, n.x, by - 26, 10, "#94a3b8", false);
+      if (n.kind === "board") {
+        c.fillStyle = "#fde68a"; this.roundRect(n.x - 34, by + 78, 68, 54, 4); c.fill();
+        c.fillStyle = "#334155"; for (let i2 = 0; i2 < 4; i2++) c.fillRect(n.x - 26, by + 88 + i2 * 11, 52 - (i2 % 2) * 18, 5);
+      }
+    }
+    // NPCs
+    const near = this.talk ? null : this.nearestInteract();
+    for (const n of npcs) {
+      if (n.kind === "building" || n.kind === "board") continue;
+      const bob = Math.sin(t * 3 + n.x) * 3, gy = 618;
+      c.fillStyle = "rgba(0,0,0,0.4)"; c.beginPath(); c.ellipse(n.x, gy - 2, 24, 6, 0, 0, TAU); c.fill();
+      const def = n.key ? (RETIRED_BY_KEY[n.key] || BOSS_BY_KEY[n.key]) : null;
+      if (def) this.drawBossFace(def, n.x, gy - 34 + bob, 27, t + n.x * 0.01);
+      else { c.font = "40px sans-serif"; c.textAlign = "center"; c.fillText(n.emoji, n.x, gy - 16 + bob); }
+      this.bigText(n.name, n.x, gy - 76 + bob, 12, n.color || "#fff", false);
+      if (near === n) {
+        const yy = gy - 104 + Math.sin(t * 6) * 4;
+        c.fillStyle = "#fde047"; this.roundRect(n.x - 52, yy - 14, 104, 26, 8); c.fill();
+        this.bigText("E · TALK ▼", n.x, yy, 13, "#111827", false);
+      }
+    }
+    // player shadow + square
+    const hgt = clamp((601 - tw.y) / 160, 0, 1);
+    c.fillStyle = "rgba(0,0,0,0.45)"; c.beginPath(); c.ellipse(tw.x, 618, 26 * (1 - hgt * 0.4), 6, 0, 0, TAU); c.fill();
+    this.drawPlayer(tw.x, tw.y, (this.k("KeyD", "ArrowRight") ? 1 : 0) - (this.k("KeyA", "ArrowLeft") ? 1 : 0) ? (tw.face * 0.10) : 0, 1.15);
+    // HUD bar
+    c.fillStyle = "rgba(2,6,23,0.82)"; this.roundRect(14, 14, 560, 64, 10); c.fill();
+    c.strokeStyle = "#f0abfc"; c.lineWidth = 1.5; this.roundRect(14, 14, 560, 64, 10); c.stroke();
+    this.bigText("🏘 RPG TOWN · THE DESKTOP", 28, 38, 17, "#f0abfc", false, "left");
+    const R = this.save.rpg;
+    this.bigText(`RPG LV ${R.level}`, 28, 62, 13, "#fde047", false, "left");
+    const frac = R.level >= 60 ? 1 : clamp(R.xp / this.rpgXpNext(R.level), 0, 1);
+    c.fillStyle = "#1e293b"; c.fillRect(120, 55, 170, 10);
+    c.fillStyle = "#e879f9"; c.fillRect(120, 55, 170 * frac, 10);
+    this.bigText(`🧪×${R.potions}`, 306, 62, 14, "#4ade80", false, "left");
+    this.bigText(`💾 ${fmt(this.save.floppies)}`, 372, 62, 14, "#fbbf24", false, "left");
+    const buffTxt = [];
+    if (R.buffs.rested > 0) buffTxt.push(`🛏×${R.buffs.rested}`);
+    if (R.buffs.coffee > 0) buffTxt.push(`☕×${R.buffs.coffee}`);
+    if (R.buffs.snack > 0) buffTxt.push(`🍪×${R.buffs.snack}`);
+    if (buffTxt.length) this.bigText(buffTxt.join(" "), 500, 62, 13, "#67e8f9", false, "left");
+    // quest tracker (first two unfinished)
+    const open = RPG_QUESTS.filter(q => !R.questsDone[q.id]).slice(0, 2);
+    if (open.length) {
+      c.fillStyle = "rgba(2,6,23,0.75)"; this.roundRect(14, 88, 430, 22 + open.length * 20, 8); c.fill();
+      open.forEach((q, i) => this.bigText(`📜 ${q.name}: ${q.desc}`, 24, 106 + i * 20, 12, "#c4b5fd", false, "left"));
+    }
+    this.bigText("A/D or ←/→ walk · W/↑/SPACE jump · E talk · ESC menu · R = potion (in fights)", W / 2, 700, 13, "#cbd5e1", false);
+    if (this.talk) this.drawTalkBox();
+  }
+  // ---- dialogue engine ----
+  visibleChoices(node) { return (node && node.choices ? node.choices : []).filter(ch => !ch.if || ch.if(this)); }
+
+  buildDialogue(id) {
+    const G = this, R = G.save.rpg, F = R.flags;
+    const beats = G.save.defeated.filter(Boolean).length;
+    const N = (who, text, o) => Object.assign({ who, text }, o || {});
+    const back = { t: "↩ Back", go: "a" }, bye = { t: "👋 Later", go: "END" };
+    switch (id) {
+      case "clippy": {
+        const first = !F.metClippy;
+        const greet = first
+          ? "Hello! I'm Clippy — former assistant, current town greeter. Mayhem 2 has a story now and you're standing in it. Walk with A/D, jump with W, talk with E. Easy!"
+          : beats === 0 ? "No victories yet? The arena gate is west, the Grind Field is east, and I believe in you aggressively."
+          : beats >= 26 ? "Champion of the Desktop. Everything's deleted except Arch, and Arch is still out there being Arch about it."
+          : `You've deleted ${beats} operating system${beats === 1 ? "" : "s"}. This town's legal name is now partly your fault.`;
+        return { start: "a", nodes: {
+          a: N("CLIPPY 📎", greet, { emoji: "📎", color: "#67e8f9", fx: first ? { potion: 1, xp: 15, flag: "metClippy" } : undefined, choices: [
+            { t: "📜 What was the Penguin Purge?", go: "purge1" },
+            { t: "🏘 Tour the town", go: "tour1" },
+            { t: "💰 Got any free stuff?", go: "stuff", if: () => !F.clippyStipend },
+            { t: "📋 Quest board, please", go: "@talk:board" },
+            { t: "☠ About Arch...", go: "@talk:act4", if: () => G.save.defeated[BOSS_INDEX["gentoo"]] && !G.save.defeated[BOSS_INDEX["arch"]] },
+            { t: "⚔ Back to the fight!", go: "@next" },
+            { t: "👋 Bye, Clippy", go: "END" }
+          ]}),
+          purge1: N("CLIPPY 📎", "The Penguin Purge: we had 98 bosses and 40 of them were Linux distros, half of them flavour-versions of each other. The council — also me — cut it to 31. Quality over quantity.", { emoji: "📎", color: "#67e8f9", next: "purge2" }),
+          purge2: N("CLIPPY 📎", "Four penguins kept their boss licenses: Debian, Ubuntu, Mint and Gentoo — Gentoo now guards the final boot before Arch. Everyone else got rehired. Alpine sells ice. Void sells nothing, beautifully.", { emoji: "📎", color: "#67e8f9", choices: [back, { t: "🏘 Town tour instead", go: "tour1" }, bye] }),
+          tour1: N("CLIPPY 📎", "One street, everything on it. Mallory (east of me) sells potions and snacks. Puppy's Inn rests your damage buffs. The quest board never sleeps — neither does the board.", { emoji: "📎", color: "#67e8f9", next: "tour2" }),
+          tour2: N("CLIPPY 📎", "Far east: the Grind Field, where retired distros roam wild. The CPU Tower door is hardware; your RPG level is soul. And that Void corner? Population one. No knocking required.", { emoji: "📎", color: "#67e8f9", choices: [back, bye] }),
+          stuff: N("CLIPPY 📎", "Town stipend! Don't spend it all in one place. (Spend it all in one place. Mallory is my cousin.)", { emoji: "📎", color: "#67e8f9", fx: { floppies: 500, flag: "clippyStipend" }, next: "a" })
+        }};
+      }
+      case "act1": return { start: "a", nodes: {
+        a: N("CLIPPY 📎", "ACT I COMPLETE! Mac OS 9 is compost now and the Garden of Eden is legally a parking lot in your name. The retired distros have been rehired — Alpine runs the ice cart, Puppy runs the inn. Growth!", { emoji: "📎", color: "#67e8f9", choices: [
+          { t: "🔥 Act II, let's go!", go: "END", fx: { xp: 60, potion: 1, flag: "act1Done" } },
+          { t: "🌿 Grind Field first", go: "g" },
+          { t: "🧠 CPU Tower check", go: "@cpu" }
+        ]}),
+        g: N("CLIPPY 📎", "Far east gate. Wild retired distros, scaled to your rig. Beat 3 for the GRIND HAPPY quest. The XP is real. The glory is also real.", { emoji: "📎", color: "#67e8f9", next: "END" })
+      }};
+      case "act2": return { start: "a", nodes: {
+        a: N("CLIPPY 📎", "ACT II COMPLETE! Windows 7 has fallen and the Aqua & Bliss era is archived forever. XP the farmer sends his regards — he says the hill is still sleeping and the grass is winning.", { emoji: "📎", color: "#67e8f9", choices: [
+          { t: "🔥 Act III, let's go!", go: "END", fx: { xp: 90, floppies: 800, flag: "act2Done" } },
+          { t: "🌾 Visit XP on the hill-side of town", go: "END" },
+          { t: "📋 Check quests", go: "@talk:board" }
+        ]})
+      }};
+      case "act3": return { start: "a", nodes: {
+        a: N("CLIPPY 📎", "ACT III COMPLETE! Windows 11 down, flat world order restored. Mint waved at me. Ubuntu filed a form. Gentoo is compiling something ominous at the end of the road — emotionally and literally.", { emoji: "📎", color: "#67e8f9", choices: [
+          { t: "🔥 To the final boot!", go: "END", fx: { xp: 130, potion: 2, flag: "act3Done" } },
+          { t: "🌿 Train in the Grind Field", go: "END" },
+          { t: "🧠 CPU Tower check", go: "@cpu" }
+        ]})
+      }};
+      case "act4": return { start: "a", nodes: {
+        a: N("CLIPPY 📎", "GENTOO IS COMPILED OUT. The Legion gate is open and Arch is on the other side of the last boot, humming. Every OS you deleted is... somewhere. Watching. Rooting for you. Mostly rooting for you.", { emoji: "📎", color: "#67e8f9", choices: [
+          { t: "☠ FACE ARCH. NOW.", go: "@arch", fx: { xp: 150, flag: "act4Done" } },
+          { t: "🌿 Train more first", go: "g" },
+          { t: "📋 Review quests", go: "@talk:board" }
+        ]}),
+        g: N("CLIPPY 📎", "Sensible. The Grind Field gate is far east — retired distros, endgame-scaled, excellent XP. Arch has waited since 2002. He can wait one more grind.", { emoji: "📎", color: "#67e8f9", choices: [ { t: "☠ No. Arch. Now.", go: "@arch" }, bye ] })
+      }};
+      case "shopkeep": return { start: "a", nodes: {
+        a: N("MALLORY.EXE", `WELCOME. Potions 150💾, coffee 300💾, power snacks 400💾. No refunds. All sales final. All sales are also slightly illegal in three counties. Your purse: ${fmt(G.save.floppies)}💾.`, { emoji: "🛒", color: "#fbbf24", choices: [
+          { t: "🧪 Potion — 150💾 (heal 35%, press R in a fight)", buy: "potion" },
+          { t: "☕ Coffee — 300💾 (fire rate ↑ next fight)", buy: "coffee" },
+          { t: "🍪 Power Snack — 400💾 (+15% damage next fight)", buy: "snack" },
+          { t: "🗣 Who hurt you, Mallory?", go: "lore" },
+          { t: "👋 Just browsing. Judging.", go: "END" }
+        ]}),
+        lore: N("MALLORY.EXE", "I used to be a kernel module. Then I took a segfault to the knee. Now I sell healing juice from a cart. Life comes at you fast, square.", { emoji: "🛒", color: "#fbbf24", choices: [ { t: "🛒 Back to shopping", go: "a" }, bye ] })
+      }};
+      case "innkeep": return { start: "a", nodes: {
+        a: N("INNKEEPER PUPPY", "You look tired. A proper rest is 100💾 and makes your next fight hit 12% harder. The kennel is five stars. The reviews are hidden. The pillow menu is extensive.", { key: "puppy", color: "#f0abfc", choices: [
+          { t: "🛏 Rest — 100💾 (+12% damage next fight)", buy: "rest" },
+          { t: "🦴 Good inn, Puppy", go: "lore" },
+          { t: "🐾 Leave (good boy)", go: "END" }
+        ]}),
+        lore: N("INNKEEPER PUPPY", "I used to be a boss. 300MB of pure hatred in a very small dog. Now I run an inn and my bark is a pillow menu. This is what healing looks like.", { key: "puppy", color: "#f0abfc", choices: [back, bye] })
+      }};
+      case "board": {
+        const done = RPG_QUESTS.filter(q => R.questsDone[q.id]);
+        const open = RPG_QUESTS.filter(q => !R.questsDone[q.id]);
+        const txt = `QUEST BOARD — ${done.length}/${RPG_QUESTS.length} complete. ` +
+          (open.length ? `Open bounties: ${open.slice(0, 4).map(q => q.name).join(", ")}${open.length > 4 ? "…" : ""}. Rewards land automatically the moment a quest completes. Even the paperwork is instant. Luxury.` : "Every bounty claimed. The board is just showing off now.");
+        return { start: "a", nodes: {
+          a: N("QUEST BOARD", txt, { emoji: "📋", color: "#a78bfa", choices: [
+            { t: "🔄 Re-read the board", go: "@talk:board" },
+            { t: "🌿 Where's the Grind Field?", go: "@talk:grind" },
+            { t: "📎 Ask Clippy instead", go: "@talk:clippy" },
+            { t: "👋 Leave", go: "END" }
+          ]})
+        }};
+      }
+      case "cpu": return { start: "a", nodes: {
+        a: N("CPU TOWER", "Inside: one hundred generations of silicon, from the 8088 to whatever AMD is cooking this week. Your CPU level is your hardware. Your RPG level is your soul. Both matter. Both upgrade.", { emoji: "🧠", color: "#22d3ee", choices: [
+          { t: "🧠 Enter the CPU Tower", go: "@cpu" },
+          { t: "🏘 Not yet", go: "END" }
+        ]})
+      }};
+      case "arena": return { start: "a", nodes: {
+        a: N("BOSS ARENA GATE", `Beyond this gate: ${TOTAL_COUNT} operating systems with grudges. ${beats} already deleted. The menu remembers everything — clears, bonus bosses, even the Horror Edition. Especially the Horror Edition.`, { emoji: "⚔️", color: "#f87171", choices: [
+          { t: "⚔ Boss select (menu)", go: "@menu" },
+          { t: "📎 Ask Clippy first", go: "@talk:clippy" },
+          { t: "🏘 Not yet", go: "END" }
+        ]})
+      }};
+      case "grind": {
+        const pool = RETIRED_BOSSES.filter(b => b.eco === "lnx");
+        const picks = [];
+        while (picks.length < 3 && pool.length) { const b = pool[Math.floor(Math.random() * pool.length)]; if (!picks.includes(b)) picks.push(b); }
+        const surprise = pool[Math.floor(Math.random() * pool.length)];
+        return { start: "a", nodes: {
+          a: N("GRIND FIELD", "Wild retired distros roam here — Slackware, Kali, Manjaro, Tails and about sixty of their closest friends. Stats scale to your rig. Winners get floppies + RPG XP. Losers get a nice nap.", { emoji: "🌿", color: "#4ade80", choices: [
+            ...picks.map(b => ({ t: `🌿 ${b.name} — "${b.title}"`, go: "@encounter:" + b.key })),
+            { t: "🎲 Surprise me (random distro)", go: "@encounter:" + surprise.key },
+            { t: "👋 Not dying today", go: "END" }
+          ]})
+        }};
+      }
+      case "debian": return { start: "a", nodes: {
+        a: N("DEBIAN · LIBRARIAN", "Ah. The square who voided the social contract. I shelve books now. Clause one: you may read. Clause two: no dog-earing. Clause three is just you, again. Unreadable.", { key: "debian", color: "#f87171", choices: [
+          { t: "📚 Read the contract", go: "read" },
+          { t: "👋 Shelve well, Buzz", go: "END" }
+        ]}),
+        read: N("DEBIAN · LIBRARIAN", "It says the software is free, the user is free, and the square is... complimentary. Hm. Even I find that generous. Take this XP. Librarian's discretion.", { key: "debian", color: "#f87171", fx: F.debianRead ? undefined : { xp: 40, flag: "debianRead" }, next: "a" })
+      }};
+      case "wxp": return { start: "a", nodes: {
+        a: N("XP · HILL FARMER", "Ssh. The hill is sleeping. I farm grass now — same grass, less malware. The sky on the poster WAS the sky. I verify every morning. It's still there. Rigorous science.", { key: "wxp", color: "#4ade80", choices: [
+          { t: "🌾 Hill wisdom?", go: "tips" },
+          { t: "👋 Nice hill", go: "END" }
+        ]}),
+        tips: N("XP · HILL FARMER", "Dash THROUGH an attack — perfect evade — and the boss is exposed for 2.2 seconds at +50% damage. Also, my cousin Clippy sells potions. Family prices apply. They don't. But still.", { key: "wxp", color: "#4ade80", fx: F.wxpTips ? undefined : { floppies: 350, flag: "wxpTips" }, next: "a" })
+      }};
+      case "w95": return { start: "a", nodes: {
+        a: N("WIN95 · REPAIRMAN", "It is really free… to repair Start buttons. Yours is fine, by the way. I checked. You never had one to lose. Funny how that worked out.", { key: "w95", color: "#7fba00", choices: [
+          { t: "🔧 Any free repairs?", go: "fix" },
+          { t: "👋 Free day, friend", go: "END" }
+        ]}),
+        fix: N("WIN95 · REPAIRMAN", "Fixed your jetpack squeak. Non-warranty. Found this potion in a wizard folder behind a screensaver. Keep it. Tell no one. Tell everyone.", { key: "w95", color: "#7fba00", fx: F.w95Fix ? undefined : { xp: 35, potion: 1, flag: "w95Fix" }, next: "a" })
+      }};
+      case "mint": return { start: "a", nodes: {
+        a: N("MINT · NEIGHBOR", "Fancy meeting you on the winning side of the firewall. Cinnamon's always warm. So's the welcome. So's the tea, if you want some. Everybody's somebody's neighbor in town.", { key: "mint", color: "#86efac", choices: [
+          { t: "🍵 Yes please (coffee buff!)", go: "tea", if: () => !F.mintTea },
+          { t: "🍵 Another cup?", go: "tea2", if: () => !!F.mintTea },
+          { t: "👋 Friendly as ever", go: "END" }
+        ]}),
+        tea: N("MINT · NEIGHBOR", "One coffee, neighbor blend. Live dangerously at exactly +fire-rate. Come back anytime — the kettle and I are in this for the long haul.", { key: "mint", color: "#86efac", fx: { buff: "coffee", flag: "mintTea" }, next: "a" }),
+        tea2: N("MINT · NEIGHBOR", "Seconds? Bold. The kettle respects it. No second coffee buff though — one neighbor, one cup, one rule. I'll write it on the fridge.", { key: "mint", color: "#86efac", next: "a" })
+      }};
+      case "alpine": return { start: "a", nodes: {
+        a: N("ALPINE · ICE CART", "3MB of ice, sir? ma'am? square? Everything here is ice. Three megabytes of it. Zero merge conflicts. Zero mercy was the old motto — now it's just ice.", { key: "alpine", color: "#7dd3fc", choices: [
+          { t: "🧊 One ice, please", go: "ice" },
+          { t: "👋 Cold day", go: "END" }
+        ]}),
+        ice: N("ALPINE · ICE CART", "One ice. Served sub-zero and judgmental. There's your XP. Try not to melt it in the arena.", { key: "alpine", color: "#7dd3fc", fx: F.alpineIce ? undefined : { xp: 25, flag: "alpineIce" }, next: "a" })
+      }};
+      case "void": return { start: "a", nodes: {
+        a: N("VOID · LOCAL", "Nothing remains. I remain. The town built around me because the rent was nothing. I respect the hustle. I am the hustle's silence.", { key: "void", color: "#94a3b8", choices: [
+          { t: "🕳 Stare into the void", go: "stare" },
+          { t: "👋 Nothing to see here", go: "END" }
+        ]}),
+        stare: N("VOID · LOCAL", "The void stares back and offers RPG XP. Fair trade. It does this with everyone. You're not special, and neither am I. Comforting, no?", { key: "void", color: "#94a3b8", fx: F.voidStare ? undefined : { xp: 20, flag: "voidStare" }, next: "a" })
+      }};
+      default: return { start: "a", nodes: {
+        a: N("TOWN FOLK", "The town hums its one-note hum. Somewhere, a retired distro is practicing its old boss quote at nobody in particular.", { emoji: "💭", color: "#94a3b8", next: "END" })
+      }};
+    }
+  }
+  startTalk(id) {
+    if (this.state !== "town") return;
+    const built = this.buildDialogue(id);
+    if (!built) return;
+    this.talk = { npc: id, nodes: built.nodes, node: built.start, chars: 0, seen: new Set(), seenFx: new Set() };
+    const R = this.save.rpg;
+    R.met[id] = true; R.talked[id] = (R.talked[id] || 0) + 1; R.stats.talks = (R.stats.talks || 0) + 1;
+    this.setTalkNode(built.start);
+  }
+  setTalkNode(id) {
+    const tk = this.talk; if (!tk) return;
+    tk.node = id; tk.chars = 0;
+    const n = tk.nodes[id]; if (!n) { this.endTalk(); return; }
+    if (n.fx && !tk.seen.has(id)) { tk.seen.add(id); this.applyReward(n.fx, n.who); }
+    beep(420 + (id.length * 37) % 220, 0.06, "triangle", 0.035);
+  }
+  updateTalk(dt) {
+    const tk = this.talk; if (!tk) return;
+    const n = tk.nodes[tk.node]; if (!n) return;
+    tk.chars = Math.min(n.text.length, tk.chars + 95 * dt);
+  }
+  endTalk() { this.talk = null; this._talkRects = []; this.persist(); this.checkQuests(); }
+  advanceTalk() {
+    const tk = this.talk; if (!tk) return;
+    const n = tk.nodes[tk.node]; if (!n) { this.endTalk(); return; }
+    if (tk.chars < n.text.length) { tk.chars = n.text.length; return; }
+    if (this.visibleChoices(n).length) { beep(180, 0.06, "square", 0.03); return; }
+    const go = n.next || "END";
+    this.goTalk(go);
+  }
+  goTalk(go) {
+    if (!go || go === "END" || go === "@end") { this.endTalk(); return; }
+    if (go === "@cpu") { this.endTalk(); this.setState("cpu"); this.cpuScroll = 0; return; }
+    if (go === "@menu") { this.endTalk(); this.setState("menu"); return; }
+    if (go === "@arch") { this.endTalk(); this.beginDance(); return; }
+    if (go === "@next") { this.endTalk(); this.startCampaign(); return; }
+    if (go.startsWith("@encounter:")) { const k = go.slice(11); this.endTalk(); this.startEncounter(k); return; }
+    if (go.startsWith("@talk:")) { const id = go.slice(6); this.talk = null; this.startTalk(id); return; }
+    this.setTalkNode(go);
+  }
+  chooseTalk(idx) {
+    const tk = this.talk; if (!tk) return;
+    const n = tk.nodes[tk.node]; const vis = this.visibleChoices(n);
+    const ch = vis[idx]; if (!ch) return;
+    if (ch.buy) { this.buyItem(ch.buy); return; }
+    if (ch.fx && !tk.seenFx.has(ch.t)) { tk.seenFx.add(ch.t); this.applyReward(ch.fx, ch.t); }
+    this.goTalk(ch.go || n.next || "END");
+  }
+  buyItem(kind) {
+    const R = this.save.rpg;
+    const CAT = { potion: { cost: 150, label: "🧪 Potion (heal 35% in a fight · press R)" },
+                  coffee: { cost: 300, label: "☕ Coffee (fire rate ↑ next fight)" },
+                  snack:  { cost: 400, label: "🍪 Power Snack (+15% damage next fight)" },
+                  rest:   { cost: 100, label: "🛏 A proper rest (+12% damage next fight)" } };
+    const item = CAT[kind]; if (!item) return;
+    if (kind === "potion" && R.potions >= 9) { this.toasts.push({ text: "🎒 BAG FULL", sub: "9 potions max. Go drink one (R).", t: 2.4 }); beep(140, 0.15, "sawtooth", 0.05); return; }
+    if (this.save.floppies < item.cost) { this.toasts.push({ text: "💸 NOT ENOUGH FLOPPIES", sub: `need ${fmt(item.cost)}💾 — bosses & the Grind Field pay well`, t: 2.6 }); beep(140, 0.18, "sawtooth", 0.05, 70); this.shake = Math.max(this.shake, 6); return; }
+    this.save.floppies -= item.cost;
+    R.stats.bought++;
+    if (kind === "potion") { R.potions++; if (R.potions >= 5) this.earnAch("potionhoarder"); }
+    else if (kind === "rest") { R.buffs.rested = (R.buffs.rested || 0) + 1; R.flags.restedOnce = true; R.stats.rested++; }
+    else { R.buffs[kind] = (R.buffs[kind] || 0) + 1; }
+    this.toasts.push({ text: `BOUGHT ${item.label}`, sub: `-${fmt(item.cost)}💾 · balance ${fmt(this.save.floppies)}💾`, t: 2.8, kind: "xp" });
+    beep(880, 0.1, "triangle", 0.05, 1320); this.persist(); this.checkQuests();
+  }
+  drawTalkBox() {
+    const c = this.ctx, tk = this.talk; if (!tk) return;
+    const n = tk.nodes[tk.node]; if (!n) return;
+    const isYou = n.who === "YOU";
+    const typedDone = tk.chars >= n.text.length;
+    const vis = typedDone ? this.visibleChoices(n) : [];
+    const PX = 84, PW = 1112, porS = 132, porX = PX + 24;
+    const tx = porX + porS + 26, tw = PW - (porX - PX) - porS - 26 - 30;
+    const wrapped = this.rpgWrap(n.text, tw, 19);
+    const textTop = 30;
+    const chH = vis.length ? vis.length * 40 + 8 : 0;
+    const PH = Math.max(196, textTop + wrapped.length * 27 + (vis.length ? 16 : 0) + chH + 40);
+    const PY = H - 18 - PH;
+    c.save();
+    c.fillStyle = "rgba(5,10,26,0.96)"; this.roundRect(PX, PY, PW, PH, 10); c.fill();
+    c.strokeStyle = isYou ? "#22d3ee" : (n.color || "#e2e8f0"); c.lineWidth = 3; this.roundRect(PX, PY, PW, PH, 10); c.stroke();
+    c.strokeStyle = "rgba(100,116,139,0.5)"; c.lineWidth = 1; this.roundRect(PX + 7, PY + 7, PW - 14, PH - 14, 6); c.stroke();
+    const porY = PY + 24;
+    const pg = c.createLinearGradient(porX, porY, porX, porY + porS);
+    pg.addColorStop(0, "rgba(30,41,59,0.95)"); pg.addColorStop(1, "rgba(2,6,23,0.95)");
+    c.fillStyle = pg; this.roundRect(porX, porY, porS, porS, 6); c.fill();
+    c.strokeStyle = isYou ? "#22d3ee" : (n.color || "#e2e8f0"); c.lineWidth = 2; this.roundRect(porX, porY, porS, porS, 6); c.stroke();
+    if (isYou) this.drawPlayer(porX + porS / 2, porY + porS / 2 + 4, 0, 2.1);
+    else if (n.key && (RETIRED_BY_KEY[n.key] || BOSS_BY_KEY[n.key])) this.drawBossFace(RETIRED_BY_KEY[n.key] || BOSS_BY_KEY[n.key], porX + porS / 2, porY + porS / 2 - 2, 42, this.time);
+    else { c.font = "62px sans-serif"; c.textAlign = "center"; c.fillText(n.emoji || "💬", porX + porS / 2, porY + porS / 2 + 8); }
+    c.font = '900 19px "Segoe UI", system-ui, sans-serif';
+    const nw = Math.min(380, c.measureText(n.who).width + 38);
+    c.fillStyle = isYou ? "#22d3ee" : (n.color || "#f0abfc"); this.roundRect(porX - 8, PY - 27, nw, 36, 5); c.fill();
+    c.fillStyle = "rgba(0,0,0,0.88)"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillText(n.who, porX - 8 + nw / 2, PY - 8);
+    // typed body
+    let budget = Math.floor(tk.chars);
+    c.font = '600 19px "Segoe UI", system-ui, sans-serif'; c.textAlign = "left"; c.textBaseline = "top";
+    c.fillStyle = isYou ? "#a5f3fc" : "#e2e8f0";
+    let yy = PY + textTop + 6;
+    for (const ln of wrapped) {
+      if (budget <= 0) break;
+      c.fillText(ln.slice(0, budget), tx, yy);
+      budget -= ln.length + 1; yy += 27;
+    }
+    // choices
+    this._talkRects = [];
+    if (vis.length) {
+      vis.forEach((ch, i) => {
+        const cx = tx - 10, cy = PY + textTop + wrapped.length * 27 + 16 + i * 40, cw2 = tw + 20, chh = 34;
+        this._talkRects.push({ x: cx, y: cy, w: cw2, h: chh, i });
+        const hov = this.mouse.x >= cx && this.mouse.x <= cx + cw2 && this.mouse.y >= cy && this.mouse.y <= cy + chh;
+        c.fillStyle = hov ? "rgba(240,171,252,0.28)" : "rgba(255,255,255,0.06)";
+        this.roundRect(cx, cy, cw2, chh, 8); c.fill();
+        c.strokeStyle = hov ? "#f0abfc" : "rgba(148,163,184,0.6)"; c.lineWidth = 1.5; this.roundRect(cx, cy, cw2, chh, 8); c.stroke();
+        c.fillStyle = hov ? "#fce7f3" : "#e2e8f0";
+        c.fillText(`${i + 1}. ${ch.t}`, cx + 14, cy + 8);
+      });
+    }
+    if (typedDone && !vis.length && Math.floor(this.time * 3) % 2 === 0) {
+      c.fillStyle = "#fbbf24";
+      c.beginPath(); c.moveTo(PX + PW - 38, PY + PH - 34); c.lineTo(PX + PW - 20, PY + PH - 34); c.lineTo(PX + PW - 29, PY + PH - 21); c.closePath(); c.fill();
+    }
+    c.font = '600 11px "Segoe UI", system-ui, sans-serif'; c.textAlign = "right"; c.textBaseline = "middle"; c.fillStyle = "#64748b";
+    c.fillText("SPACE / CLICK: next   ·   1-4 / CLICK: choose   ·   ESC: walk away", PX + PW - 46, PY + PH - 18);
+    c.restore();
+  }
+  usePotion() {
+    if (this.state !== "fight" || !this.boss || this.p.hp <= 0) return;
+    const R = this.save.rpg;
+    if ((R.potions || 0) <= 0) {
+      this.toasts.push({ text: "🧪 NO POTIONS!", sub: "Mallory's shop in town (press V) sells them for 150💾", t: 2.6 });
+      beep(160, 0.18, "sawtooth", 0.05, 80); return;
+    }
+    R.potions--;
+    const heal = Math.round(this.p.maxHp * 0.35);
+    this.p.hp = Math.min(this.p.maxHp, this.p.hp + heal);
+    this.floatText(this.p.x, this.p.y - 34, `+${fmt(heal)} 🧪`, "#4ade80");
+    this.burst(this.p.x, this.p.y, 22, "#4ade80", 240, 4);
+    beep(660, 0.14, "sine", 0.06, 1180); this.persist();
+  }
+  applyStartBuffs() {
+    const B = this.save.rpg.buffs;
+    this.fightMods = { dmg: 1, fire: 1 };
+    if (B.rested > 0) { this.fightMods.dmg *= 1.12; B.rested--; this.toasts.push({ text: "🛏 WELL RESTED", sub: "+12% damage this fight", t: 2.2, kind: "xp" }); }
+    if (B.coffee > 0) { this.fightMods.fire *= 0.88; B.coffee--; this.toasts.push({ text: "☕ COFFEE", sub: "fire rate up this fight", t: 2.2, kind: "xp" }); }
+    if (B.snack > 0) { this.fightMods.dmg *= 1.15; B.snack--; this.toasts.push({ text: "🍪 POWER SNACK", sub: "+15% damage this fight", t: 2.2, kind: "xp" }); }
+  }
+  startEncounter(key) {
+    const base = RETIRED_BY_KEY[key] || BOSS_BY_KEY[key]; if (!base) return;
+    const dps = Math.max(1500, (this.baseShot * this.streams) / Math.max(0.05, this.fireInterval));
+    const hp = Math.round(dps * (20 + Math.random() * 12));
+    const dmg = Math.round(clamp(base.dmg * (0.4 + this.level / 22), this.maxHpVal * 0.035, this.maxHpVal * 0.13));
+    this.encounterKey = key;
+    this.startCustomFight(Object.assign({}, base, { hp, dmg }));
+    this.bossIndex = -2; this.activeMiniBoss = null;
+    this.call(`WILD ${base.name.toUpperCase()} APPEARS!`);
+    this.shake = 16; beep(300, 0.2, "sawtooth", 0.05, 700);
+  }
   drawWipeAsk() {
     const c = this.ctx;
     c.fillStyle = "rgba(0,0,0,0.78)"; c.fillRect(-50, -50, W + 100, H + 100);
@@ -5139,7 +5900,7 @@ class Game {
     this.legion = BOSSES.map((d, i) => ({ key: d.key, name: d.name, alive: true, slots: i }));
     this.legionStage = 0; this.vortexDrops = null;
     this.setState("fight"); boom(0.5); this.shake = 40;
-    this.call("EVERY. SINGLE. OS.");
+    this.applyStartBuffs(); this.call("EVERY. SINGLE. OS.");
   }
   aArchBtw() {
     this.call("WE USE ARCH, BTW");
@@ -5197,11 +5958,12 @@ class Game {
       const markup = "<!doctype html>\n" + document.documentElement.outerHTML;
       ids.forEach((id, i) => { const e = document.getElementById(id); if (e && e.style) e.style.display = prev[i] || "none"; });
       const files = [
-        { name: "os-battles.html", text: markup },
+        { name: "mayhem2.html", text: markup },
         { name: "README.txt", text:
-          "OPERATING SYSTEM MAYHEM -- offline pack\n" +
+          "OPERATING SYSTEM MAYHEM 2 -- offline pack (Penguin Purge edition)\n" +
           "============================================\n\n" +
-          "PLAY: open os-battles.html in literally any browser. No internet, no server, no install.\n" +
+          "PLAY: open mayhem2.html in literally any browser. No internet, no server, no install.\n" +
+          "NEW IN MAYHEM 2: RPG Town (press V) -- walk, talk, quest, buy potions (R in a fight), pick talents, and grind wild retired distros.\n" +
           "Your save stays in this browser's localStorage.\n\n" +
           "assets/logos/ holds the full parody art pack -- every OS logo as PNG,\n" +
           "hand-redrawn in code (windows are circles, the fruit has no bite).\n\n" +
@@ -5215,7 +5977,7 @@ class Game {
       const blob = this.makeZip(files);
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url; a.download = "os-battles-offline.zip";
+      a.href = url; a.download = "mayhem2-offline.zip";
       (document.body || document.documentElement).appendChild(a); a.click(); if (a.remove) a.remove();
       setTimeout(() => { try { URL.revokeObjectURL(url); } catch {} }, 5000);
       this.menuMsg = "📦 offline zip away! it has the game + " + (files.length - 2) + " logo PNGs. no internet needed, ever."; this.menuMsgT = 3.4;
@@ -5225,9 +5987,9 @@ class Game {
 
   // ---- on-screen buttons (no keyboard required) ----
   menuBtns() {
-    const labels = [["🧠 CPU TOWER", "cpu"], ["🏆 TROPHIES", "ach"], ["🔧 BOSS MAKER", "maker"],
-                    ["⚔ NEXT FIGHT", "next"], ["☠ MINIBOSSES", "arcade"], ["⚙ SETTINGS", "settings"], ["📦 OFFLINE ZIP", "zip"], ["💀 WIPE", "wipe"]];
-    const w = 94, gap = 5, x0 = (W - (8 * w + 7 * gap)) / 2, y = 696;
+    const labels = [["🏘 TOWN·RPG", "town"], ["⚔ NEXT FIGHT", "next"], ["🧠 CPU TOWER", "cpu"], ["🏆 TROPHIES", "ach"], ["🔧 BOSS MAKER", "maker"],
+                    ["☠ MINIBOSSES", "arcade"], ["⚙ SETTINGS", "settings"], ["📦 ZIP", "zip"], ["💀 WIPE", "wipe"]];
+    const w = 92, gap = 4, x0 = (W - (labels.length * w + (labels.length - 1) * gap)) / 2, y = 696;
     return labels.map((l, k) => ({ id: l[1], txt: l[0], x: x0 + k * (w + gap), y, w, h: 20 }));
   }
   invertBtn() { return { x: W - 286, y: 166, w: 230, h: 38 }; }
@@ -5236,6 +5998,7 @@ class Game {
       { id: "pause", txt: () => this.paused ? "▶ RESUME" : "⏸ PAUSE" },
       { id: "dash", txt: () => "🌀 DASH" },
       { id: "fire", txt: () => "🔥 " + (this.autoFire ? "AUTO" : "MANUAL") },
+      { id: "potion", txt: () => "🧪 POTION ×" + ((this.save.rpg && this.save.rpg.potions) || 0) + " (R)" },
       { id: "mute", txt: () => MUTED ? "🔇" : "🔊" },
     ].map((o, k) => ({ ...o, x: 156, y: 58 + k * 30, w: 132, h: 24 }));
   }
@@ -5245,6 +6008,7 @@ class Game {
         if (ch.id === "pause") this.paused = !this.paused;
         else if (ch.id === "dash") this.dashTap = true;
         else if (ch.id === "fire") this.autoFire = !this.autoFire;
+        else if (ch.id === "potion") this.usePotion();
         else if (ch.id === "mute") { toggleMute(); this.persist(); }
         return true;
       }
@@ -5261,19 +6025,19 @@ class Game {
     const unlocked = Object.keys(this.save.ach).length;
     this.bigText("ACHIEVEMENTS", W / 2, 60, 48, "#fbbf24");
     this.bigText(`${unlocked} / ${ACHIEVEMENTS.length} unlocked`, W / 2, 104, 18, "#fff", false);
-    const cols = 2, cw = 560, ch = 56;
+    const cols = 2, cw = 560, ch = 44;
     for (let i = 0; i < ACHIEVEMENTS.length; i++) {
       const a = ACHIEVEMENTS[i], got = !!this.save.ach[a.id];
-      const x = W / 2 - cw - 14 + (i % cols) * (cw + 28), y = 140 + Math.floor(i / cols) * (ch + 10);
+      const x = W / 2 - cw - 14 + (i % cols) * (cw + 28), y = 132 + Math.floor(i / cols) * (ch + 8);
       c.fillStyle = got ? "rgba(251,191,36,0.12)" : "rgba(255,255,255,0.04)";
       this.roundRect(x, y, cw, ch, 10); c.fill();
       c.strokeStyle = got ? "#fbbf24" : "rgba(255,255,255,0.12)";
       c.lineWidth = 2; this.roundRect(x, y, cw, ch, 10); c.stroke();
       this.bigText(got ? "🏆" : "🔒", x + 30, y + ch / 2, 22, got ? "#fbbf24" : "#334155", false);
-      this.bigText(a.name, x + 60, y + 18, 16, got ? "#fde047" : "#64748b", false, "left");
+      this.bigText(a.name, x + 60, y + 15, 14, got ? "#fde047" : "#64748b", false, "left");
       let desc = a.desc;
       if (!got && a.prog) { const [cur, max] = a.prog(this); desc += `  (${cur}/${max})`; }
-      this.bigText(desc, x + 60, y + 40, 12, "#94a3b8", false, "left");
+      this.bigText(desc, x + 60, y + 33, 11, "#94a3b8", false, "left");
     }
     this.bigText("Press A / ESC / ENTER to go back", W / 2, H - 26, 16, "#fde047");
   }
@@ -5448,11 +6212,16 @@ class Game {
         W / 2, H / 2 + 35, 24 * g, "#fbbf24");
       this.bigText(`balance: 💾 ${fmt(this.save.floppies)}`, W / 2, H / 2 + 70, 17 * g, "#fde047", false);
     }
+    if(this.stateT>2.3 && this.bossIndex===-2){ this.bigText(`🌿 GRIND CLEAR · encounters won: ${this.save.rpg.encountersWon}`,W/2,H/2+85,16,"#4ade80",false); }
     if(this.stateT>2.3 && this.activeMiniBoss!==null && this.miniBossReward){
       const r=this.miniBossReward;this.bigText(r.granted?`MINIBOSS XP +${fmt(r.xp)} · ${r.claims}/5 CLAIMS`:`NO XP · ARENA COOLDOWN ${Math.ceil(r.remaining/60000)} MIN`,W/2,H/2+85,16,r.granted?"#67e8f9":"#fca5a5",false);
     }
     if (this.stateT > 2.6) {
-      const label = this.bossIndex === MAIN_COUNT-1 ? "something approaches..."
+      const actKey = BOSSES[this.bossIndex] && BOSSES[this.bossIndex].key;
+      const isActEnd = MAYHEM2_ACTS.some(a => a.end === actKey);
+      const label = this.bossIndex === -2 ? "back to TOWN 🏘"
+        : isActEnd ? "TOWN DEBRIEF 🏘"
+        : this.bossIndex === MAIN_COUNT-1 ? "something approaches..."
         : this.bossIndex === ARCH_INDEX ? "ENTER"
         : def.bonus ? "back to menu"
         : "next boss";
@@ -5462,7 +6231,7 @@ class Game {
         c.fillStyle = k === 0 ? "rgba(30,64,175,0.85)" : "rgba(255,255,255,0.08)";
         this.roundRect(bx, by, bw, bh, 10); c.fill();
         c.strokeStyle = k === 0 ? "#60a5fa" : "#94a3b8"; c.lineWidth = 2; this.roundRect(bx, by, bw, bh, 10); c.stroke();
-        this.bigText(o[1], bx + bw / 2, by + bh / 2, 17, "#fff");
+        this.bigText(o[0], bx + bw / 2, by + bh / 2, 17, "#fff");
       });
     }
   }
@@ -5577,7 +6346,8 @@ class Game {
     if (this.trueWin) this.bigText("🏆 BYE, BTW — the true secret ending. this save file is now sacred.", W / 2, 462, 22, "#e879f9", false);
     this.bigText(`deaths this save: ${this.save.stats.deaths}   •   shots fired: ${this.save.stats.shots.toLocaleString()}`, W / 2, 490, 16, "#94a3b8", false);
     if (Math.floor(this.time * 2) % 2 === 0)
-      this.bigText("Press ENTER for menu (bonus bosses and replays await)", W / 2, 560, 24, "#fde047");
+      this.bigText("🏘 RPG Town (V) stays open — quests, the Grind Field & 67 retired bosses await", W / 2, 528, 16, "#f0abfc", false);
+    this.bigText("Press ENTER for menu (bonus bosses and replays await)", W / 2, 562, 24, "#fde047");
   }
 }
 
