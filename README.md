@@ -1,83 +1,77 @@
-# Operating System Mayhem 2
+# Operating System Mayhem — REWRITTEN
 
-A single-file, desktop-first arcade boss rush starring operating-system history — now with an RPG Town attached.
-Open `index.html` in a modern browser; the game has no build step and keeps progress in browser local storage.
-**Mayhem 1 saves carry over automatically** (see "Save migration" below).
+A complete ground-up rewrite of the boss-rush arena battler where you play as a
+tiny square with a jetpack, deleting anthropomorphic operating systems one
+boot at a time.
 
-## What's new in Mayhem 2
+**Play it:** open `index.html` in any browser. No build step, no dependencies —
+one self-contained file (canvas engine, DOM dialogue, WebAudio synth).
 
-### The Penguin Purge 🐧
-The 98-boss free-for-all is retired. The campaign is now a lean **26-boss story ladder**
-(plus a bonus shelf and the final boss = **31 bosses total**):
+## What's new in the rewrite
 
-- **Kept Windows:** MS-DOS 6.22, Windows 1.0, 3.1, 95, NT 4.0, 98, XP, Vista, 7, 10, 11
-  (+ Windows 8 and Win XP: Horror Edition as optional bonus bosses)
-- **Kept macOS:** System 6, Mac OS 8.6, Mac OS 9, Cheetah, Tiger, Leopard, Snow Leopard,
-  Yosemite, Big Sur, Sequoia, Tahoe
-- **Kept Linux — the four legends:** Debian 1.1 Buzz, Ubuntu 4.04, Linux Mint, and
-  Gentoo 1.4 as Gatekeeper of the final boot (+ SteamOS and Windows Server 2025 bonus bosses)
-- **Final boss:** Arch Linux, unchanged and still ridiculous.
+- **Brand-new engine & UI shell** — top nav (Hub / Town·RPG / CPU Tower /
+  Trophies / Settings), resource chips (💾 floppies, 🧠 CPU level, ✦ RPG level,
+  🧪 potions), and crisp DOM dialogue with typewriter text and choice buttons.
+- **New save key** `osmayhem.rewritten.v1`. Your old progress isn't lost:
+  **Settings → Import Mayhem 1/2 save** migrates clears, level and trophies
+  from this browser's old save, with a 2,000💾 pension per retired boss.
+- **The old website is not deleted — it's buried.** Settings → Advanced →
+  Legacy Vault links to `legacy-mayhem2.html` (the 31-boss Mayhem 2) and
+  `legacy-mayhem1.html` (the original 98-boss build), preserved exactly as
+  they were.
 
-The other 67 bosses (24 extra distros, Slackware, SUSE, Kali, Void, ChromeOS, XP x64,
-Windows Phone, the server dupes…) are retired from the ladder — but not deleted.
-Retired bosses now live in RPG Town: they work jobs, dispense wisdom, and roam the
-Grind Field as wild encounters.
+## The game
 
-Every surviving boss keeps its three exclusive signature attacks plus the two shared
-ecosystem attacks, and the ladder was rebalanced so difficulty climbs steadily
-(the old mid-ladder Gentoo is now the final gatekeeper at ~1.4B HP).
-
-### RPG Town 🏘 (press **V**)
-Between (and even mid-) boss runs, you can walk **The Desktop** — a one-street town:
-
-- **Walk/jump/talk:** A/D to walk, W/↑/Space to jump, **E** to talk (clicks work too)
-- **Clippy 📎** — town greeter, lore dispenser, and your act-end debrief officer
-- **Mallory.EXE's shop** — potions, coffee and power snacks for floppies
-- **Puppy's Inn** — rest for a next-fight damage buff
-- **Quest Board** — 9 quests (FIRST BOOT → I USE ARCH, BTW); rewards land automatically
-- **CPU Tower door** — the existing 100-level hardware tower
-- **Boss Arena Gate** — straight back to the boss-select menu
-- **Grind Field 🌿** — fight wild retired distros (Slackware, Manjaro, Tails, ~60 more)
-  with stats scaled to your rig, for floppies + RPG XP
-- **Defeated bosses move in:** beat Debian, XP, Windows 95 or Mint and they'll show up
-  in town as NPCs with their own dialogue trees and rewards
-
-Act finales (Mac OS 9, Windows 7, Windows 11, Gentoo) now route you into town for a
-Clippy debrief with rewards and story beats before the next act — beating Gentoo opens
-the final choice: face Arch, or go grind first.
-
-### RPG progression (the soul level)
-Separate from the CPU Tower's hardware levels, you now earn **RPG XP** from bosses,
-quests, grind encounters and dialogue choices:
-
-- **Potions 🧪** — press **R** in a fight (or tap the potion chip) to heal 35%
-- **Buffs** — inn rests, coffee and snacks boost your next fight only
-- **Talents** — every RPG level offers 3 permanent picks (Power Overclock, Extra Hearts,
-  Turbo Fan, Lucky Registries, Floppy Magnet, Afterburner), stacked forever
-- 4 new achievements for town life (Citizen of the Desktop, Side Quest Spring,
-  Quest Board Champion, Potion Hoarder)
-
-### Invert / Veteran ladder
-Still unlocked by clearing everything. Mirror-dimension specials are now
-Windows 98 (1.1B HP), **Win XP: Horror Edition (200T HP)** and Arch (1QD HP) —
-Tails got purged, so Horror Edition took the throne.
-
-## Save migration 🔄
-Mayhem 1 saves (98- or 94-slot `defeated[]`) are mapped **by boss key** onto the
-Mayhem 2 roster — every clear you earned on a surviving boss is kept.
-Clears on retired bosses pay a one-off **pension of 2,500💾 each** instead of vanishing.
-Your CPU level, Veteran level, floppies, achievements, miniboss claims and custom
-boss all carry over; the town/RPG layer starts fresh.
+- **20-boss ladder** — System 6 → Windows 1.0 → MS-DOS → 3.1 → 95 → 98 →
+  Mac OS 9 → Debian → XP → Cheetah → Tiger → Windows 7 → Ubuntu → Mint →
+  Windows 10 → Big Sur → Windows 11 → Tahoe → Gentoo → **ARCH (final)**,
+  plus 3 bonus bosses (XP Horror, Windows 8, SteamOS), bespoke intro/death
+  banter, and boss-signature bullet patterns (radials, spirals, homing pops,
+  screen lasers, floor slams, popup ads…).
+- **CPU Tower** — 60 hardware generations from the 8088 to a CPU named YOU.
+  Boss kills earn CPU XP and climb the ladder; every level raises damage,
+  HP, shot streams and fire rate.
+- **RPG Town (press V)** — a walkable street with P.I.P. your guide robot,
+  a shop (potions, coffee, power snacks), Puppy's Inn (rest buff), the
+  Quest Board (9 quests), retired-boss citizens (Debian the librarian, XP
+  the hill farmer, Mint the neighbour…), and the Grind Field — wild
+  distros with stats scaled to your rig. Soul XP levels your **RPG level**,
+  granting permanent **talents** (Power, Vitality, Swift, Luck, Greedy,
+  Dash). Act debriefs play in town after OS 9, Windows 7, Windows 11 and
+  Gentoo.
+- **Minibosses** — Ghost Window, Void Linux and BeachBall: 5 XP claims each,
+  then a 2-hour reboot cooldown.
+- **Forge-a-Boss** — build a custom OS from name, emoji, HP and pattern, and
+  fight it.
+- **Perfect Evade** — dash through a bullet at the last instant to expose
+  the boss for +50% damage.
+- **Horror Edition (Invert)** — beat Arch to unlock Veteran levels and the
+  Invert toggle: same bosses, trillion-HP stats, real consequences.
+- **16 trophies**, potions (R) mid-fight, touch controls, auto-fire (F),
+  synthesized sound effects with a mute toggle (N).
 
 ## Controls
-- **WASD/arrows** move & jetpack · **mouse** aim + shoot · **Shift** dash
-  (dash through attacks for a Perfect Evade: boss exposed 2.2s, +50% damage)
-- **R** drink potion · **V** RPG Town · **F** auto-fire · **C** CPU Tower ·
-  **Enter** next fight · **A** trophies · **S** settings · **N** mute
-- In town: **A/D** walk · **W** jump · **E** talk · **1–6** dialogue choices · **Esc** leave
 
-Desktop controls are the default. Touch controls are off until enabled in Settings.
-The GitHub creator badge links to [the-creative-master](https://github.com/the-creative-master).
+| Input | Action |
+|---|---|
+| A/D or ←/→ | move |
+| W / ↑ / Space | jetpack |
+| Shift / K | dash (dodge through bullets = Perfect Evade) |
+| Mouse | aim · hold click to fire |
+| R | drink potion (heal 35%) |
+| F | auto-fire toggle |
+| E / Enter / Space | talk & advance dialogue |
+| 1–6 | pick dialogue choice / talent |
+| Esc / P | pause (fight) · leave town · skip dialogue |
+| V | RPG Town · C | CPU Tower · N | mute |
 
-Press Escape to back out of settings, the miniboss select screen, or a conversation.
-The main menu's Next Fight button resumes the campaign; act finales resume in town.
+## Files
+
+| File | What |
+|---|---|
+| `index.html` | **The rewrite** — this is the game to play. |
+| `legacy-mayhem2.html` | Mayhem 2 archive (31 bosses + RPG Town), linked from the in-game Legacy Vault. |
+| `legacy-mayhem1.html` | The original v1 (98 bosses), also in the Vault. |
+
+Everything runs offline. Progress lives in `localStorage` — export it from
+Settings before clearing browser data.
