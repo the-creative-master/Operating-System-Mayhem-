@@ -182,6 +182,7 @@ function boom(vol = 0.3) {
 
 // ---------------- consts ----------------
 const W = 1280, H = 720, FLOOR = H - 40, TAU = Math.PI * 2;
+const MENU_SHIFT = -105; // title screen nudged toward the left edge
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
 function fmt(n) {
@@ -1849,6 +1850,7 @@ class Game {
     try { initAudio(); } catch {}
     try { window.focus(); } catch {}
     const p = this.toCanvas(i); this.mouse.x = p.x; this.mouse.y = p.y; this.mouse.down = true;
+    if (this.state === "menu") p.x -= MENU_SHIFT; // undo the sideways title shift for hit-tests
     if (this.state === "maker") return;
     if (this.state === "settings") { this.save.mobileControls = !this.save.mobileControls; this.persist(); this.menuMsg = `Touch controls ${this.save.mobileControls ? "enabled" : "disabled"}.`; this.menuMsgT=2; return; }
     if (this.state === "minibosses") { const k=Math.floor((p.y-145)/112); if (k>=0&&k<4) this.startMiniBoss(k); return; }
@@ -1968,7 +1970,7 @@ class Game {
   }
 
   // ================= DEV MODE =================
-  devChip() { return { x: 24, y: 58, w: 132, h: 24 }; }
+  devChip() { return { x: 118, y: 58, w: 132, h: 24 }; }
   openDevGate() { const e = this.makerEl("devgate"); if (e && e.style) e.style.display = "block"; const m = this.makerEl("dg-msg"); if (m) m.textContent = ""; beep(660, 0.1, "triangle", 0.06, 990); }
   closeDevGate() { const e = this.makerEl("devgate"); if (e && e.style) e.style.display = "none"; }
   async tryDevCode() {
@@ -4969,7 +4971,7 @@ class Game {
   menuCards() {
     const cards = [];
     const per = this.pageSize();
-    const cols = 8, cw = 138, ch = 74, gx = 12, gy = 8;
+    const cols = 8, cw = 122, ch = 74, gx = 9, gy = 8;
     const x0 = (W - (cols * cw + (cols - 1) * gx)) / 2, y0 = 238;
     const pages = this.pageCount();
     const page = ((this.menuPage % pages) + pages) % pages;
@@ -4991,7 +4993,7 @@ class Game {
     const per = this.pageSize(), pages = this.pageCount();
     const y = 238 - 26, w = 34, h = 22;
     return [
-      { id: "prev", x: 40, y, w, h },
+      { id: "prev", x: 118, y, w, h },
       { id: "next", x: W - 40 - w, y, w, h },
     ];
   }
@@ -5006,18 +5008,19 @@ class Game {
   }
   drawMenu() {
     const c = this.ctx, t = this.time;
+    c.save(); c.translate(MENU_SHIFT, 0);
     const pulse = 1 + Math.sin(t * 3) * 0.03;
     this.bigText("OPERATING SYSTEM MAYHEM 2", W / 2, 78, 56 * pulse, "#fff");
     c.globalAlpha = 0.6; this.bigText("OPERATING SYSTEM MAYHEM", W / 2 + 3, 81, 56 * pulse, "#22d3ee", false); c.globalAlpha = 1;
     this.bigText("31 BOSSES. ONE TOWN. ONE SQUARE. NO SURVIVORS.", W / 2, 126, 20, "#f472b6");
     this.bigText(`${TOTAL_COUNT} OS BOSSES • THE PENGUIN PURGE • RPG TOWN NOW OPEN — PRESS V`, W / 2, 152, 14, "#a5b4fc", false);
     if (!this.kbSeen) this.bigText("🖱 CLICK THE GAME ONCE so it can hear your keyboard", W / 2, 178, 14, `rgba(253,224,71,${0.55 + 0.45 * Math.sin(t * 5)})`);
-    this.drawPlayer(W / 2 - 560, 100 + Math.sin(t * 4) * 14);
+    this.drawPlayer(W / 2 - 470, 100 + Math.sin(t * 4) * 14);
     this.bigText(`💾 ${fmt(this.save.floppies)} floppies`, W - 56, 86, 16, "#fbbf24", true, "right");
     this.bigText(`${fmt(this.baseShot)} dmg ×${this.streams}`, W - 56, 108, 12, "#cbd5e1", false, "right");
     const dcount = this.save.defeated.filter(Boolean).length;
     this.bigText(`${dcount}/${TOTAL_COUNT} beaten`, W - 56, 128, 12, "#94a3b8", false, "right");
-    this.bigText(`✦ RPG LV ${this.save.rpg.level} · 🧪×${this.save.rpg.potions} · quests ${Object.keys(this.save.rpg.questsDone).length}/${RPG_QUESTS.length}`, 20, 150, 12, "#f0abfc", false, "left");
+    this.bigText(`✦ RPG LV ${this.save.rpg.level} · 🧪×${this.save.rpg.potions} · quests ${Object.keys(this.save.rpg.questsDone).length}/${RPG_QUESTS.length}`, 122, 150, 12, "#f0abfc", false, "left");
     this.bigText("SELECT YOUR VICTIM", W / 2, 214, 15, "#94a3b8", false);
     {
       const pages = this.pageCount(), page = ((this.menuPage % pages) + pages) % pages;
@@ -5115,6 +5118,7 @@ class Game {
       this.bigText(this.save.inverted ? "🔀 REVERT COLORS" : "🔀 INVERT COLORS", ib.x + ib.w / 2, ib.y + 15, 15, "#f5d0fe");
       this.bigText(this.save.inverted ? "leave the mirror dimension" : "everything is maxed. flip it.", ib.x + ib.w / 2, ib.y + 30, 10, "#d946ef", false);
     }
+    c.restore();
   }
   // ================= CPU TOWER =================
   drawCpuChip(x, y, size, era, label, hot) {
