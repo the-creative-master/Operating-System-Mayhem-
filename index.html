@@ -1761,7 +1761,8 @@ class Game {
     }
     if (c === "Enter") {
       if (this.state === "intro") { this.advanceQuip(); return; }
-      if (this.state === "menu") this.startCampaign();
+      if (this.state === "menu") this.setState("map");
+      else if (this.state === "map") this.startCampaign();
       else if (this.state === "bossDead") {
         if (!this.deadQuipDone) { this.advanceDeadQuip(); return; }
         if (this.stateT > 2.6) this.nextBossIntro();
@@ -1771,8 +1772,10 @@ class Game {
       else if (this.state === "ach" || this.state === "settings" || this.state === "minibosses") this.setState("menu");
     }
     if (c === "Space" && this.state === "intro") { this.advanceQuip(); return; }
+    if (c === "Space" && this.state === "menu") { this.setState("map"); return; }
     if (c === "Space" && this.state === "bossDead" && !this.deadQuipDone) { this.advanceDeadQuip(); return; }
     if (c === "Escape" && this.state === "intro") { this.startFight(this.bossIndex); return; }
+    if (c === "Escape" && this.state === "map") { this.setState("menu"); return; }
     if (c === "Escape" && this.state === "cpu") { this.setState("menu"); return; }
     if (c === "Escape" && ["settings","minibosses"].includes(this.state)) { this.setState("menu"); return; }
     if (c === "Escape" && this.state === "bossDead" && !this.deadQuipDone) {
@@ -1781,12 +1784,12 @@ class Game {
       this.deadQuip.i = this.deadQuip.lines.length; this.deadQuip.chars = 0; this.deadQuip.done = true;
       return;
     }
-    if (c === "KeyA" && this.state === "menu") this.setState("ach");
-    if (c === "KeyC" && (this.state === "menu" || this.state === "cpu")) { this.setState(this.state === "cpu" ? "menu" : "cpu"); this.cpuScroll = 0; }
-    if (c === "KeyS" && this.state === "menu") this.setState("settings");
+    if (c === "KeyA" && (this.state === "menu" || this.state === "map")) this.setState("ach");
+    if (c === "KeyC" && (this.state === "menu" || this.state === "map" || this.state === "cpu")) { this.setState(this.state === "cpu" ? "menu" : "cpu"); this.cpuScroll = 0; }
+    if (c === "KeyS" && (this.state === "menu" || this.state === "map")) this.setState("settings");
     if (this.state === "minibosses" && /^[1-4]$/.test(i.key)) this.startMiniBoss(Number(i.key)-1);
     
-    if (c === "KeyT" && this.state === "menu") this.openMaker();
+    if (c === "KeyT" && (this.state === "menu" || this.state === "map")) this.openMaker();
     if (c === "KeyR" && this.state === "gameover") this.retry();
     if (c === "KeyM") {
       if (this.state === "gameover" || this.state === "win" || this.state === "bossDead") this.setState("menu");
@@ -1794,12 +1797,12 @@ class Game {
       else if (this.state === "ach") this.setState("menu");
     }
     if (c === "KeyB") {
-      if (this.state === "menu") { this.setState("cpu"); this.cpuScroll = 0; }
+      if (this.state === "menu" || this.state === "map") { this.setState("cpu"); this.cpuScroll = 0; }
       else if (this.state === "gameover") { this.setState("cpu"); this.cpuScroll = 0; }
       else if (this.state === "bossDead" && this.deadQuipDone && this.stateT > 2.6) { this.setState("cpu"); this.cpuScroll = 0; }
       else if (this.state === "cpu") this.setState("menu");
     }
-    if (this.state === "menu") {
+    if (this.state === "map") {
       const pages = this.pageCount();
       if (c === "KeyQ" || c === "PageUp") this.turnPage(-1);
       if (c === "KeyE" || c === "PageDown") this.turnPage(1);
@@ -1824,7 +1827,7 @@ class Game {
       if (c === "KeyE" || c === "Enter") { this.interactNearest(); return; }
       if (c === "Escape" || c === "KeyM") { this.persist(); this.setState("menu"); return; }
     }
-    if ((this.state === "menu" || this.state === "win") && c === "KeyV") { this.enterTown(); return; }
+    if ((this.state === "menu" || this.state === "map" || this.state === "win") && c === "KeyV") { this.enterTown(); return; }
     if (this.state === "bossDead" && this.deadQuipDone && this.stateT > 2.6 && c === "KeyV") { this.enterTown(); return; }
     if (this.state === "fight" && c === "KeyR") { this.usePotion(); return; }
     if (c === "KeyF") this.autoFire = !this.autoFire;
@@ -1850,7 +1853,7 @@ class Game {
     try { initAudio(); } catch {}
     try { window.focus(); } catch {}
     const p = this.toCanvas(i); this.mouse.x = p.x; this.mouse.y = p.y; this.mouse.down = true;
-    if (this.state === "menu") p.x -= MENU_SHIFT; // undo the sideways title shift for hit-tests
+    if (this.state === "map") p.x -= MENU_SHIFT; // undo the sideways title shift for hit-tests
     if (this.state === "maker") return;
     if (this.state === "settings") { this.save.mobileControls = !this.save.mobileControls; this.persist(); this.menuMsg = `Touch controls ${this.save.mobileControls ? "enabled" : "disabled"}.`; this.menuMsgT=2; return; }
     if (this.state === "minibosses") { const k=Math.floor((p.y-145)/112); if (k>=0&&k<4) this.startMiniBoss(k); return; }
@@ -1868,6 +1871,26 @@ class Game {
     if (this.state === "intro") { this.advanceQuip(); return; }
     if (this.state === "fight" && this.fightChipAt(p)) { this.mouse.down = false; return; }
     if (this.state === "menu") {
+      for (const b of this.titleBtns()) {
+        if (p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h) {
+          this.mouse.down = false;
+          if (b.id === "play" || b.id === "route") this.setState("map");
+          else if (b.id === "options") this.setState("settings");
+          else if (b.id === "github") { try { window.open("https://github.com/the-creative-master", "_blank"); } catch(e){} }
+          else if (b.id === "shop") { this.enterTown(); this.pendingTownTalk = "shopkeep"; }
+          else if (b.id === "ach") this.setState("ach");
+          else if (b.id === "town") this.enterTown();
+          else if (b.id === "maker") this.openMaker();
+          else if (b.id === "custom") { if (this.save.custom) this.startCustomFight(); else this.openMaker(); }
+          else if (b.id === "zip") this.downloadZip();
+          else if (b.id === "wipe") { this.setState("wipeask"); this.shake = 8; beep(110, 0.5, "sawtooth", 0.07, 55); }
+          else if (b.id === "dev") this.openDevGate();
+          return;
+        }
+      }
+      this.mouse.down = false; return;
+    } else if (this.state === "map") {
+      if (this.mouse.x >= 14 && this.mouse.x <= 118 && this.mouse.y >= 52 && this.mouse.y <= 80) { this.setState("menu"); this.mouse.down = false; return; }
       for (const mb of this.menuBtns()) if (p.x >= mb.x && p.x <= mb.x + mb.w && p.y >= mb.y && p.y <= mb.y + mb.h) {
         if (mb.id === "arcade") { this.setState("minibosses"); return; }
         if (mb.id === "settings") { this.setState("settings"); return; }
@@ -2581,7 +2604,7 @@ class Game {
     if (this.levelUp) { this.levelUp.t -= dt; if (this.levelUp.t <= 0) this.levelUp = null; }
     this.toasts = this.toasts.filter(t => t.t > 0);
     // menu wipe-save hold
-    if (this.state === "menu" && this.keys.has("KeyX")) {
+    if ((this.state === "menu" || this.state === "map") && this.keys.has("KeyX")) {
       this.wipeT += dt;
       if (this.wipeT > 2) { this.wipeT = -2; this.setState("wipeask"); this.shake = 10; beep(110, 0.5, "sawtooth", 0.07, 55); }
     } else this.wipeT = Math.max(0, this.wipeT - dt * 2);
@@ -4568,7 +4591,8 @@ class Game {
     this.drawBg();
     if (this.state === "town") this.drawTown();
     else if (this.state === "talent") this.drawTalent();
-    else if (this.state === "menu" || this.state === "wipeask" || this.state === "maker") this.drawMenu();
+    else if (this.state === "menu") this.drawMenu();
+    else if (this.state === "map" || this.state === "wipeask" || this.state === "maker") this.drawMap();
     else if (this.state === "settings") this.drawSettings();
     else if (this.state === "minibosses") this.drawMiniBossSelect();
     else if (this.state === "cpu") this.drawCpuTower();
@@ -4643,7 +4667,7 @@ class Game {
   }
   drawBg() {
     const c=this.ctx,def=(this.boss&&this.boss.def)||BOSSES[clamp(this.bossIndex,0,ARCH_INDEX)]||BOSSES[0];
-    const menu=["menu","cpu","ach","wipeask","maker","settings","minibosses","town","talent"].includes(this.state);
+    const menu=["menu","map","cpu","ach","wipeask","maker","settings","minibosses","town","talent"].includes(this.state);
     const g=c.createLinearGradient(0,0,0,H);
     g.addColorStop(0,menu?"#080d24":def.bg1);g.addColorStop(.56,menu?"#11132f":def.bg2);g.addColorStop(1,"#02040c");
     c.fillStyle=g;c.fillRect(-50,-50,W+100,H+100);
@@ -5006,7 +5030,111 @@ class Game {
     for (const c of this.menuCards()) if (x >= c.x && x <= c.x + c.w && y >= c.y && y <= c.y + c.h) return c.i;
     return null;
   }
+  titleBtns() {
+    return [
+      { id:"play", x:64, y:384, w:340, h:54, txt:"Play ›", primary:true },
+      { id:"options", x:64, y:470, w:166, h:36, txt:"Options" },
+      { id:"github", x:238, y:470, w:166, h:36, txt:"Github ↗" },
+      { id:"shop", x:816, y:342, w:196, h:36, txt:"Floppy Shop" },
+      { id:"ach", x:1020, y:342, w:196, h:36, txt:"Achievements" },
+      { id:"town", x:816, y:388, w:196, h:36, txt:"Story / Garden" },
+      { id:"maker", x:1020, y:388, w:196, h:36, txt:"Boss Maker" },
+      { id:"custom", x:816, y:434, w:196, h:36, txt:"Custom fight" },
+      { id:"zip", x:1020, y:434, w:196, h:36, txt:"Download ZIP" },
+      { id:"wipe", x:816, y:480, w:196, h:36, txt:"Wipe save", danger:true },
+      { id:"dev", x:1020, y:480, w:196, h:36, txt:"Save Editor · TEST" },
+      { id:"route", x:64, y:526, w:340, h:96 }
+    ];
+  }
   drawMenu() {
+    const c = this.ctx, t = this.time;
+    // painted scene: deep gradient, horizon glow, perspective grid floor
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#04060f"); g.addColorStop(.55, "#081020"); g.addColorStop(.68, "#0a1626"); g.addColorStop(1, "#03050c");
+    c.fillStyle = g; c.fillRect(-40, -40, W + 80, H + 80);
+    c.fillStyle = "rgba(10,18,36,.55)";
+    for (const [sx, sw, sh] of [[150,22,150],[205,12,100],[1090,26,170],[1145,14,110],[60,16,80],[1210,20,130]]) {
+      c.beginPath(); c.moveTo(sx - sw / 2, 470); c.lineTo(sx, 470 - sh); c.lineTo(sx + sw / 2, 470); c.closePath(); c.fill();
+    }
+    const hg = c.createLinearGradient(0, 430, 0, 520);
+    hg.addColorStop(0, "rgba(34,211,238,0)"); hg.addColorStop(.55, "rgba(34,211,238,.15)"); hg.addColorStop(1, "rgba(34,211,238,0)");
+    c.fillStyle = hg; c.fillRect(-40, 430, W + 80, 90);
+    c.strokeStyle = "rgba(103,232,249,.12)"; c.lineWidth = 1;
+    for (let gx = -240; gx <= W + 240; gx += 84) { c.beginPath(); c.moveTo(gx, H + 20); c.lineTo(W / 2 + (gx - W / 2) * .16, 470); c.stroke(); }
+    for (let i = 1; i <= 8; i++) { const yy = 470 + Math.pow(i / 8, 1.8) * 250; c.beginPath(); c.moveTo(-40, yy); c.lineTo(W + 40, yy); c.stroke(); }
+    c.strokeStyle = "rgba(165,243,252,.45)"; c.beginPath(); c.moveTo(-40, 470); c.lineTo(W + 40, 470); c.stroke();
+    // left column: overline + title + tagline
+    this.bigText("THE ARCHIVE / A SQUARE'S JOURNEY", 66, 168, 11, "#67e8f9", false, "left");
+    this.bigText("OPERATING SYSTEM", 64, 208, 44, "#f8fafc", false, "left");
+    this.bigText("MAYHEM 2", 60, 292, 96, "#e0faff", true, "left");
+    this.bigText("A life remembered. A home to recover.", 66, 362, 15, "#94a3b8", false, "left");
+    // buttons (flat, screenshot style)
+    for (const b of this.titleBtns()) {
+      if (b.id === "route") continue;
+      const hov = this.mouse.x >= b.x && this.mouse.x <= b.x + b.w && this.mouse.y >= b.y && this.mouse.y <= b.y + b.h;
+      if (b.primary) {
+        const pg = c.createLinearGradient(b.x, b.y, b.x, b.y + b.h);
+        pg.addColorStop(0, hov ? "#38e1fd" : "#22b8e6"); pg.addColorStop(1, hov ? "#0899c4" : "#0b84ad");
+        c.fillStyle = pg; this.roundRect(b.x, b.y, b.w, b.h, 9); c.fill();
+        c.strokeStyle = "rgba(224,242,254,.85)"; c.lineWidth = 1.5; this.roundRect(b.x, b.y, b.w, b.h, 9); c.stroke();
+        this.bigText(b.txt, b.x + b.w / 2, b.y + b.h / 2, 21, "#04202e", false);
+      } else {
+        c.fillStyle = hov ? "rgba(34,211,238,.22)" : "rgba(10,22,44,.72)";
+        this.roundRect(b.x, b.y, b.w, b.h, 8); c.fill();
+        c.strokeStyle = b.danger ? "rgba(244,63,94,.65)" : hov ? "rgba(103,232,249,.9)" : "rgba(148,163,184,.35)";
+        c.lineWidth = 1.2; this.roundRect(b.x, b.y, b.w, b.h, 8); c.stroke();
+        this.bigText(b.txt, b.x + b.w / 2, b.y + b.h / 2, 13, b.danger ? "#fda4af" : hov ? "#ffffff" : "#cbd5e1", false);
+      }
+    }
+    this.bigText("ENTER TO CONTINUE", 66, 456, 9.5, "#64748b", false, "left");
+    if (!this.kbSeen) this.bigText("🖱 CLICK THE GAME ONCE so it can hear your keyboard", 66, 644, 12, "#fde047", false, "left");
+    // route card: next boss
+    let nx = ARCH_INDEX;
+    for (let i = 0; i < MAIN_COUNT; i++) if (!this.save.defeated[i]) { nx = i; break; }
+    const ndef = BOSSES[nx];
+    {
+      const rc = this.titleBtns().find(b => b.id === "route");
+      const rov = this.mouse.x >= rc.x && this.mouse.x <= rc.x + rc.w && this.mouse.y >= rc.y && this.mouse.y <= rc.y + rc.h;
+      c.fillStyle = rov ? "rgba(14,30,58,.9)" : "rgba(8,16,36,.78)";
+      this.roundRect(rc.x, rc.y, rc.w, rc.h, 12); c.fill();
+      c.strokeStyle = rov ? "rgba(103,232,249,.8)" : "rgba(103,232,249,.28)"; c.lineWidth = 1.2;
+      this.roundRect(rc.x, rc.y, rc.w, rc.h, 12); c.stroke();
+      this.bigText("NEXT ON YOUR ROUTE", rc.x + 16, rc.y + 22, 9.5, "#67e8f9", false, "left");
+      this.bigText(ndef.name.toUpperCase(), rc.x + 16, rc.y + 46, 16, "#f1f5f9", false, "left");
+      this.bigText("Choose a battle from the level map. Explore", rc.x + 16, rc.y + 68, 12, "#8ea2c4", false, "left");
+      this.bigText("the chapter beyond it.", rc.x + 16, rc.y + 84, 12, "#8ea2c4", false, "left");
+    }
+    // right column: Memory Garden progress panel
+    {
+      const px = 816, py = 150, pw = 400, ph = 176;
+      c.fillStyle = "rgba(6,12,28,.82)"; this.roundRect(px, py, pw, ph, 14); c.fill();
+      c.strokeStyle = "rgba(103,232,249,.3)"; c.lineWidth = 1.2; this.roundRect(px, py, pw, ph, 14); c.stroke();
+      this.bigText("THE MEMORY GARDEN", px + 20, py + 28, 10, "#67e8f9", false, "left");
+      const dcount = this.save.defeated.filter(Boolean).length;
+      const bc = c.font;
+      c.font = "900 40px 'Segoe UI',system-ui,sans-serif";
+      const bw2 = c.measureText(String(dcount)).width;
+      c.font = bc;
+      this.bigText(String(dcount), px + 20, py + 72, 40, "#f8fafc", false, "left");
+      this.bigText("/" + TOTAL_COUNT + " SYSTEMS", px + 30 + bw2, py + 76, 12, "#64748b", false, "left");
+      const qd = this.save.rpg ? Object.keys(this.save.rpg.questsDone).length : 0;
+      const achCount = Object.keys(this.save.ach).length;
+      this.bigText(achCount + " trophies · " + qd + " quests explored", px + 20, py + 106, 12.5, "#cbd5e1", false, "left");
+      this.bigText(fmt(this.baseShot) + " ATK · " + fmt(this.maxHpVal) + " HP · " + fmt(this.save.floppies) + " FLOPPPIES", px + 20, py + 134, 12, "#8ea2c4", false, "left");
+      // bare tree + the little square
+      c.strokeStyle = "rgba(103,232,249,.5)"; c.lineWidth = 3; c.lineCap = "round";
+      c.beginPath(); c.moveTo(1108, 316); c.quadraticCurveTo(1102, 278, 1108, 244); c.stroke();
+      c.lineWidth = 2;
+      c.beginPath(); c.moveTo(1108, 268); c.quadraticCurveTo(1088, 256, 1078, 240); c.stroke();
+      c.beginPath(); c.moveTo(1108, 260); c.quadraticCurveTo(1126, 248, 1138, 234); c.stroke();
+      c.beginPath(); c.moveTo(1108, 252); c.quadraticCurveTo(1100, 238, 1096, 226); c.stroke();
+      this.drawPlayer(1150, 292, 0, 0.85);
+    }
+    // bottom microcopy
+    this.bigText("Every boss comes from Operating System Mayhem 1. Mayhem 2 is the polish pass.", W / 2, 688, 12, "#7d8fb3", false);
+    this.bigText("WASD move · Mouse shoot · Shift dash · V town · N mutes", W / 2, 708, 11, "#54688c", false);
+  }
+  drawMap() {
     const c = this.ctx, t = this.time;
     c.save(); c.translate(MENU_SHIFT, 0);
     const pulse = 1 + Math.sin(t * 3) * 0.03;
@@ -5119,6 +5247,13 @@ class Game {
       this.bigText(this.save.inverted ? "leave the mirror dimension" : "everything is maxed. flip it.", ib.x + ib.w / 2, ib.y + 30, 10, "#d946ef", false);
     }
     c.restore();
+    { // back to title (absolute coords, outside the shift)
+      const hov = this.mouse.x >= 14 && this.mouse.x <= 118 && this.mouse.y >= 52 && this.mouse.y <= 80;
+      c.fillStyle = hov ? "rgba(34,211,238,.22)" : "rgba(10,22,44,.72)";
+      this.roundRect(14, 52, 104, 28, 7); c.fill();
+      c.strokeStyle = "rgba(103,232,249,.6)"; c.lineWidth = 1.2; this.roundRect(14, 52, 104, 28, 7); c.stroke();
+      this.bigText("‹ TITLE", 66, 66, 12, "#e2e8f0", false);
+    }
   }
   // ================= CPU TOWER =================
   drawCpuChip(x, y, size, era, label, hot) {
