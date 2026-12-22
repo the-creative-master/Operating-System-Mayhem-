@@ -5334,6 +5334,7 @@ class Game {
       camX: 0, camY: 0, shakeAmt: 0,
       notes: NOTE_XS.map((x, i) => ({ x, i, taken: false, line: NOTE_LINES[i] })),
       got: 0, worldW: 5000, appleX: 4400, groundY: 600, floorY: 1120,
+      pts: [[-300,630],[200,615],[520,560],[820,505],[1150,455],[1450,475],[1750,540],[2050,430],[2260,395],[2600,470],[3000,500],[3400,455],[3850,510],[4150,545],[4400,560]],
       rocks: [], dust: [], runSpeed: 470, stumbleT: 0, invulnT: 0,
       fallX: 0, fallY: 0, fallVy: 0, appleFallX: 0, appleFallY: 600, appleVy: 0, appleScale: 1,
       warned: false, escHold: 0, enterWas: false,
@@ -5347,6 +5348,21 @@ class Game {
     this.persist();
     this.mtn = null;
     this.startAt(0); // flag set -> intro quips -> the fight begins
+  }
+  mtnGroundY(x) {
+    const m = this.mtn; if (!m) return 600;
+    if (x > m.appleX) return m.floorY; // at appleX itself: still the cliff-top edge
+    const P = m.pts;
+    if (x <= P[0][0]) return P[0][1];
+    for (let i = 1; i < P.length; i++) {
+      if (x <= P[i][0]) {
+        const x0 = P[i-1][0], y0 = P[i-1][1], x1 = P[i][0], y1 = P[i][1];
+        let tt = (x - x0) / Math.max(1, x1 - x0);
+        tt = tt * tt * (3 - 2 * tt);
+        return y0 + (y1 - y0) * tt;
+      }
+    }
+    return P[P.length-1][1];
   }
   spawnMtnRock(deco) {
     const m = this.mtn; if (!m) return;
@@ -5371,7 +5387,7 @@ class Game {
     else m.escHold = 0;
     for (const d of m.dust) { d.x += d.vx * dt; d.y += d.vy * dt; d.vy += 50 * dt; d.life -= dt; }
     m.dust = m.dust.filter(d => d.life > 0);
-    const playerGroundY = m.groundY - 24;
+    const cliffTopY = this.mtnGroundY(m.appleX);
 
     if (m.phase === "explore") {
       const dir = (this.k("KeyD", "ArrowRight") ? 1 : 0) - (this.k("KeyA", "ArrowLeft") ? 1 : 0);
@@ -5382,13 +5398,14 @@ class Game {
           n.taken = true; m.got++;
           beep(620 + m.got * 55, 0.12, "triangle", 0.05, 990);
           this.toasts.push({ text: `📜 NOTE ${m.got}/7 — 1972`, sub: n.line, t: 4.4, kind: "xp" });
-          this.mtnDust(n.x, m.groundY - 58, 10, "#e8d5a8", 50);
+          this.mtnDust(n.x, this.mtnGroundY(n.x) - 58, 10, "#e8d5a8", 50);
           if (m.got >= 7) { m.phase = "warn"; m.t = 0; }
         }
       }
       const tx = clamp(m.wx - 380, 0, m.worldW - W);
       m.camX += (tx - m.camX) * Math.min(1, dt * 6);
-      m.camY = 0; m.px = m.wx - m.camX;
+      m.camY += ((this.mtnGroundY(m.wx) - 524) - m.camY) * Math.min(1, dt * 7);
+      m.px = m.wx - m.camX;
       return;
     }
 
@@ -5420,13 +5437,13 @@ class Game {
       const spd = m.runSpeed * (m.stumbleT > 0 ? 0.45 : 1);
       m.wx += spd * dt;
       m.bob += dt * (m.stumbleT > 0 ? 8 : 16);
-      m.camX = m.wx - m.px; m.camY = 0;
+      m.camX = m.wx - m.px; m.camY = this.mtnGroundY(m.wx) - 524;
       this.shake = Math.max(this.shake, 3);
       if (Math.random() < dt * 2.6) this.spawnMtnRock(false);
       if (Math.random() < dt * 1.7)
         m.rocks.push({ x: m.wx - m.px - 90 - Math.random() * 170, y: -60 - Math.random() * 120, vy: 520 + Math.random() * 260, vx: 130 + Math.random() * 120, r: 16 + Math.random() * 22, rot: Math.random() * 7, vr: (Math.random() - 0.5) * 3, deco: true });
       this.updateMtnRocks(dt, true);
-      if (Math.random() < dt * 26) this.mtnDust(m.wx - 10, m.groundY - 2, 2, "#a8a29e", 60);
+      if (Math.random() < dt * 26) this.mtnDust(m.wx - 10, this.mtnGroundY(m.wx) - 2, 2, "#a8a29e", 60);
       if (m.wx >= m.appleX - 26) {
         m.phase = "trip"; m.t = 0;
         beep(320, 0.15, "square", 0.05, 120);
@@ -5441,12 +5458,12 @@ class Game {
       m.camX = m.wx - m.px;
       m.rot = 1.35 * kk;
       m.hopY = -Math.sin(kk * Math.PI) * 30;
-      if (Math.random() < dt * 30) this.mtnDust(m.wx - 16, m.groundY - 2, 2, "#a8a29e", 70);
+      if (Math.random() < dt * 30) this.mtnDust(m.wx - 16, this.mtnGroundY(m.wx) - 2, 2, "#a8a29e", 70);
       this.updateMtnRocks(dt, false);
       if (m.t >= 0.55) {
         m.phase = "fall"; m.t = 0;
-        m.fallX = m.wx + 10; m.fallY = playerGroundY; m.fallVy = 80;
-        m.appleFallX = m.appleX + 26; m.appleFallY = m.groundY - 20; m.appleVy = 200;
+        m.fallX = m.wx + 10; m.fallY = cliffTopY - 24; m.fallVy = 80;
+        m.appleFallX = m.appleX + 26; m.appleFallY = cliffTopY - 20; m.appleVy = 200;
         this.toasts.push({ text: "🍎 ...AN APPLE?!", sub: "then the edge gave way", t: 2.2 });
         beep(520, 0.2, "triangle", 0.05, 1400);
       }
@@ -5463,7 +5480,7 @@ class Game {
           beep(240, 0.08, "sine", 0.04, 500);
         } else m.appleVy = 0;
       }
-      m.camY = clamp(m.fallY - 330, 0, 520);
+      m.camY += (clamp(m.fallY - 330, 0, 520) - m.camY) * Math.min(1, dt * 3.2);
       m.camX = m.fallX - 380;
       if (Math.random() < dt * 34) this.mtnDust(m.fallX - 8, m.fallY + 16, 1, "#cbd5e1", 30);
       if (m.fallY >= m.floorY - 24) {
@@ -5495,12 +5512,12 @@ class Game {
     const keep = [];
     for (const r of m.rocks) {
       r.x += r.vx * dt; r.y += r.vy * dt; r.rot += r.vr * dt;
-      const landY = r.x < m.appleX ? m.groundY : m.floorY;
+      const landY = this.mtnGroundY(r.x);
       if (r.y > landY) { this.mtnDust(r.x, landY - 2, 4, "#a8a29e", 55); continue; }
       if (r.x - m.camX < -160 || r.x - m.camX > W + 200) continue;
       if (canHit && !r.deco && m.invulnT <= 0 && m.stumbleT <= 0 && m.phase === "run") {
         const rx = r.x - m.camX, ry = r.y - m.camY;
-        if (Math.abs(rx - m.px) < r.r + 17 && Math.abs(ry - (m.groundY - 24)) < r.r + 21) {
+        if (Math.abs(rx - m.px) < r.r + 17 && Math.abs(ry - (this.mtnGroundY(m.wx) - 24 - m.camY)) < r.r + 21) {
           m.stumbleT = 0.7; m.invulnT = 1.2;
           this.shake = Math.max(this.shake, 12);
           beep(140, 0.12, "sawtooth", 0.05, 80);
@@ -5516,6 +5533,7 @@ class Game {
     if (!m) return;
     const camX = m.camX, camY = m.camY;
     const SX = x => x - camX, SY = y => y - camY;
+    const cliffY = this.mtnGroundY(m.appleX);
     // dusk sky + low sun
     const g = c.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, "#0b1026"); g.addColorStop(.55, "#27335e"); g.addColorStop(.78, "#8a4b3a"); g.addColorStop(1, "#2a1626");
@@ -5538,12 +5556,12 @@ class Game {
     // ravine back wall + strata (visible past the cliff / when camY drops)
     {
       const rx0 = SX(m.appleX - 60);
-      const grd = c.createLinearGradient(0, SY(m.groundY), 0, H);
+      const grd = c.createLinearGradient(0, SY(cliffY), 0, H);
       grd.addColorStop(0, "#2b1f42"); grd.addColorStop(1, "#120a20");
-      c.fillStyle = grd; c.fillRect(rx0, SY(m.groundY - 6), W - rx0 + 80, H);
+      c.fillStyle = grd; c.fillRect(rx0, SY(cliffY - 6), W - rx0 + 80, H);
       c.strokeStyle = "rgba(148,163,184,.16)"; c.lineWidth = 2;
       for (let i = 0; i < 4; i++) {
-        const ly = SY(m.groundY + 90 + i * 110);
+        const ly = SY(cliffY + 90 + i * 110);
         c.beginPath(); c.moveTo(rx0 + 10, ly);
         for (let s2 = 1; s2 <= 6; s2++) c.lineTo(rx0 + s2 * ((W - rx0) / 6), ly + ((i * 41 + s2 * 29) % 26) - 13);
         c.stroke();
@@ -5555,22 +5573,26 @@ class Game {
     }
     // ridge + cliff + ravine floor (one rock body)
     {
-      const pts = [[-320, m.groundY], [m.appleX, m.groundY], [m.appleX + 70, m.groundY + 240], [m.appleX + 12, m.floorY - 34], [m.appleX + 150, m.floorY], [m.appleX + 980, m.floorY], [m.appleX + 1180, m.floorY - 250], [m.appleX + 1300, m.groundY + 420], [m.appleX + 1300, m.floorY + 420], [-320, m.floorY + 420]];
+      const pts = [];
+      for (let gx = -320; gx <= m.appleX; gx += 70) pts.push([gx, this.mtnGroundY(gx)]);
+      pts.push([m.appleX, cliffY], [m.appleX + 70, cliffY + 240], [m.appleX + 12, m.floorY - 34], [m.appleX + 150, m.floorY], [m.appleX + 980, m.floorY], [m.appleX + 1180, m.floorY - 250], [m.appleX + 1300, cliffY + 420], [m.appleX + 1300, m.floorY + 420], [-320, m.floorY + 420]);
       c.beginPath();
       pts.forEach((p, i) => { const px = SX(p[0]), py = SY(p[1]); if (i === 0) c.moveTo(px, py); else c.lineTo(px, py); });
       c.closePath();
       c.fillStyle = "#413457"; c.fill();
       c.strokeStyle = "rgba(219,228,245,.75)"; c.lineWidth = 6; c.lineJoin = "round";
-      c.beginPath(); c.moveTo(SX(-320), SY(m.groundY - 2)); c.lineTo(SX(m.appleX), SY(m.groundY - 2)); c.stroke();
+      c.beginPath();
+      for (let gx = -320; gx <= m.appleX; gx += 70) { const px2 = SX(gx), py2 = SY(this.mtnGroundY(gx) - 2); if (gx === -320) c.moveTo(px2, py2); else c.lineTo(px2, py2); }
+      c.stroke();
       c.strokeStyle = "rgba(0,0,0,.25)"; c.lineWidth = 3;
-      c.beginPath(); c.moveTo(SX(m.appleX), SY(m.groundY)); c.lineTo(SX(m.appleX + 70), SY(m.groundY + 240)); c.lineTo(SX(m.appleX + 12), SY(m.floorY - 34)); c.stroke();
+      c.beginPath(); c.moveTo(SX(m.appleX), SY(cliffY)); c.lineTo(SX(m.appleX + 70), SY(cliffY + 240)); c.lineTo(SX(m.appleX + 12), SY(m.floorY - 34)); c.stroke();
     }
     // boulder pile choking the explore path + pine trees
     {
       const bx0 = 2612;
       c.fillStyle = "#5b6474";
       for (const [ox, oy, rr] of [[0, -12, 30], [44, -20, 24], [78, -10, 18], [22, -34, 16]]) {
-        c.beginPath(); c.arc(SX(bx0 + ox), SY(m.groundY + oy), rr, 0, 7); c.fill();
+        c.beginPath(); c.arc(SX(bx0 + ox), SY(this.mtnGroundY(bx0 + ox) + oy), rr, 0, 7); c.fill();
       }
       const pine = (wx, baseY, s) => {
         const x = SX(wx), y = SY(baseY);
@@ -5582,13 +5604,20 @@ class Game {
           c.beginPath(); c.moveTo(x - tw, ty); c.lineTo(x, ty - 30 * s); c.lineTo(x + tw, ty); c.closePath(); c.fill();
         }
       };
-      for (const tr of m.trees) pine(tr.x, m.groundY, tr.s);
+      for (const tr of m.trees) pine(tr.x, this.mtnGroundY(tr.x), tr.s);
       pine(m.appleX + 430, m.floorY, 1.15); pine(m.appleX + 760, m.floorY, 0.9);
+      { // summit cairn near the last notes
+        const cxp = SX(2050), cyp = SY(this.mtnGroundY(2050));
+        c.fillStyle = "#6b7280";
+        c.beginPath(); c.ellipse(cxp, cyp - 6, 22, 10, 0, 0, 7); c.fill();
+        c.beginPath(); c.ellipse(cxp - 2, cyp - 18, 15, 8, 0.2, 0, 7); c.fill();
+        c.beginPath(); c.ellipse(cxp + 1, cyp - 28, 9, 6, -0.15, 0, 7); c.fill();
+      }
     }
     // 1972 notes (uncollected)
     for (const n of m.notes) {
       if (n.taken) continue;
-      const nx = SX(n.x), ny = SY(m.groundY - 64 + Math.sin(t * 2 + n.i * 1.3) * 5);
+      const nx = SX(n.x), ny = SY(this.mtnGroundY(n.x) - 64 + Math.sin(t * 2 + n.i * 1.3) * 5);
       if (nx < -90 || nx > W + 90) continue;
       c.strokeStyle = `rgba(103,232,249,${0.28 + 0.16 * Math.sin(t * 3 + n.i)})`; c.lineWidth = 2;
       c.beginPath(); c.arc(nx, ny, 33 + Math.sin(t * 3 + n.i) * 4, 0, 7); c.stroke();
@@ -5613,7 +5642,7 @@ class Game {
     };
     // the apple
     if (m.phase === "explore" || m.phase === "warn" || m.phase === "run" || m.phase === "trip")
-      drawApple(SX(m.appleX), SY(m.groundY - 20), 1);
+      drawApple(SX(m.appleX), SY(cliffY - 20), 1);
     else
       drawApple(SX(m.appleFallX), SY(m.appleFallY), m.appleScale);
     // System 6 window sprouting from the apple (reveal)
@@ -5650,9 +5679,9 @@ class Game {
     // the little square
     {
       let px, py;
-      if (m.phase === "explore" || m.phase === "warn") { px = SX(m.wx); py = SY(m.groundY - 24) - Math.abs(Math.sin(m.bob)) * 4; }
-      else if (m.phase === "run") { px = m.px; py = (m.groundY - 24) - Math.abs(Math.sin(m.bob)) * 5; }
-      else if (m.phase === "trip") { px = SX(m.wx); py = SY(m.groundY - 24) + m.hopY; }
+      if (m.phase === "explore" || m.phase === "warn") { px = SX(m.wx); py = SY(this.mtnGroundY(m.wx) - 24) - Math.abs(Math.sin(m.bob)) * 4; }
+      else if (m.phase === "run") { px = m.px; py = SY(this.mtnGroundY(m.wx) - 24) - Math.abs(Math.sin(m.bob)) * 5; }
+      else if (m.phase === "trip") { px = SX(m.wx); py = SY(this.mtnGroundY(m.wx) - 24) + m.hopY; }
       else if (m.phase === "fall") { px = SX(m.fallX); py = SY(m.fallY); }
       else { px = SX(m.fallX); py = SY(m.floorY - 24); }
       this.drawPlayer(px, py, m.rot, 1);
