@@ -2317,6 +2317,12 @@ class Game {
       const F = (this.save.rpg.flags ||= {});
       if (!F.mtnIntro) { this.startMtnSeg(); return; }
     }
+    // Story beat: every other campaign boss opens with a short town RPG
+    // segment the first time you march on it (boss 0 got the mountain).
+    if (i > 0 && i < MAIN_COUNT && !BONUS_INDEXES.has(i) && !this.devMode) {
+      const F = (this.save.rpg.flags ||= {});
+      if (!F["pre" + i]) { F["pre" + i] = true; this.persist(); this.enterTown("boss" + i + "pre"); return; }
+    }
     this.activeMiniBoss=null;
     this.bossIndex = i; this.setState("intro"); this.resetArena();
   }
@@ -2378,8 +2384,23 @@ class Game {
     // Act finales detour through RPG Town: Clippy debriefs, rewards, lore.
     const actIdx = MAYHEM2_ACTS.findIndex(a => BOSSES[this.bossIndex] && BOSSES[this.bossIndex].key === a.end);
     if (actIdx >= 0) { this.enterTown("act" + (actIdx + 1)); return; }
+    // Story beat: after every other main-line boss, an RPG segment in town
+    // (a root restored) before the campaign rolls on. Boss 0 keeps sys6post.
+    if (this.bossIndex > 0 && this.bossIndex < MAIN_COUNT && !this.devMode) {
+      const F = (this.save.rpg.flags ||= {});
+      if (!F["post" + this.bossIndex]) { F["post" + this.bossIndex] = true; this.persist(); this.enterTown("boss" + this.bossIndex + "post"); return; }
+    }
     // The last main-line boss falls -> the LEGION cinematic, then Arch.
     if (this.bossIndex === MAIN_COUNT - 1) { this.beginDance(); return; }
+    // Story beat: when the campaign auto-advances, the next boss's arrival
+    // segment fires here (map/card-click starts are caught in startAt).
+    {
+      const nx = this.bossIndex + 1;
+      if (nx < MAIN_COUNT && !BONUS_INDEXES.has(nx) && !this.devMode) {
+        const F = (this.save.rpg.flags ||= {});
+        if (!F["pre" + nx]) { F["pre" + nx] = true; this.persist(); this.enterTown("boss" + nx + "pre"); return; }
+      }
+    }
     this.bossIndex++; this.setState("intro"); this.resetArena();
   }
   beginDance() { this.setState("dance"); this.p.vx = 0; this.p.vy = 0; this.boss = null; this.hearts = []; }
@@ -6091,6 +6112,71 @@ class Game {
     const beats = G.save.defeated.filter(Boolean).length;
     const N = (who, text, o) => Object.assign({ who, text }, o || {});
     const back = { t: "↩ Back", go: "a" }, bye = { t: "👋 Later", go: "END" };
+    // Between-boss RPG segments (bosses 1..25): pre = arrival briefing,
+    // post = root-restored debrief. Built from the boss's own data lines.
+    const bm = /^boss(\d+)(pre|post)$/.exec(id);
+    if (bm) {
+      const bi = +bm[1], def = BOSSES[bi];
+      if (def) {
+        const leaves = G.save.defeated.filter(Boolean).length;
+        const nextDef = bi + 1 < MAIN_COUNT ? BOSSES[bi + 1] : null;
+        const PRE_LINES = {
+          1: "The very first window. Gray, chunky, and furious about the wallpaper situation.",
+          2: "Program Manager opens at dawn. It has scheduled your panic for 9 AM sharp.",
+          3: "The oldest penguin on the shelf. It compiled itself out of spite and fears no update.",
+          4: "No mouse. No mercy. Just a prompt blinking like it is waiting for you to confess.",
+          5: "The gecko grins because it has already seen the end of your save file.",
+          6: "It asks you to restart forever. Politely. With a start button. And a tray.",
+          7: "Buzz himself. The social contract's first clause: it fights you. Fair is fair.",
+          8: "The blue screen, refined into a weapon. NT stands for 'Not Today'.",
+          9: "Still wet from the hurricane. It wipes its boots on your dignity.",
+          10: "It copies templates of itself until the shelf is full. You are the copy it wants deleted.",
+          11: "The grayscreen of death has waited decades for this rematch. It is in no hurry. It never is.",
+          12: "The last classic. Somewhere a happy Mac is holding its breath — Carbon was supposed to be forever.",
+          13: "The millennium bug, personal edition. It brought its own Y2K bug: you.",
+          14: "Professional edition. Professional panic, enterprise-grade screaming.",
+          15: "Bliss hill, unpatched and unbothered. Support ended, so did its patience.",
+          16: "Aqua arrived — translucent, droopy, and absolutely feral about it.",
+          17: "It compiles for three days and three nights. You have one afternoon. Choose wisely.",
+          18: "A suitcase that bites. Somewhere inside it: a smaller, angrier suitcase.",
+          19: "Please wait forever. The server is thinking about your request. Forever.",
+          20: "We are because we are. And it is VERY tired of you.",
+          21: "Good boy is dead. The innkeeper knows. The innkeeper still runs the inn. Grieve later — fight now.",
+          22: "Quartz is prettier than you and it knows it. Small claws, long memory.",
+          23: "Twice the framebuffer, twice the pain. It brought a spare processor just to watch.",
+          24: "Three megabytes of cold. Zero mercy. It fits in the margin of this conversation.",
+          25: "Allow or deny? Choose wrong and it chooses for you. This is the last root before Arch."
+        };
+        const fightGo = { t: "⚔ Face " + def.name + "!", go: "@next" };
+        if (bm[2] === "pre") {
+          const line = PRE_LINES[bi] || ("Rank " + def.rank + ". It remembers being feared — remind it who planted it.");
+          return { start: "a", nodes: {
+            a: N("CLIPPY 📎", "Next root, next memory: " + def.name.toUpperCase() + " — \"" + def.title + "\". " + line, { emoji: "📎", color: "#67e8f9", choices: [
+              fightGo,
+              { t: "🖥 Tell me about it", go: "lore" },
+              { t: "🛒 Stock up first (Mallory)", go: "@talk:shopkeep" },
+              { t: "👋 Later", go: "END" }
+            ]}),
+            lore: N("CLIPPY 📎", "\"" + def.ringText + "\". Rank " + def.rank + " of the purge shelf. " + (def.attacks && def.attacks.length ? "It fights with: " + def.attacks.join(", ") + "." : ""), { emoji: "📎", color: "#67e8f9", choices: [back, fightGo] })
+          }};
+        }
+        const lastMain = !nextDef;
+        return { start: "a", nodes: {
+          a: N("CLIPPY 📎", def.name.toUpperCase() + " DOWN! \"" + def.dead + "\" — a root restored. The tree just grew leaf №" + leaves + ".", { emoji: "📎", color: "#67e8f9", fx: Object.assign({ xp: 30 + bi * 3, flag: "post" + bi }, bi % 4 === 0 ? { potion: 1 } : {}), choices: [
+            lastMain ? { t: "☠ Face Arch. NOW.", go: "@arch" } : { t: "🔥 " + nextDef.name + " — go!", go: "@next" },
+            { t: "🌿 What now?", go: "g" },
+            { t: "🧠 CPU Tower check", go: "@cpu" }
+          ]}),
+          g: N("CLIPPY 📎", lastMain
+            ? "That's every root back in the pot. Arch hums on the far side of the last boot — and Clippy believes in you aggressively."
+            : "The next root glows: " + nextDef.name + ". Heal at Mallory's, rest at Puppy's Inn, grind the far-east field — or march west to the arena gate. Clippy believes in you aggressively.",
+            { emoji: "📎", color: "#67e8f9", choices: [
+              lastMain ? { t: "☠ Arch. Now.", go: "@arch" } : { t: "🔥 Go — " + nextDef.name + "!", go: "@next" },
+              bye
+            ]})
+        }};
+      }
+    }
     switch (id) {
       case "clippy": {
         const first = !F.metClippy;
