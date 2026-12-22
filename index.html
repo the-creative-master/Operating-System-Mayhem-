@@ -1856,6 +1856,13 @@ class Game {
     if (this.state === "settings") { this.save.mobileControls = !this.save.mobileControls; this.persist(); this.menuMsg = `Touch controls ${this.save.mobileControls ? "enabled" : "disabled"}.`; this.menuMsgT=2; return; }
     if (this.state === "minibosses") { const k=Math.floor((p.y-145)/112); if (k>=0&&k<4) this.startMiniBoss(k); return; }
     if (this.state === "talent") { for (const r of this._talentRects) if (p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h) { this.pickTalent(r.i); break; } this.mouse.down = false; return; }
+    if (this.state === "seg") {
+      if (this.talk) {
+        for (const r of this._talkRects) if (p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h) { this.chooseTalk(r.i); this.mouse.down = false; return; }
+        this.advanceTalk(); this.mouse.down = false; return;
+      }
+      this.mouse.down = false; return;
+    }
     if (this.state === "town") {
       if (this.talk) {
         for (const r of this._talkRects) if (p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h) { this.chooseTalk(r.i); this.mouse.down = false; return; }
@@ -2321,7 +2328,7 @@ class Game {
     // segment the first time you march on it (boss 0 got the mountain).
     if (i > 0 && i < MAIN_COUNT && !BONUS_INDEXES.has(i) && !this.devMode) {
       const F = (this.save.rpg.flags ||= {});
-      if (!F["pre" + i]) { F["pre" + i] = true; this.persist(); this.enterTown("boss" + i + "pre"); return; }
+      if (!F["pre" + i]) { F["pre" + i] = true; this.persist(); this.startSeg("boss" + i + "pre", "fight", i); return; }
     }
     this.activeMiniBoss=null;
     this.bossIndex = i; this.setState("intro"); this.resetArena();
@@ -2379,7 +2386,7 @@ class Game {
     // Story beat: after System 6 falls, an RPG segment in town before Windows 1.0.
     if (this.bossIndex === 0 && !(this.save.rpg.flags || {}).sys6AfterMtn) {
       (this.save.rpg.flags ||= {}).sys6AfterMtn = true; this.persist();
-      this.enterTown("sys6post"); return;
+      this.startSeg("sys6post", "next", 0); return;
     }
     // Act finales detour through RPG Town: Clippy debriefs, rewards, lore.
     const actIdx = MAYHEM2_ACTS.findIndex(a => BOSSES[this.bossIndex] && BOSSES[this.bossIndex].key === a.end);
@@ -2388,7 +2395,7 @@ class Game {
     // (a root restored) before the campaign rolls on. Boss 0 keeps sys6post.
     if (this.bossIndex > 0 && this.bossIndex < MAIN_COUNT && !this.devMode) {
       const F = (this.save.rpg.flags ||= {});
-      if (!F["post" + this.bossIndex]) { F["post" + this.bossIndex] = true; this.persist(); this.enterTown("boss" + this.bossIndex + "post"); return; }
+      if (!F["post" + this.bossIndex]) { F["post" + this.bossIndex] = true; this.persist(); this.startSeg("boss" + this.bossIndex + "post", this.bossIndex === MAIN_COUNT - 1 ? "arch" : "next", this.bossIndex); return; }
     }
     // The last main-line boss falls -> the LEGION cinematic, then Arch.
     if (this.bossIndex === MAIN_COUNT - 1) { this.beginDance(); return; }
@@ -2398,7 +2405,7 @@ class Game {
       const nx = this.bossIndex + 1;
       if (nx < MAIN_COUNT && !BONUS_INDEXES.has(nx) && !this.devMode) {
         const F = (this.save.rpg.flags ||= {});
-        if (!F["pre" + nx]) { F["pre" + nx] = true; this.persist(); this.enterTown("boss" + nx + "pre"); return; }
+        if (!F["pre" + nx]) { F["pre" + nx] = true; this.persist(); this.startSeg("boss" + nx + "pre", "fight", nx); return; }
       }
     }
     this.bossIndex++; this.setState("intro"); this.resetArena();
@@ -2650,6 +2657,7 @@ class Game {
         break;
       case "fight": this.updateFight(dt); this.updateCorpses(dt); break;
       case "mtn": this.updateMtn(dt); break;
+      case "seg": this.updateSeg(dt); break;
       case "bossDead": {
         this.updatePlayer(dt, false);
         this.updateDeadQuip(dt);
@@ -4627,6 +4635,7 @@ class Game {
     else if (this.state === "menu") this.drawMenu();
     else if (this.state === "map" || this.state === "wipeask" || this.state === "maker") this.drawMap();
     else if (this.state === "mtn") this.drawMtn();
+    else if (this.state === "seg") this.drawSeg();
     else if (this.state === "settings") this.drawSettings();
     else if (this.state === "minibosses") this.drawMiniBossSelect();
     else if (this.state === "cpu") this.drawCpuTower();
@@ -5738,6 +5747,99 @@ class Game {
     if ((m.phase === "explore" || m.phase === "run") && m.hintT > 4)
       this.bigText("hold ESC — skip", W - 70, H - 18, 11, "#64748b", false, "right");
   }
+  // ================= JOURNEY SEGMENTS (between bosses, no hub) =================
+  startSeg(id, after, boss) {
+    this.boss = null; this.projs = []; this.lasers = []; this.bullets = []; this.events = []; this.hearts = []; this.talk = null; this.paused = false;
+    this.p.inv = 0; this.p.facing = 1;
+    if (!this.town) this.initTownPlayer();
+    // Seed key-edge trackers from keys held RIGHT NOW, so a key carried
+    // over from the previous screen can't instantly advance/choose here.
+    this.seg = { id, after, boss, t: 0, idleT: 0, enterWas: this.k("Enter", "Space"), digWas: [false, false, false, false, false, false] };
+    for (let d = 1; d <= 5; d++) this.seg.digWas[d] = this.k("Digit" + d);
+    this.setState("seg");
+    this.startTalk(id);
+    if (this.pendingTalents > 0) this.openTalent("seg");
+  }
+  updateSeg(dt) {
+    const s = this.seg;
+    if (!s) { this.setState("menu"); return; }
+    s.t += dt;
+    if (this.talk) {
+      this.updateTalk(dt);
+      const n = this.talk.nodes[this.talk.node];
+      const ent = this.k("Enter", "Space");
+      if (ent && !s.enterWas) {
+        if (n && this.talk.chars >= n.text.length && this.visibleChoices(n).length) this.chooseTalk(0);
+        else this.advanceTalk();
+      }
+      s.enterWas = ent;
+      for (let d = 1; d <= 5; d++) {
+        const dn = this.k("Digit" + d);
+        if (dn && !s.digWas[d]) this.chooseTalk(d - 1);
+        s.digWas[d] = dn;
+      }
+      s.idleT = 0;
+      return;
+    }
+    s.idleT += dt;
+    if (s.idleT > 0.35) {
+      const after = s.after, boss = s.boss;
+      this.seg = null;
+      if (after === "fight") this.startAt(boss);
+      else if (after === "arch") this.beginDance();
+      else this.startCampaign();
+    }
+  }
+  drawSeg() {
+    const c = this.ctx, s = this.seg, t = this.time;
+    const def = s && BOSSES[s.boss] ? BOSSES[s.boss] : null;
+    const bg1 = def && def.bg1 ? def.bg1 : "#0a1626", bg2 = def && def.bg2 ? def.bg2 : "#04060f";
+    const acc = def && def.accent ? def.accent : "#22d3ee";
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, bg2); g.addColorStop(.62, bg1); g.addColorStop(1, "#05070f");
+    c.fillStyle = g; c.fillRect(-40, -40, W + 80, H + 80);
+    // scrolling ridge silhouettes
+    const ridge = (baseY, hgt, par, col, seed, spd) => {
+      c.fillStyle = col; c.beginPath(); c.moveTo(-70, H + 40);
+      const off = t * spd + par;
+      for (let i = -1; i < 8; i++) {
+        const bx = i * 340 - (off % 340) - 70;
+        c.lineTo(bx + 170, baseY - hgt - ((i * 97 + seed * 61) % 140));
+        c.lineTo(bx + 340, baseY + ((i * 57 + seed * 31) % 40));
+      }
+      c.lineTo(W + 70, H + 40); c.closePath(); c.fill();
+    };
+    ridge(560, 230, 11, "rgba(8,12,26,.55)", 3, 42);
+    ridge(592, 120, 47, "rgba(5,8,20,.8)", 7, 96);
+    // the road
+    const gy = 612;
+    c.fillStyle = "#0b101f"; c.fillRect(-40, gy, W + 80, H - gy + 40);
+    c.strokeStyle = acc; c.globalAlpha = 0.5; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(-40, gy); c.lineTo(W + 40, gy); c.stroke();
+    c.globalAlpha = 1;
+    c.fillStyle = "rgba(148,163,184,.35)";
+    for (let i = 0; i < 18; i++) {
+      const span = W + 140;
+      const x = (((i * 173 - t * 150) % span) + span) % span - 70;
+      c.beginPath(); c.ellipse(x, gy + 16 + ((i * 61) % 44), 7 + (i % 3) * 3, 3.5, 0, 0, 7); c.fill();
+    }
+    // destination title
+    if (def) {
+      this.bigText(def.name.toUpperCase(), W / 2, 80, 30, "#f8fafc", true);
+      this.bigText(s.after === "fight" ? ("“" + def.title + "”") : "— ROOT RESTORED —", W / 2, 108, 13, s.after === "fight" ? "#f472b6" : acc, false);
+    }
+    // walking the road: you + Clippy
+    const bob = Math.abs(Math.sin(t * 9)) * 4;
+    this.drawPlayer(W / 2 - 190, gy - 24 - bob, 0, 1);
+    c.font = "52px sans-serif"; c.textAlign = "center";
+    c.fillText("📎", W / 2 + 36, gy - 92 + Math.sin(t * 2.2) * 7);
+    if (this.talk) this.drawTalkBox();
+    else {
+      c.globalAlpha = 0.6 + 0.4 * Math.sin(t * 5);
+      this.bigText("ENTER ▸ onward", W / 2, H - 88, 13, "#94a3b8", false);
+      c.globalAlpha = 1;
+    }
+  }
   // ================= CPU TOWER =================
   drawCpuChip(x, y, size, era, label, hot) {
     const c = this.ctx;
@@ -6154,7 +6256,6 @@ class Game {
             a: N("CLIPPY 📎", "Next root, next memory: " + def.name.toUpperCase() + " — \"" + def.title + "\". " + line, { emoji: "📎", color: "#67e8f9", choices: [
               fightGo,
               { t: "🖥 Tell me about it", go: "lore" },
-              { t: "🛒 Stock up first (Mallory)", go: "@talk:shopkeep" },
               { t: "👋 Later", go: "END" }
             ]}),
             lore: N("CLIPPY 📎", "\"" + def.ringText + "\". Rank " + def.rank + " of the purge shelf. " + (def.attacks && def.attacks.length ? "It fights with: " + def.attacks.join(", ") + "." : ""), { emoji: "📎", color: "#67e8f9", choices: [back, fightGo] })
@@ -6351,7 +6452,7 @@ class Game {
     }
   }
   startTalk(id) {
-    if (this.state !== "town") return;
+    if (this.state !== "town" && this.state !== "seg") return;
     const built = this.buildDialogue(id);
     if (!built) return;
     this.talk = { npc: id, nodes: built.nodes, node: built.start, chars: 0, seen: new Set(), seenFx: new Set() };
