@@ -2309,10 +2309,13 @@ class Game {
   startCampaign() { this.startAt(this.nextUncleared()); }
   startAt(i) {
     if (BONUS_INDEXES.has(i) && !this.unlocked(i) && !this.devMode) return;
-    // Story beat: the very first duel opens with the mountain prologue (once).
-    if (i === 0 && !this.save.defeated[0]) {
+    // Story beat: the mountain prologue plays once before the first duel.
+    // (Fresh flag name: saves from the earlier talk-based intro must not
+    // count as "seen", and the segment plays even if boss 0 was beaten
+    // back then — it ends in a rematch intro if so.)
+    if (i === 0) {
       const F = (this.save.rpg.flags ||= {});
-      if (!F.sys6Intro) { this.startMtnSeg(); return; }
+      if (!F.mtnIntro) { this.startMtnSeg(); return; }
     }
     this.activeMiniBoss=null;
     this.bossIndex = i; this.setState("intro"); this.resetArena();
@@ -2368,8 +2371,8 @@ class Game {
     if (this.bossIndex === ARCH_INDEX) { this.setState("win"); return; }
     if (BONUS_INDEXES.has(this.bossIndex)) { this.setState("menu"); return; }
     // Story beat: after System 6 falls, an RPG segment in town before Windows 1.0.
-    if (this.bossIndex === 0 && !(this.save.rpg.flags || {}).sys6After) {
-      (this.save.rpg.flags ||= {}).sys6After = true; this.persist();
+    if (this.bossIndex === 0 && !(this.save.rpg.flags || {}).sys6AfterMtn) {
+      (this.save.rpg.flags ||= {}).sys6AfterMtn = true; this.persist();
       this.enterTown("sys6post"); return;
     }
     // Act finales detour through RPG Town: Clippy debriefs, rewards, lore.
@@ -5333,14 +5336,14 @@ class Game {
       got: 0, worldW: 5000, appleX: 4400, groundY: 600, floorY: 1120,
       rocks: [], dust: [], runSpeed: 470, stumbleT: 0, invulnT: 0,
       fallX: 0, fallY: 0, fallVy: 0, appleFallX: 0, appleFallY: 600, appleVy: 0, appleScale: 1,
-      warned: false, escWas: false, enterWas: false,
+      warned: false, escHold: 0, enterWas: false,
       trees: Array.from({ length: 30 }, (_, i) => ({ x: 240 + i * 175 + ((i * 173) % 120), s: 0.8 + ((i * 97) % 40) / 80 }))
     };
     this.setState("mtn");
     this.toasts.push({ text: "⛰ THE MOUNTAIN — 1972", sub: "find the archivist's notes along the ridge (7)", t: 3.4, kind: "xp" });
   }
   finishMtnSeg() {
-    (this.save.rpg.flags ||= {}).sys6Intro = true;
+    (this.save.rpg.flags ||= {}).mtnIntro = true;
     this.persist();
     this.mtn = null;
     this.startAt(0); // flag set -> intro quips -> the fight begins
@@ -5364,9 +5367,8 @@ class Game {
     const m = this.mtn;
     if (!m) { this.setState("menu"); return; }
     m.t += dt; m.hintT += dt;
-    const esc = this.k("Escape");
-    if (esc && !m.escWas) { this.finishMtnSeg(); return; }
-    m.escWas = esc;
+    if (this.k("Escape")) { m.escHold += dt; if (m.escHold > 0.8) { this.finishMtnSeg(); return; } }
+    else m.escHold = 0;
     for (const d of m.dust) { d.x += d.vx * dt; d.y += d.vy * dt; d.vy += 50 * dt; d.life -= dt; }
     m.dust = m.dust.filter(d => d.life > 0);
     const playerGroundY = m.groundY - 24;
@@ -5661,7 +5663,7 @@ class Game {
       c.strokeStyle = "rgba(103,232,249,.45)"; c.lineWidth = 1.2; this.roundRect(20, 18, 258, 44, 10); c.stroke();
       this.bigText("📜 NOTES OF 1972", 36, 38, 13, "#e8d5a8", false, "left");
       this.bigText(`${m.got} / 7 collected`, 36, 56, 11.5, "#94a3b8", false, "left");
-      if (m.hintT < 9) this.bigText("A/D or ←/→ — walk the ridge · pocket every note · ESC — skip", W / 2, H - 26, 12.5, "rgba(203,213,225,.85)", false);
+      if (m.hintT < 9) this.bigText("A/D or ←/→ — walk the ridge · pocket every note · hold ESC — skip", W / 2, H - 26, 12.5, "rgba(203,213,225,.85)", false);
     }
     if (m.phase === "warn") {
       c.globalAlpha = 0.65 + 0.35 * Math.sin(t * 10);
@@ -5684,7 +5686,7 @@ class Game {
       c.globalAlpha = 1;
     }
     if ((m.phase === "explore" || m.phase === "run") && m.hintT > 4)
-      this.bigText("ESC — skip", W - 70, H - 18, 11, "#64748b", false, "right");
+      this.bigText("hold ESC — skip", W - 70, H - 18, 11, "#64748b", false, "right");
   }
   // ================= CPU TOWER =================
   drawCpuChip(x, y, size, era, label, hot) {
@@ -6108,7 +6110,7 @@ class Game {
         ]})
       }};
       case "sys6post": return { start: "a", nodes: {
-        a: N("CLIPPY 📎", "SYSTEM 6 DELETED! You fell down a ravine, fought an APPLE, and somehow won. First root back in the pot — look, the tree grew a leaf! Somewhere in 1991 a tiny window is applauding. I'm not crying. Paperclips lack tear ducts. Moving on!", { emoji: "📎", color: "#67e8f9", fx: { xp: 40, potion: 1, flag: "sys6After" }, choices: [
+        a: N("CLIPPY 📎", "SYSTEM 6 DELETED! You fell down a ravine, fought an APPLE, and somehow won. First root back in the pot — look, the tree grew a leaf! Somewhere in 1991 a tiny window is applauding. I'm not crying. Paperclips lack tear ducts. Moving on!", { emoji: "📎", color: "#67e8f9", fx: { xp: 40, potion: 1, flag: "sys6AfterMtn" }, choices: [
           { t: "🔥 Windows 1.0 — let's go!", go: "@next" },
           { t: "🌿 What now?", go: "g" },
           { t: "🧠 CPU Tower check", go: "@cpu" }
