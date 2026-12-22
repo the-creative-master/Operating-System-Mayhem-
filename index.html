@@ -1822,7 +1822,7 @@ class Game {
       if (c === "Escape") { this.endTalk(); return; }
       return;
     }
-    if (this.state === "town" && !this.talk) {
+    if (this.state === "town" && !this.talk && !this.pendingTownTalk) {
       if (c === "KeyE" || c === "Enter") { this.interactNearest(); return; }
       if (c === "Escape" || c === "KeyM") { this.persist(); this.setState("menu"); return; }
     }
@@ -2309,6 +2309,11 @@ class Game {
   startCampaign() { this.startAt(this.nextUncleared()); }
   startAt(i) {
     if (BONUS_INDEXES.has(i) && !this.unlocked(i) && !this.devMode) return;
+    // Story beat: the very first duel opens with an RPG segment in town (once).
+    if (i === 0 && !this.save.defeated[0]) {
+      const F = (this.save.rpg.flags ||= {});
+      if (!F.sys6Intro) { F.sys6Intro = true; this.persist(); this.enterTown("sys6pre"); return; }
+    }
     this.activeMiniBoss=null;
     this.bossIndex = i; this.setState("intro"); this.resetArena();
   }
@@ -2362,6 +2367,11 @@ class Game {
     // the main campaign, so we drop back to the menu after them.
     if (this.bossIndex === ARCH_INDEX) { this.setState("win"); return; }
     if (BONUS_INDEXES.has(this.bossIndex)) { this.setState("menu"); return; }
+    // Story beat: after System 6 falls, an RPG segment in town before Windows 1.0.
+    if (this.bossIndex === 0 && !(this.save.rpg.flags || {}).sys6After) {
+      (this.save.rpg.flags ||= {}).sys6After = true; this.persist();
+      this.enterTown("sys6post"); return;
+    }
     // Act finales detour through RPG Town: Clippy debriefs, rewards, lore.
     const actIdx = MAYHEM2_ACTS.findIndex(a => BOSSES[this.bossIndex] && BOSSES[this.bossIndex].key === a.end);
     if (actIdx >= 0) { this.enterTown("act" + (actIdx + 1)); return; }
@@ -5719,6 +5729,32 @@ class Game {
           { t: "🔥 To the final boot!", go: "END", fx: { xp: 130, potion: 2, flag: "act3Done" } },
           { t: "🌿 Train in the Grind Field", go: "END" },
           { t: "🧠 CPU Tower check", go: "@cpu" }
+        ]})
+      }};
+      case "sys6pre": return { start: "a", nodes: {
+        a: N("CLIPPY 📎", "STOP. Intro time! I'm Clippy — town greeter, ex-assistant, current emotional-support paperclip. You're the square. That bare tree is also you. Becoming-a-story stuff. Walk A/D, jump W, talk E. Easy!", { emoji: "📎", color: "#67e8f9", fx: { potion: 1, xp: 20, flag: "sys6Intro" }, choices: [
+          { t: "🌳 What's my story?", go: "story" },
+          { t: "🖥 Who am I fighting?", go: "threat" },
+          { t: "⚔ Face System 6!", go: "@next" }
+        ]}),
+        story: N("CLIPPY 📎", "You used to be a whole archive — every OS you ever booted, remembered in one tree. Then the Legion unplugged it and scattered the roots. Each boss on the map is a piece of you that forgot your name. Collect them back. No pressure.", { emoji: "📎", color: "#67e8f9", choices: [
+          back,
+          { t: "⚔ Face System 6!", go: "@next" }
+        ]}),
+        threat: N("CLIPPY 📎", "Mac OS System 6 — boss zero, the oldest memory on the shelf. One window, a green garden, zero wallpaper. It lobs finder-windows and disk icons. The arena gate is far west; Mallory, east of me, sells potions. 150💾, no refunds, allegedly illegal.", { emoji: "📎", color: "#67e8f9", choices: [
+          back,
+          { t: "⚔ Face System 6!", go: "@next" }
+        ]})
+      }};
+      case "sys6post": return { start: "a", nodes: {
+        a: N("CLIPPY 📎", "SYSTEM 6 DELETED! First root back in the pot — look, the tree grew a leaf! Somewhere in 1991 a tiny window just applauded. I'm not crying. Paperclips lack tear ducts. Moving on!", { emoji: "📎", color: "#67e8f9", fx: { xp: 40, potion: 1, flag: "sys6After" }, choices: [
+          { t: "🔥 Windows 1.0 — let's go!", go: "@next" },
+          { t: "🌿 What now?", go: "g" },
+          { t: "🧠 CPU Tower check", go: "@cpu" }
+        ]}),
+        g: N("CLIPPY 📎", "Now the shelf wakes: Windows 1.0 is next. No wallpaper, no mercy, pure chunky DOS energy. Heal at Mallory's, rest at Puppy's Inn, grind the far-east field — or hit the arena gate west. I believe in you aggressively.", { emoji: "📎", color: "#67e8f9", choices: [
+          { t: "🔥 Windows 1.0 — go!", go: "@next" },
+          bye
         ]})
       }};
       case "act4": return { start: "a", nodes: {
