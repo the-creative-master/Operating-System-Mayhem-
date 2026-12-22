@@ -18,7 +18,7 @@
   a{color:var(--cyan)}
   button{font-family:var(--font);cursor:pointer}
   /* ---------- top nav ---------- */
-  header{position:absolute;left:0;right:0;top:0;min-height:46px;height:auto;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:5px 12px;background:linear-gradient(100deg,rgba(3,7,18,.95),rgba(10,30,55,.95));border-bottom:1px solid rgba(34,211,238,.35);box-shadow:0 4px 24px rgba(0,0,0,.45)}
+  header{position:absolute;left:0;right:0;top:0;min-height:46px;height:auto;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:5px 12px;background:linear-gradient(100deg,rgba(3,7,18,.95),rgba(10,30,55,.95));border-bottom:1px solid rgba(34,211,238,.35);box-shadow:0 4px 24px rgba(0,0,0,.45);transition:opacity .3s}
   .logo{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:1.1px;font-size:14px;border:1px solid rgba(34,211,238,.7);border-radius:999px;padding:4px 14px 4px 6px;background:linear-gradient(100deg,rgba(3,7,18,.94),rgba(10,30,55,.94));box-shadow:0 0 18px rgba(34,211,238,.25);color:#e0f2fe;white-space:nowrap}
   .logo .sq{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--cyan),var(--pink));display:grid;place-items:center;color:#06121f;font-size:17px;box-shadow:0 0 18px rgba(34,211,238,.45)}
   .logo small{display:block;font-size:9.5px;color:var(--gold);letter-spacing:2.5px;font-weight:800}
@@ -35,10 +35,14 @@
   .view{display:none;position:absolute;left:0;right:0;top:46px;bottom:0;overflow-y:auto;overflow-x:hidden;z-index:3;padding:14px 22px 40px;animation:fade .28s ease;scrollbar-width:thin;scrollbar-color:#164e63 transparent}
   .view.active{display:block}
   #view-hub{background:linear-gradient(180deg,rgba(2,6,23,.72),rgba(2,6,23,.9) 55%,rgba(2,6,23,.94))}
+  #view-hub .hero h1,#view-hub .parade,#view-hub .overline,#view-hub .tag{display:none}
+  #view-hub .hero{padding-top:2px}
   #view-tower,#view-trophies,#view-settings{background:rgba(2,6,23,.92)}
   #view-game{background:transparent;padding:0;overflow:visible;pointer-events:none}
   #view-game .overlayPanel,#view-game #stageBtns{pointer-events:auto}
   footer{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;z-index:45;pointer-events:none;text-align:center;font:800 10px/1.5 system-ui,sans-serif;letter-spacing:1px;color:#94a3b8;background:linear-gradient(100deg,rgba(3,7,18,.92),rgba(10,30,55,.92));border:1px solid rgba(34,211,238,.5);border-radius:999px;padding:6px 16px;box-shadow:0 0 20px rgba(34,211,238,.18);max-width:94%;transition:opacity .3s}
+  #creditTop{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:45;padding:8px 16px;border:1px solid rgba(34,211,238,.7);border-radius:999px;background:linear-gradient(100deg,rgba(3,7,18,.94),rgba(10,30,55,.94));box-shadow:0 0 24px rgba(34,211,238,.25);color:#e0f2fe;text-decoration:none;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:1.1px;white-space:nowrap;opacity:0;transition:opacity .3s}
+  #creditTop span{color:#67e8f9}
   footer a{pointer-events:auto;color:#67e8f9;text-decoration:none}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
@@ -258,6 +262,7 @@
     </div>
   </header>
 
+  <a id="creditTop" href="https://github.com/the-creative-master" target="_blank" rel="noopener noreferrer">✦ MADE BY THE-CREATIVE-MASTER <span>on GitHub</span> ↗</a>
   <main>
     <!-- ================= HUB ================= -->
     <section id="view-hub" class="view active">
@@ -751,6 +756,7 @@ function updateHubStats(){
 function showView(name){
   for (const v of ["hub","game","tower","trophies","settings"]) $("view-" + v).classList.toggle("active", v === name);
   document.querySelectorAll(".navbtn").forEach(b => b.classList.toggle("active", b.dataset.nav === name || (name === "game" && b.dataset.nav === "town" && MODE === "town")));
+  if (name === "title") MODE = "title";
   if (name === "hub"){ MODE = "menu"; renderHub(); }
   if (name === "tower") renderTower();
   if (name === "trophies") renderTrophies();
@@ -2331,8 +2337,14 @@ function frame(ts){
   if (calloutUntil && performance.now() > calloutUntil){ $("callout").classList.remove("show"); calloutUntil = 0; }
   shakeN = Math.max(0, shakeN - dt * 46);
   hurtFlash = Math.max(0, hurtFlash - dt * 1.6);
-  const _showFoot = MODE === "menu" && !DLG;
-  if (_showFoot !== frame._foot){ frame._foot = _showFoot; const _sf = $("siteFoot"); if (_sf) _sf.style.opacity = _showFoot ? "1" : "0"; }
+  if (MODE !== frame._m){
+    frame._m = MODE;
+    const _sf = $("siteFoot"); if (_sf) _sf.style.opacity = MODE === "menu" ? "1" : "0";
+    const _ct = $("creditTop"); if (_ct) _ct.style.opacity = MODE === "title" ? "1" : "0";
+    const _hd = document.querySelector("header");
+    if (_hd){ _hd.style.opacity = MODE === "title" ? "0" : "1"; _hd.style.pointerEvents = MODE === "title" ? "none" : ""; }
+    if (MODE !== "title") cv.style.cursor = "crosshair";
+  }
   if (!paused){
     if (MODE === "fight") updateFight(dt);
     else if (MODE === "town") updateTown(dt);
@@ -2340,7 +2352,8 @@ function frame(ts){
   ctx.clearRect(0, 0, W, H);
   ctx.save();
   if (shakeN > 0) ctx.translate(rnd(-shakeN, shakeN) * .6, rnd(-shakeN, shakeN) * .6);
-  if (MODE === "fight" && FIGHT) drawFight(TNOW);
+  if (MODE === "title"){ stepMenuBackdrop(dt); drawTitleScene(TNOW); }
+  else if (MODE === "fight" && FIGHT) drawFight(TNOW);
   else if (MODE === "town" && TOWN) drawTown(TNOW);
   else { stepMenuBackdrop(dt); drawMenuBackdrop(TNOW); }
   ctx.restore();
@@ -2822,6 +2835,141 @@ function drawMenuBackdrop(t){
   vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.45)");
   ctx.fillStyle = vg; ctx.fillRect(-40, -40, W + 80, H + 80);
 }
+/* ================= TITLE SCREEN (canvas main menu, old-site layout) ================= */
+function titleButtons(){
+  return [
+    { id:"play", x:64, y:380, w:320, h:54, label:"Play ›", primary:true, act:() => titlePlay() },
+    { id:"options", x:64, y:470, w:156, h:36, label:"Options", act:() => showView("settings") },
+    { id:"oldsite", x:228, y:470, w:156, h:36, label:"Old Site ↗", act:() => { try { window.open("legacy-mayhem2.html", "_blank"); } catch(e){} } },
+    { id:"shop", x:816, y:334, w:196, h:36, label:"Floppy Shop", act:() => enterTown("shopkeep") },
+    { id:"ach", x:1020, y:334, w:196, h:36, label:"Achievements", act:() => showView("trophies") },
+    { id:"town", x:816, y:380, w:196, h:36, label:"Story / Town", act:() => enterTown() },
+    { id:"maker", x:1020, y:380, w:196, h:36, label:"Boss Maker", act:() => { showView("hub"); const fb = $("forgeBox"); if (fb){ fb.open = true; try { fb.scrollIntoView({ block:"center" }); } catch(e){} } } },
+    { id:"map", x:816, y:426, w:196, h:36, label:"Level Map", act:() => showView("hub") },
+    { id:"export", x:1020, y:426, w:196, h:36, label:"Export Save", act:() => exportSave() },
+    { id:"settings", x:816, y:472, w:196, h:36, label:"Settings", act:() => showView("settings") },
+    { id:"wipe", x:1020, y:472, w:196, h:36, label:"Wipe Save", danger:true, act:() => showView("settings") },
+    { id:"route", x:64, y:526, w:320, h:92, act:() => titlePlay() }
+  ];
+}
+function titlePlay(){ audio(); showView("hub"); }
+function titleClick(x, y){
+  for (const b of titleButtons()){
+    if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h){ audio(); beep(660,.08,"triangle",.05,990); b.act(); return true; }
+  }
+  return false;
+}
+function drawTitleScene(t){
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#04060f"); g.addColorStop(.55, "#081020"); g.addColorStop(.68, "#0a1626"); g.addColorStop(1, "#03050c");
+  ctx.fillStyle = g; ctx.fillRect(-40, -40, W + 80, H + 80);
+  ctx.fillStyle = "rgba(255,255,255,.7)";
+  for (const s of stars){ const y = (s.y + t * s.v * .5) % H; ctx.globalAlpha = .15 + s.s * .1; ctx.beginPath(); ctx.arc(s.x, y, s.s, 0, TAU); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "rgba(4,8,20,.85)";
+  for (const [sx, sy, sw, sh] of [[180,470,26,120],[230,470,16,80],[1060,470,30,150],[1110,470,18,95],[70,470,14,64],[1180,470,22,110]]){
+    ctx.beginPath(); ctx.moveTo(sx - sw / 2, sy); ctx.lineTo(sx, sy - sh); ctx.lineTo(sx + sw / 2, sy); ctx.closePath(); ctx.fill();
+  }
+  const hg = ctx.createLinearGradient(0, 430, 0, 520);
+  hg.addColorStop(0, "rgba(34,211,238,0)"); hg.addColorStop(.55, "rgba(34,211,238,.16)"); hg.addColorStop(1, "rgba(34,211,238,0)");
+  ctx.fillStyle = hg; ctx.fillRect(-40, 430, W + 80, 90);
+  ctx.strokeStyle = "rgba(103,232,249,.13)"; ctx.lineWidth = 1;
+  for (let gx = -240; gx <= W + 240; gx += 84){ ctx.beginPath(); ctx.moveTo(gx, H + 20); ctx.lineTo(W / 2 + (gx - W / 2) * .16, 470); ctx.stroke(); }
+  for (let i = 1; i <= 8; i++){ const yy = 470 + Math.pow(i / 8, 1.8) * 250; ctx.beginPath(); ctx.moveTo(-40, yy); ctx.lineTo(W + 40, yy); ctx.stroke(); }
+  ctx.strokeStyle = "rgba(165,243,252,.5)"; ctx.beginPath(); ctx.moveTo(-40, 470); ctx.lineTo(W + 40, 470); ctx.stroke();
+  if (MENU_DRIFT) for (const m of MENU_DRIFT){
+    ctx.globalAlpha = m.a * .32;
+    drawBossEmblem(ctx, m.x, m.y + Math.sin(t * 1.3 + m.ph) * 8, m.r * .8, t * .7 + m.ph, m.def);
+  }
+  ctx.globalAlpha = 1;
+  const F = "'Segoe UI',system-ui,sans-serif";
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  try { ctx.letterSpacing = "3px"; } catch(e){}
+  ctx.fillStyle = "#67e8f9"; ctx.font = "800 12px " + F;
+  ctx.fillText("THE REWRITE / A SQUARE'S JOURNEY", 66, 172);
+  try { ctx.letterSpacing = "0px"; } catch(e){}
+  ctx.fillStyle = "#f1f5f9"; ctx.font = "900 41px " + F;
+  ctx.fillText("OPERATING SYSTEM", 64, 216);
+  ctx.save(); ctx.shadowColor = "rgba(34,211,238,.85)"; ctx.shadowBlur = 34;
+  ctx.fillStyle = "#e0faff"; ctx.font = "900 97px " + F;
+  ctx.fillText("MAYHEM", 60, 308); ctx.restore();
+  try { ctx.letterSpacing = "6px"; } catch(e){}
+  ctx.fillStyle = "#f472b6"; ctx.font = "900 17px " + F;
+  ctx.fillText("REWRITTEN", 66, 340);
+  try { ctx.letterSpacing = "0px"; } catch(e){}
+  ctx.fillStyle = "#94a3b8"; ctx.font = "600 15px " + F;
+  ctx.fillText("23 systems. One square. Zero mercy.", 66, 366);
+  const btns = titleButtons();
+  let hover = null;
+  for (const b of btns){ if (mouse.x >= b.x && mouse.x <= b.x + b.w && mouse.y >= b.y && mouse.y <= b.y + b.h) hover = b; }
+  cv.style.cursor = hover ? "pointer" : "crosshair";
+  for (const b of btns){
+    if (b.id === "route") continue;
+    const hov = b === hover;
+    if (b.primary){
+      const pg = ctx.createLinearGradient(b.x, b.y, b.x, b.y + b.h);
+      pg.addColorStop(0, hov ? "#38e1fd" : "#22b8e6"); pg.addColorStop(1, hov ? "#0899c4" : "#0b84ad");
+      ctx.fillStyle = pg; rr(b.x, b.y, b.w, b.h, 10); ctx.fill();
+      ctx.strokeStyle = "rgba(224,242,254,.85)"; ctx.lineWidth = 1.5; rr(b.x, b.y, b.w, b.h, 10); ctx.stroke();
+      ctx.fillStyle = "#04202e"; ctx.font = "900 21px " + F; ctx.textAlign = "center";
+      ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h / 2 + 7);
+      ctx.textAlign = "left";
+    } else {
+      ctx.fillStyle = hov ? "rgba(34,211,238,.22)" : "rgba(10,22,44,.72)";
+      rr(b.x, b.y, b.w, b.h, 9); ctx.fill();
+      ctx.strokeStyle = b.danger ? "rgba(244,63,94,.65)" : hov ? "rgba(103,232,249,.9)" : "rgba(148,163,184,.35)";
+      ctx.lineWidth = 1.2; rr(b.x, b.y, b.w, b.h, 9); ctx.stroke();
+      ctx.fillStyle = b.danger ? "#fda4af" : hov ? "#ffffff" : "#cbd5e1";
+      ctx.font = "800 13.5px " + F; ctx.textAlign = "center";
+      ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h / 2 + 5);
+      ctx.textAlign = "left";
+    }
+  }
+  try { ctx.letterSpacing = "2px"; } catch(e){}
+  ctx.fillStyle = "#64748b"; ctx.font = "800 9.5px " + F;
+  ctx.fillText("ENTER TO CONTINUE", 66, 458);
+  try { ctx.letterSpacing = "0px"; } catch(e){}
+  const nx = nextMainBoss();
+  const rc = btns.find(b => b.id === "route");
+  const rov = hover === rc;
+  ctx.fillStyle = rov ? "rgba(14,30,58,.9)" : "rgba(8,16,36,.78)";
+  rr(rc.x, rc.y, rc.w, rc.h, 12); ctx.fill();
+  ctx.strokeStyle = rov ? "rgba(103,232,249,.8)" : "rgba(103,232,249,.28)"; ctx.lineWidth = 1.2; rr(rc.x, rc.y, rc.w, rc.h, 12); ctx.stroke();
+  try { ctx.letterSpacing = "2px"; } catch(e){}
+  ctx.fillStyle = "#67e8f9"; ctx.font = "800 9.5px " + F;
+  ctx.fillText("NEXT ON YOUR ROUTE", rc.x + 16, rc.y + 24);
+  try { ctx.letterSpacing = "0px"; } catch(e){}
+  ctx.fillStyle = "#f1f5f9"; ctx.font = "900 16px " + F;
+  ctx.fillText(nx.name.toUpperCase(), rc.x + 16, rc.y + 48);
+  ctx.fillStyle = "#8ea2c4"; ctx.font = "600 12px " + F;
+  ctx.fillText(nx.title, rc.x + 16, rc.y + 70);
+  const px = 816, py = 150, pw = 400, ph = 168;
+  ctx.fillStyle = "rgba(6,12,28,.82)"; rr(px, py, pw, ph, 14); ctx.fill();
+  ctx.strokeStyle = "rgba(103,232,249,.3)"; ctx.lineWidth = 1.2; rr(px, py, pw, ph, 14); ctx.stroke();
+  try { ctx.letterSpacing = "2px"; } catch(e){}
+  ctx.fillStyle = "#67e8f9"; ctx.font = "800 10px " + F;
+  ctx.fillText("YOUR DESKTOP", px + 20, py + 28);
+  try { ctx.letterSpacing = "0px"; } catch(e){}
+  const beaten = BOSSES.filter(b2 => SAVE.defeated[b2.key]).length;
+  ctx.fillStyle = "#f8fafc"; ctx.font = "900 40px " + F;
+  ctx.fillText(String(beaten), px + 20, py + 76);
+  const bwid = ctx.measureText(String(beaten)).width;
+  ctx.fillStyle = "#64748b"; ctx.font = "800 12px " + F;
+  ctx.fillText("/ " + BOSSES.length + " SYSTEMS", px + 32 + bwid, py + 76);
+  ctx.fillStyle = "#cbd5e1"; ctx.font = "700 13px " + F;
+  ctx.fillText(Object.keys(SAVE.ach).length + " trophies · " + Object.keys(SAVE.questsDone).length + "/" + QUESTS.length + " quests complete", px + 20, py + 104);
+  ctx.fillStyle = "#8ea2c4"; ctx.font = "700 12px " + F;
+  ctx.fillText((SAVE.inverted ? "VET Lv" + SAVE.vetLevel : "CPU Lv" + SAVE.level) + " ATK · " + fmt(baseShot()) + " DMG · " + fmt(SAVE.floppies) + " FLOPPPIES", px + 20, py + 134);
+  ctx.fillText("RPG Lv" + SAVE.rpgLevel + " · " + SAVE.potions + " potions · " + SAVE.encountersWon + " grind wins", px + 20, py + 156);
+  drawBossEmblem(ctx, px + pw - 56, py + 84, 42, t, nx);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#7d8fb3"; ctx.font = "600 12px " + F;
+  ctx.fillText("Every boss comes from Operating System Mayhem 1. The Rewrite is the polish pass.", W / 2, 688);
+  ctx.fillStyle = "#54688c"; ctx.font = "700 11px " + F;
+  ctx.fillText("WASD move · Mouse shoot · Shift dash · V town · N mutes", W / 2, 708);
+  ctx.textAlign = "left";
+}
+
 /* ================= INPUT ================= */
 function bindInput(){
   window.addEventListener("keydown", e => {
@@ -2858,12 +3006,17 @@ function bindInput(){
       if (c === "Escape"){ persist(); showView("hub"); renderHub(); return; }
       return;
     }
+    if (MODE === "title"){
+      if (c === "Enter" || c === "Space"){ titlePlay(); return; }
+      if (c === "Escape"){ return; }
+    }
     /* hub / tower / trophies / settings shortcuts */
     const active = document.querySelector(".view.active");
     const vid = active ? active.id : "";
     if (c === "KeyV") { enterTown(); return; }
     if (c === "Enter" && vid === "view-hub"){ startBossFight(nextMainBoss()); return; }
     if (c === "KeyC"){ showView(vid === "view-tower" ? "hub" : "tower"); return; }
+    if (c === "Escape" && vid === "view-hub"){ showView("title"); return; }
     if (c === "Escape" && vid !== "view-hub" && vid !== "view-game"){ showView("hub"); return; }
   });
   window.addEventListener("keyup", e => keys.delete(e.code));
@@ -2872,6 +3025,7 @@ function bindInput(){
     audio();
     const p = toCanvasPos(e.clientX, e.clientY); mouse.x = p.x; mouse.y = p.y;
     if (DLG){ advanceDialogue(); return; }
+    if (MODE === "title"){ titleClick(p.x, p.y); return; }
     if (MODE === "fight") mouse.down = true;
   });
   window.addEventListener("mouseup", () => mouse.down = false);
@@ -2885,6 +3039,7 @@ function bindInput(){
   cv.addEventListener("touchstart", e => {
     if (!SAVE.settings.touch) return;
     e.preventDefault(); audio();
+    if (MODE === "title" && e.touches.length){ const p0 = toCanvasPos(e.touches[0].clientX, e.touches[0].clientY); titleClick(p0.x, p0.y); return; }
     for (const t of e.changedTouches){
       const p = toCanvasPos(t.clientX, t.clientY);
       if (p.x < W / 2 && moveTouch === null){ moveTouch = t.identifier; stickX0 = p.x; }
@@ -2930,7 +3085,7 @@ renderHub();
 renderTower();
 renderTrophies();
 paintParade();
-showView("hub");
+showView("title");
 requestAnimationFrame(frame);
 setTimeout(() => toast("✦ Welcome to the REWRITE", "Press V for RPG Town · Settings → Advanced → Legacy Vault guards the old site."), 900);
 </script>
