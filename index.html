@@ -2309,10 +2309,10 @@ class Game {
   startCampaign() { this.startAt(this.nextUncleared()); }
   startAt(i) {
     if (BONUS_INDEXES.has(i) && !this.unlocked(i) && !this.devMode) return;
-    // Story beat: the very first duel opens with an RPG segment in town (once).
+    // Story beat: the very first duel opens with the mountain prologue (once).
     if (i === 0 && !this.save.defeated[0]) {
       const F = (this.save.rpg.flags ||= {});
-      if (!F.sys6Intro) { F.sys6Intro = true; this.persist(); this.enterTown("sys6pre"); return; }
+      if (!F.sys6Intro) { this.startMtnSeg(); return; }
     }
     this.activeMiniBoss=null;
     this.bossIndex = i; this.setState("intro"); this.resetArena();
@@ -2625,6 +2625,7 @@ class Game {
         this.updateIntro(dt);
         break;
       case "fight": this.updateFight(dt); this.updateCorpses(dt); break;
+      case "mtn": this.updateMtn(dt); break;
       case "bossDead": {
         this.updatePlayer(dt, false);
         this.updateDeadQuip(dt);
@@ -4601,6 +4602,7 @@ class Game {
     else if (this.state === "talent") this.drawTalent();
     else if (this.state === "menu") this.drawMenu();
     else if (this.state === "map" || this.state === "wipeask" || this.state === "maker") this.drawMap();
+    else if (this.state === "mtn") this.drawMtn();
     else if (this.state === "settings") this.drawSettings();
     else if (this.state === "minibosses") this.drawMiniBossSelect();
     else if (this.state === "cpu") this.drawCpuTower();
@@ -5310,6 +5312,380 @@ class Game {
       this.bigText("‹ TITLE", 66, 66, 12, "#e2e8f0", false);
     }
   }
+  // ================= MOUNTAIN PROLOGUE (before System 6) =================
+  startMtnSeg() {
+    this.boss = null; this.projs = []; this.lasers = []; this.bullets = []; this.events = []; this.hearts = []; this.talk = null;
+    this.p.inv = 0; this.paused = false;
+    const NOTE_XS = [320, 640, 980, 1300, 1620, 1940, 2260];
+    const NOTE_LINES = [
+      "Day 3. The bare tree hums in B-flat. The roots below spell my name backwards.",
+      "The apples here grow little windows. Do NOT water them after midnight. —E.",
+      "Found a square stone today. It blinked. I am calm. I am NOT calm.",
+      "The Legion wants the archive unplugged. We buried backup roots along this ridge.",
+      "If the slope sheds stone: run east, don't look back. Trip hazards become bosses.",
+      "System 6 guards the first root. It looks like an apple. It is NOT an apple.",
+      "Last note. If you are reading this, the mountain is about to wake. RUN. —E., 1972"
+    ];
+    this.mtn = {
+      phase: "explore", t: 0, hintT: 0, wx: 170, px: 380, bob: 0, rot: 0, hopY: 0,
+      camX: 0, camY: 0, shakeAmt: 0,
+      notes: NOTE_XS.map((x, i) => ({ x, i, taken: false, line: NOTE_LINES[i] })),
+      got: 0, worldW: 5000, appleX: 4400, groundY: 600, floorY: 1120,
+      rocks: [], dust: [], runSpeed: 470, stumbleT: 0, invulnT: 0,
+      fallX: 0, fallY: 0, fallVy: 0, appleFallX: 0, appleFallY: 600, appleVy: 0, appleScale: 1,
+      warned: false, escWas: false, enterWas: false,
+      trees: Array.from({ length: 30 }, (_, i) => ({ x: 240 + i * 175 + ((i * 173) % 120), s: 0.8 + ((i * 97) % 40) / 80 }))
+    };
+    this.setState("mtn");
+    this.toasts.push({ text: "⛰ THE MOUNTAIN — 1972", sub: "find the archivist's notes along the ridge (7)", t: 3.4, kind: "xp" });
+  }
+  finishMtnSeg() {
+    (this.save.rpg.flags ||= {}).sys6Intro = true;
+    this.persist();
+    this.mtn = null;
+    this.startAt(0); // flag set -> intro quips -> the fight begins
+  }
+  spawnMtnRock(deco) {
+    const m = this.mtn; if (!m) return;
+    m.rocks.push({
+      x: deco ? m.camX + Math.random() * W : m.wx + (W - m.px) + 40 + Math.random() * 340,
+      y: -50 - Math.random() * 80,
+      vy: (deco ? 430 : 640) + Math.random() * 280,
+      vx: (Math.random() - 0.5) * 120,
+      r: 13 + Math.random() * 17, rot: Math.random() * 7, vr: (Math.random() - 0.5) * 4, deco: !!deco
+    });
+  }
+  mtnDust(x, y, n, col, spd) {
+    const m = this.mtn; if (!m) return;
+    for (let i = 0; i < n; i++)
+      m.dust.push({ x: x + (Math.random() - 0.5) * 36, y: y + (Math.random() - 0.5) * 14, vx: (Math.random() - 0.5) * spd * 2, vy: -30 - Math.random() * 90, life: 0.5 + Math.random() * 0.5, max: 1, col, r: 2.5 + Math.random() * 3.5 });
+  }
+  updateMtn(dt) {
+    const m = this.mtn;
+    if (!m) { this.setState("menu"); return; }
+    m.t += dt; m.hintT += dt;
+    const esc = this.k("Escape");
+    if (esc && !m.escWas) { this.finishMtnSeg(); return; }
+    m.escWas = esc;
+    for (const d of m.dust) { d.x += d.vx * dt; d.y += d.vy * dt; d.vy += 50 * dt; d.life -= dt; }
+    m.dust = m.dust.filter(d => d.life > 0);
+    const playerGroundY = m.groundY - 24;
+
+    if (m.phase === "explore") {
+      const dir = (this.k("KeyD", "ArrowRight") ? 1 : 0) - (this.k("KeyA", "ArrowLeft") ? 1 : 0);
+      m.wx = clamp(m.wx + dir * 330 * dt, 60, 2650);
+      if (dir) { m.face = dir; this.p.facing = dir; m.bob += dt * 11; }
+      for (const n of m.notes) {
+        if (!n.taken && Math.abs(m.wx - n.x) < 46) {
+          n.taken = true; m.got++;
+          beep(620 + m.got * 55, 0.12, "triangle", 0.05, 990);
+          this.toasts.push({ text: `📜 NOTE ${m.got}/7 — 1972`, sub: n.line, t: 4.4, kind: "xp" });
+          this.mtnDust(n.x, m.groundY - 58, 10, "#e8d5a8", 50);
+          if (m.got >= 7) { m.phase = "warn"; m.t = 0; }
+        }
+      }
+      const tx = clamp(m.wx - 380, 0, m.worldW - W);
+      m.camX += (tx - m.camX) * Math.min(1, dt * 6);
+      m.camY = 0; m.px = m.wx - m.camX;
+      return;
+    }
+
+    if (m.phase === "warn") {
+      m.shakeAmt = 2 + 13 * Math.min(1, m.t / 1.4);
+      this.shake = Math.max(this.shake, m.shakeAmt);
+      this.p.facing = 1;
+      if (!m.warned) {
+        m.warned = true;
+        this.toasts.push({ text: "⚠ THE MOUNTAIN WAKES", sub: "the slope is shedding stone...", t: 2.2 });
+        beep(80, 0.5, "sawtooth", 0.05, 50);
+      }
+      if (Math.random() < dt * 20) this.spawnMtnRock(true);
+      this.updateMtnRocks(dt, false);
+      if (m.t >= 1.5) {
+        m.phase = "run"; m.t = 0; m.px = 380;
+        this.toasts.push({ text: "🏃 ROCKSLIDE — RUN!", sub: "A/D to dodge the falling rocks", t: 2.4 });
+        beep(200, 0.3, "square", 0.05, 720);
+      }
+      return;
+    }
+
+    if (m.phase === "run") {
+      const dir = (this.k("KeyD", "ArrowRight") ? 1 : 0) - (this.k("KeyA", "ArrowLeft") ? 1 : 0);
+      m.px = clamp(m.px + dir * 340 * dt, 130, 760);
+      this.p.facing = 1;
+      m.stumbleT = Math.max(0, m.stumbleT - dt);
+      m.invulnT = Math.max(0, m.invulnT - dt);
+      const spd = m.runSpeed * (m.stumbleT > 0 ? 0.45 : 1);
+      m.wx += spd * dt;
+      m.bob += dt * (m.stumbleT > 0 ? 8 : 16);
+      m.camX = m.wx - m.px; m.camY = 0;
+      this.shake = Math.max(this.shake, 3);
+      if (Math.random() < dt * 2.6) this.spawnMtnRock(false);
+      if (Math.random() < dt * 1.7)
+        m.rocks.push({ x: m.wx - m.px - 90 - Math.random() * 170, y: -60 - Math.random() * 120, vy: 520 + Math.random() * 260, vx: 130 + Math.random() * 120, r: 16 + Math.random() * 22, rot: Math.random() * 7, vr: (Math.random() - 0.5) * 3, deco: true });
+      this.updateMtnRocks(dt, true);
+      if (Math.random() < dt * 26) this.mtnDust(m.wx - 10, m.groundY - 2, 2, "#a8a29e", 60);
+      if (m.wx >= m.appleX - 26) {
+        m.phase = "trip"; m.t = 0;
+        beep(320, 0.15, "square", 0.05, 120);
+      }
+      return;
+    }
+
+    if (m.phase === "trip") {
+      const kk = Math.min(1, m.t / 0.55);
+      m.wx += m.runSpeed * (1 - kk) * dt * 0.9;
+      m.px += (430 - m.px) * Math.min(1, dt * 5);
+      m.camX = m.wx - m.px;
+      m.rot = 1.35 * kk;
+      m.hopY = -Math.sin(kk * Math.PI) * 30;
+      if (Math.random() < dt * 30) this.mtnDust(m.wx - 16, m.groundY - 2, 2, "#a8a29e", 70);
+      this.updateMtnRocks(dt, false);
+      if (m.t >= 0.55) {
+        m.phase = "fall"; m.t = 0;
+        m.fallX = m.wx + 10; m.fallY = playerGroundY; m.fallVy = 80;
+        m.appleFallX = m.appleX + 26; m.appleFallY = m.groundY - 20; m.appleVy = 200;
+        this.toasts.push({ text: "🍎 ...AN APPLE?!", sub: "then the edge gave way", t: 2.2 });
+        beep(520, 0.2, "triangle", 0.05, 1400);
+      }
+      return;
+    }
+
+    if (m.phase === "fall") {
+      m.fallVy += 1500 * dt; m.fallY += m.fallVy * dt; m.fallX += 130 * dt; m.rot += 2.4 * dt;
+      m.appleVy += 1500 * dt; m.appleFallY += m.appleVy * dt; m.appleFallX += 150 * dt;
+      if (m.appleFallY >= m.floorY - 20) {
+        m.appleFallY = m.floorY - 20;
+        if (Math.abs(m.appleVy) > 170) {
+          m.appleVy *= -0.3; this.mtnDust(m.appleFallX, m.floorY - 4, 8, "#a8a29e", 70);
+          beep(240, 0.08, "sine", 0.04, 500);
+        } else m.appleVy = 0;
+      }
+      m.camY = clamp(m.fallY - 330, 0, 520);
+      m.camX = m.fallX - 380;
+      if (Math.random() < dt * 34) this.mtnDust(m.fallX - 8, m.fallY + 16, 1, "#cbd5e1", 30);
+      if (m.fallY >= m.floorY - 24) {
+        m.fallY = m.floorY - 24; m.wx = m.fallX;
+        m.phase = "reveal"; m.t = 0; m.rot = 0.12; m.appleScale = 1;
+        this.shake = Math.max(this.shake, 10);
+        beep(120, 0.25, "sine", 0.07, 60); boom(0.18);
+        this.mtnDust(m.fallX, m.floorY - 4, 22, "#a8a29e", 110);
+      }
+      return;
+    }
+
+    if (m.phase === "reveal") {
+      m.camY = 520;
+      const e = Math.min(1, m.t / 1.1);
+      m.appleScale = 1 + (1 - Math.pow(1 - e, 3)) * 1.5;
+      m.camX += ((m.appleFallX - 640) - m.camX) * Math.min(1, dt * 2.2);
+      if (m.t > 0.95 && Math.random() < dt * 16)
+        this.mtnDust(m.appleFallX + (Math.random() - 0.5) * 150, m.appleFallY - 40 - Math.random() * 70, 1, "#fde047", 24);
+      const ent = this.k("Enter");
+      if (m.t > 0.55 && ent && !m.enterWas) { this.finishMtnSeg(); return; }
+      m.enterWas = ent;
+      if (m.t >= 2.6) this.finishMtnSeg();
+      return;
+    }
+  }
+  updateMtnRocks(dt, canHit) {
+    const m = this.mtn; if (!m) return;
+    const keep = [];
+    for (const r of m.rocks) {
+      r.x += r.vx * dt; r.y += r.vy * dt; r.rot += r.vr * dt;
+      const landY = r.x < m.appleX ? m.groundY : m.floorY;
+      if (r.y > landY) { this.mtnDust(r.x, landY - 2, 4, "#a8a29e", 55); continue; }
+      if (r.x - m.camX < -160 || r.x - m.camX > W + 200) continue;
+      if (canHit && !r.deco && m.invulnT <= 0 && m.stumbleT <= 0 && m.phase === "run") {
+        const rx = r.x - m.camX, ry = r.y - m.camY;
+        if (Math.abs(rx - m.px) < r.r + 17 && Math.abs(ry - (m.groundY - 24)) < r.r + 21) {
+          m.stumbleT = 0.7; m.invulnT = 1.2;
+          this.shake = Math.max(this.shake, 12);
+          beep(140, 0.12, "sawtooth", 0.05, 80);
+          this.mtnDust(m.wx, m.groundY - 24, 10, "#fca5a5", 90);
+        }
+      }
+      keep.push(r);
+    }
+    m.rocks = keep;
+  }
+  drawMtn() {
+    const c = this.ctx, m = this.mtn, t = this.time;
+    if (!m) return;
+    const camX = m.camX, camY = m.camY;
+    const SX = x => x - camX, SY = y => y - camY;
+    // dusk sky + low sun
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#0b1026"); g.addColorStop(.55, "#27335e"); g.addColorStop(.78, "#8a4b3a"); g.addColorStop(1, "#2a1626");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const sunX = W * 0.72 - camX * 0.04, sunY = 468 - camY * 0.3;
+    c.fillStyle = "rgba(251,191,36,.16)"; c.beginPath(); c.arc(sunX, sunY, 58, 0, 7); c.fill();
+    c.fillStyle = "rgba(251,191,36,.85)"; c.beginPath(); c.arc(sunX, sunY, 33, 0, 7); c.fill();
+    const peaks = (baseY, hgt, par, col, seed) => {
+      c.fillStyle = col; c.beginPath(); c.moveTo(-70, H + 40);
+      const off = camX * par;
+      for (let i = -1; i < 8; i++) {
+        const bx = i * 340 - (off % 340) - 70;
+        c.lineTo(bx + 170, baseY - hgt - ((i * 97 + seed * 61) % 150));
+        c.lineTo(bx + 340, baseY + ((i * 57 + seed * 31) % 44));
+      }
+      c.lineTo(W + 70, H + 40); c.closePath(); c.fill();
+    };
+    peaks(590 - camY * 0.35, 300, 0.25, "#1b2340", 3);
+    peaks(615 - camY * 0.5, 165, 0.5, "#252f52", 7);
+    // ravine back wall + strata (visible past the cliff / when camY drops)
+    {
+      const rx0 = SX(m.appleX - 60);
+      const grd = c.createLinearGradient(0, SY(m.groundY), 0, H);
+      grd.addColorStop(0, "#2b1f42"); grd.addColorStop(1, "#120a20");
+      c.fillStyle = grd; c.fillRect(rx0, SY(m.groundY - 6), W - rx0 + 80, H);
+      c.strokeStyle = "rgba(148,163,184,.16)"; c.lineWidth = 2;
+      for (let i = 0; i < 4; i++) {
+        const ly = SY(m.groundY + 90 + i * 110);
+        c.beginPath(); c.moveTo(rx0 + 10, ly);
+        for (let s2 = 1; s2 <= 6; s2++) c.lineTo(rx0 + s2 * ((W - rx0) / 6), ly + ((i * 41 + s2 * 29) % 26) - 13);
+        c.stroke();
+      }
+      c.strokeStyle = "rgba(125,211,252,.4)"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(SX(m.appleX + 320), SY(m.floorY + 20));
+      for (let s2 = 1; s2 <= 8; s2++) c.lineTo(SX(m.appleX + 320) + s2 * 52, SY(m.floorY + 20) + Math.sin(s2 * 1.7 + t * 3) * 3);
+      c.stroke();
+    }
+    // ridge + cliff + ravine floor (one rock body)
+    {
+      const pts = [[-320, m.groundY], [m.appleX, m.groundY], [m.appleX + 70, m.groundY + 240], [m.appleX + 12, m.floorY - 34], [m.appleX + 150, m.floorY], [m.appleX + 980, m.floorY], [m.appleX + 1180, m.floorY - 250], [m.appleX + 1300, m.groundY + 420], [m.appleX + 1300, m.floorY + 420], [-320, m.floorY + 420]];
+      c.beginPath();
+      pts.forEach((p, i) => { const px = SX(p[0]), py = SY(p[1]); if (i === 0) c.moveTo(px, py); else c.lineTo(px, py); });
+      c.closePath();
+      c.fillStyle = "#413457"; c.fill();
+      c.strokeStyle = "rgba(219,228,245,.75)"; c.lineWidth = 6; c.lineJoin = "round";
+      c.beginPath(); c.moveTo(SX(-320), SY(m.groundY - 2)); c.lineTo(SX(m.appleX), SY(m.groundY - 2)); c.stroke();
+      c.strokeStyle = "rgba(0,0,0,.25)"; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(SX(m.appleX), SY(m.groundY)); c.lineTo(SX(m.appleX + 70), SY(m.groundY + 240)); c.lineTo(SX(m.appleX + 12), SY(m.floorY - 34)); c.stroke();
+    }
+    // boulder pile choking the explore path + pine trees
+    {
+      const bx0 = 2612;
+      c.fillStyle = "#5b6474";
+      for (const [ox, oy, rr] of [[0, -12, 30], [44, -20, 24], [78, -10, 18], [22, -34, 16]]) {
+        c.beginPath(); c.arc(SX(bx0 + ox), SY(m.groundY + oy), rr, 0, 7); c.fill();
+      }
+      const pine = (wx, baseY, s) => {
+        const x = SX(wx), y = SY(baseY);
+        if (x < -90 || x > W + 90) return;
+        c.fillStyle = "#3b2f2f"; c.fillRect(x - 3 * s, y - 16 * s, 6 * s, 16 * s);
+        c.fillStyle = "#12261e";
+        for (let i = 0; i < 3; i++) {
+          const ty = y - (14 + i * 22) * s, tw = (34 - i * 8) * s;
+          c.beginPath(); c.moveTo(x - tw, ty); c.lineTo(x, ty - 30 * s); c.lineTo(x + tw, ty); c.closePath(); c.fill();
+        }
+      };
+      for (const tr of m.trees) pine(tr.x, m.groundY, tr.s);
+      pine(m.appleX + 430, m.floorY, 1.15); pine(m.appleX + 760, m.floorY, 0.9);
+    }
+    // 1972 notes (uncollected)
+    for (const n of m.notes) {
+      if (n.taken) continue;
+      const nx = SX(n.x), ny = SY(m.groundY - 64 + Math.sin(t * 2 + n.i * 1.3) * 5);
+      if (nx < -90 || nx > W + 90) continue;
+      c.strokeStyle = `rgba(103,232,249,${0.28 + 0.16 * Math.sin(t * 3 + n.i)})`; c.lineWidth = 2;
+      c.beginPath(); c.arc(nx, ny, 33 + Math.sin(t * 3 + n.i) * 4, 0, 7); c.stroke();
+      c.save(); c.translate(nx, ny); c.rotate(Math.sin(t * 1.7 + n.i) * 0.12);
+      c.fillStyle = "#e8d5a8"; this.roundRect(-15, -20, 30, 40, 3); c.fill();
+      c.strokeStyle = "#a16207"; c.lineWidth = 1; this.roundRect(-15, -20, 30, 40, 3); c.stroke();
+      c.fillStyle = "#713f12";
+      for (let li = 0; li < 4; li++) c.fillRect(-10, -12 + li * 8, 20 - (li % 2) * 6, 3);
+      c.fillStyle = "#b91c1c"; c.font = "900 8px 'Segoe UI',system-ui,sans-serif"; c.textAlign = "center";
+      c.fillText("1972", 0, 16);
+      c.restore();
+    }
+    const drawApple = (ax, ay, s) => {
+      const r = 20 * s;
+      c.save(); c.translate(ax, ay);
+      c.fillStyle = "#e11d48"; c.beginPath(); c.arc(0, r * 0.14, r, 0, 7); c.fill();
+      c.fillStyle = "rgba(251,113,133,.55)"; c.beginPath(); c.arc(-r * 0.3, -r * 0.16, r * 0.42, 0, 7); c.fill();
+      c.strokeStyle = "#7c2d12"; c.lineWidth = Math.max(1.5, 3 * s);
+      c.beginPath(); c.moveTo(0, -r * 0.78); c.quadraticCurveTo(r * 0.08, -r * 1.24, r * 0.3, -r * 1.38); c.stroke();
+      c.fillStyle = "#4ade80"; c.beginPath(); c.ellipse(r * 0.44, -r * 1.16, r * 0.42, r * 0.2, -0.5, 0, 7); c.fill();
+      c.restore();
+    };
+    // the apple
+    if (m.phase === "explore" || m.phase === "warn" || m.phase === "run" || m.phase === "trip")
+      drawApple(SX(m.appleX), SY(m.groundY - 20), 1);
+    else
+      drawApple(SX(m.appleFallX), SY(m.appleFallY), m.appleScale);
+    // System 6 window sprouting from the apple (reveal)
+    if (m.phase === "reveal" && m.t > 0.95) {
+      const kk = Math.min(1, (m.t - 0.95) / 0.5);
+      const ax = SX(m.appleFallX), ay = SY(m.appleFallY);
+      const ww = 96 * kk, wh = 70 * kk, r2 = 20 * m.appleScale;
+      const wx0 = ax - ww / 2, wy0 = ay - r2 - wh + 8;
+      c.fillStyle = "#f8fafc"; this.roundRect(wx0, wy0, ww, wh, 6); c.fill();
+      c.fillStyle = "#2563eb"; this.roundRect(wx0, wy0, ww, Math.max(9, 15 * kk), 6); c.fill();
+      c.fillStyle = "#0f172a";
+      c.beginPath(); c.arc(ax - 13 * kk, wy0 + wh * 0.55, 3.5 * kk + 0.8, 0, 7); c.arc(ax + 13 * kk, wy0 + wh * 0.55, 3.5 * kk + 0.8, 0, 7); c.fill();
+      c.strokeStyle = "#0f172a"; c.lineWidth = 2.2; c.lineCap = "round";
+      c.beginPath(); c.arc(ax, wy0 + wh * 0.5, 14 * kk + 1, Math.PI * 0.18, Math.PI * 0.82); c.stroke();
+      c.strokeStyle = "#94a3b8"; c.lineWidth = 1.5; this.roundRect(wx0, wy0, ww, wh, 6); c.stroke();
+    }
+    // rocks + dust
+    for (const r of m.rocks) {
+      const rx = SX(r.x), ry = SY(r.y);
+      if (rx < -90 || rx > W + 90 || ry < -120 || ry > H + 60) continue;
+      c.save(); c.translate(rx, ry); c.rotate(r.rot);
+      c.fillStyle = "#6b7280"; c.beginPath();
+      for (let i = 0; i < 7; i++) { const a2 = i / 7 * Math.PI * 2, rr = r.r * (0.78 + ((i * 37) % 10) / 26); const px = Math.cos(a2) * rr, py = Math.sin(a2) * rr; if (i === 0) c.moveTo(px, py); else c.lineTo(px, py); }
+      c.closePath(); c.fill();
+      c.strokeStyle = "rgba(0,0,0,.35)"; c.lineWidth = 1.5; c.stroke();
+      c.fillStyle = "rgba(255,255,255,.18)"; c.beginPath(); c.arc(-r.r * 0.3, -r.r * 0.32, r.r * 0.3, 0, 7); c.fill();
+      c.restore();
+    }
+    for (const d of m.dust) {
+      c.globalAlpha = Math.max(0, Math.min(1, d.life / d.max)) * 0.8;
+      c.fillStyle = d.col; c.beginPath(); c.arc(SX(d.x), SY(d.y), d.r, 0, 7); c.fill();
+    }
+    c.globalAlpha = 1;
+    // the little square
+    {
+      let px, py;
+      if (m.phase === "explore" || m.phase === "warn") { px = SX(m.wx); py = SY(m.groundY - 24) - Math.abs(Math.sin(m.bob)) * 4; }
+      else if (m.phase === "run") { px = m.px; py = (m.groundY - 24) - Math.abs(Math.sin(m.bob)) * 5; }
+      else if (m.phase === "trip") { px = SX(m.wx); py = SY(m.groundY - 24) + m.hopY; }
+      else if (m.phase === "fall") { px = SX(m.fallX); py = SY(m.fallY); }
+      else { px = SX(m.fallX); py = SY(m.floorY - 24); }
+      this.drawPlayer(px, py, m.rot, 1);
+    }
+    // HUD
+    if (m.phase === "explore") {
+      c.fillStyle = "rgba(6,12,28,.72)"; this.roundRect(20, 18, 258, 44, 10); c.fill();
+      c.strokeStyle = "rgba(103,232,249,.45)"; c.lineWidth = 1.2; this.roundRect(20, 18, 258, 44, 10); c.stroke();
+      this.bigText("📜 NOTES OF 1972", 36, 38, 13, "#e8d5a8", false, "left");
+      this.bigText(`${m.got} / 7 collected`, 36, 56, 11.5, "#94a3b8", false, "left");
+      if (m.hintT < 9) this.bigText("A/D or ←/→ — walk the ridge · pocket every note · ESC — skip", W / 2, H - 26, 12.5, "rgba(203,213,225,.85)", false);
+    }
+    if (m.phase === "warn") {
+      c.globalAlpha = 0.65 + 0.35 * Math.sin(t * 10);
+      this.bigText("⚠ THE MOUNTAIN WAKES ⚠", W / 2, 92, 30, "#fbbf24", true);
+      c.globalAlpha = 1;
+      this.bigText(m.got + "/7 — that was ALL of them. Now RUN.", W / 2, 124, 14, "#fca5a5", false);
+    }
+    if (m.phase === "run") {
+      c.globalAlpha = 0.7 + 0.3 * Math.sin(t * 9);
+      this.bigText("🏃 RUN!", W / 2, 70, 34, "#fde047", true);
+      c.globalAlpha = 1;
+      if (m.hintT < 14) this.bigText("A/D — dodge the rocks", W / 2, 98, 13, "#cbd5e1", false);
+    }
+    if (m.phase === "reveal" && m.t > 1.25) {
+      const a2 = Math.min(1, (m.t - 1.25) / 0.6);
+      c.globalAlpha = a2;
+      this.bigText("MAC OS SYSTEM 6", W / 2, 168, 46, "#f8fafc", true);
+      this.bigText("the apple bites back.", W / 2, 202, 17, "#f472b6", false);
+      this.bigText("ENTER ▸ begin", W / 2, 238, 12.5, "#94a3b8", false);
+      c.globalAlpha = 1;
+    }
+    if ((m.phase === "explore" || m.phase === "run") && m.hintT > 4)
+      this.bigText("ESC — skip", W - 70, H - 18, 11, "#64748b", false, "right");
+  }
   // ================= CPU TOWER =================
   drawCpuChip(x, y, size, era, label, hot) {
     const c = this.ctx;
@@ -5731,23 +6107,8 @@ class Game {
           { t: "🧠 CPU Tower check", go: "@cpu" }
         ]})
       }};
-      case "sys6pre": return { start: "a", nodes: {
-        a: N("CLIPPY 📎", "STOP. Intro time! I'm Clippy — town greeter, ex-assistant, current emotional-support paperclip. You're the square. That bare tree is also you. Becoming-a-story stuff. Walk A/D, jump W, talk E. Easy!", { emoji: "📎", color: "#67e8f9", fx: { potion: 1, xp: 20, flag: "sys6Intro" }, choices: [
-          { t: "🌳 What's my story?", go: "story" },
-          { t: "🖥 Who am I fighting?", go: "threat" },
-          { t: "⚔ Face System 6!", go: "@next" }
-        ]}),
-        story: N("CLIPPY 📎", "You used to be a whole archive — every OS you ever booted, remembered in one tree. Then the Legion unplugged it and scattered the roots. Each boss on the map is a piece of you that forgot your name. Collect them back. No pressure.", { emoji: "📎", color: "#67e8f9", choices: [
-          back,
-          { t: "⚔ Face System 6!", go: "@next" }
-        ]}),
-        threat: N("CLIPPY 📎", "Mac OS System 6 — boss zero, the oldest memory on the shelf. One window, a green garden, zero wallpaper. It lobs finder-windows and disk icons. The arena gate is far west; Mallory, east of me, sells potions. 150💾, no refunds, allegedly illegal.", { emoji: "📎", color: "#67e8f9", choices: [
-          back,
-          { t: "⚔ Face System 6!", go: "@next" }
-        ]})
-      }};
       case "sys6post": return { start: "a", nodes: {
-        a: N("CLIPPY 📎", "SYSTEM 6 DELETED! First root back in the pot — look, the tree grew a leaf! Somewhere in 1991 a tiny window just applauded. I'm not crying. Paperclips lack tear ducts. Moving on!", { emoji: "📎", color: "#67e8f9", fx: { xp: 40, potion: 1, flag: "sys6After" }, choices: [
+        a: N("CLIPPY 📎", "SYSTEM 6 DELETED! You fell down a ravine, fought an APPLE, and somehow won. First root back in the pot — look, the tree grew a leaf! Somewhere in 1991 a tiny window is applauding. I'm not crying. Paperclips lack tear ducts. Moving on!", { emoji: "📎", color: "#67e8f9", fx: { xp: 40, potion: 1, flag: "sys6After" }, choices: [
           { t: "🔥 Windows 1.0 — let's go!", go: "@next" },
           { t: "🌿 What now?", go: "g" },
           { t: "🧠 CPU Tower check", go: "@cpu" }
